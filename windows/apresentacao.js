@@ -4,23 +4,23 @@
 const VERSAO_DOS_TERMOS = 3;
 
 const TOUR = [
-  { icone: "🚀", titulo: "Bem-vindo ao Velox", texto: "O navegador da Vetorial Tech: rápido, com bloqueio de anúncios, em duas edições (Gaming e Pro).\n\nPasse pelas telas para conhecer as funções. Você pode rever tudo em Ajustes › Sobre o Velox." },
-  { icone: "🛡️", titulo: "Bloqueio de anúncios", texto: "O Velox barra anúncios e rastreadores sozinho e mostra quantos bloqueou. Dá para desligar em Ajustes." },
-  { icone: "🗂️", titulo: "Abas, anônima e favoritos", texto: "A setinha ao lado da primeira aba liga as abas verticais e organiza as guias; o menu dos três pontinhos tem tela dividida e captura de tela. Abra várias abas (Ctrl+T), use a aba anônima quando quiser e guarde seus sites favoritos na barra para voltar rápido. O menu também coloca a página aberta na área de trabalho, como um aplicativo." },
-  { icone: "🔐", titulo: "Cofre de senhas", texto: "O Velox oferece guardar logins e preenche para você. O cofre fica protegido neste computador (senha mestra) e só sincroniza se você ligar." },
-  { icone: "🌐", titulo: "Enviar aba, traduzir e abas dormindo", texto: "No menu dos três pontinhos, envie a página que você está vendo para o outro aparelho e traduza para o português com um clique. O Velox também põe para dormir as abas paradas, para poupar memória: elas ficam apagadas na barra e voltam sozinhas quando você abre." },
-  { icone: "📄", titulo: "PDF direto no Vindex", texto: "Baixou um PDF? Na lista de downloads, clique em “Abrir no Vindex” (se o Vindex estiver instalado) para ler, anotar e preencher." },
-  { icone: "🎮", titulo: "Modo gamer", texto: "O modo gamer deixa uma barra de atalhos discreta enquanto você joga no navegador, com medidor de desempenho." },
-  { icone: "☁️", titulo: "Sincronização", texto: "O Velox é grátis e pede o seu Vetorial ID (você cria na hora, se não tiver). Com ele, favoritos, tema e (se quiser) senhas vão com você para os seus outros aparelhos." },
-  { icone: "🔄", titulo: "Sempre atualizado", texto: "O Velox procura versão nova sozinho, pergunta antes de instalar e, depois de atualizar, mostra o que mudou." },
+  { icone: "foguete", titulo: "Bem-vindo ao Velox", texto: "O navegador da Vetorial Tech: rápido, com bloqueio de anúncios, em duas edições (Gaming e Pro).\n\nPasse pelas telas para conhecer as funções. Você pode rever tudo em Ajustes › Sobre o Velox." },
+  { icone: "escudo", titulo: "Bloqueio de anúncios", texto: "O Velox barra anúncios e rastreadores sozinho e mostra quantos bloqueou. Dá para desligar em Ajustes." },
+  { icone: "abas", titulo: "Abas, anônima e favoritos", texto: "A setinha ao lado da primeira aba liga as abas verticais e organiza as guias; o menu dos três pontinhos tem tela dividida e captura de tela. Abra várias abas (Ctrl+T), use a aba anônima quando quiser e guarde seus sites favoritos na barra para voltar rápido. O menu também coloca a página aberta na área de trabalho, como um aplicativo." },
+  { icone: "cofre", titulo: "Cofre de senhas", texto: "O Velox oferece guardar logins e preenche para você. O cofre fica protegido neste computador (senha mestra) e só sincroniza se você ligar." },
+  { icone: "globo", titulo: "Enviar aba, traduzir e abas dormindo", texto: "No menu dos três pontinhos, envie a página que você está vendo para o outro aparelho e traduza para o português com um clique. O Velox também põe para dormir as abas paradas, para poupar memória: elas ficam apagadas na barra e voltam sozinhas quando você abre." },
+  { icone: "documento", titulo: "PDF direto no Vindex", texto: "Baixou um PDF? Na lista de downloads, clique em “Abrir no Vindex” (se o Vindex estiver instalado) para ler, anotar e preencher." },
+  { icone: "gamer", titulo: "Modo gamer", texto: "O modo gamer deixa uma barra de atalhos discreta enquanto você joga no navegador, com medidor de desempenho." },
+  { icone: "nuvem", titulo: "Sincronização", texto: "O Velox é grátis e pede o seu Vetorial ID (você cria na hora, se não tiver). Com ele, favoritos, tema e (se quiser) senhas vão com você para os seus outros aparelhos." },
+  { icone: "atualizar", titulo: "Sempre atualizado", texto: "O Velox procura versão nova sozinho, pergunta antes de instalar e, depois de atualizar, mostra o que mudou." },
   { id: 18, data: "2026-11-17", tipo: "novo", titulo: "Vetorial ID obrigatório", texto: "O Velox continua 100% grátis, mas agora pede o seu Vetorial ID ao abrir. Se ainda não tem, crie na hora, na própria janelinha. A conta é uma só para todos os apps da Vetorial Tech." },
   { id: 19, data: "2026-11-17", tipo: "novo", titulo: "Recuperar a senha sem e-mail", texto: "Ao criar o Vetorial ID você define uma senha de recuperação de 6 números e uma pergunta secreta. Se esquecer a senha, toque em Esqueci a senha na tela de entrada, escolha um dos dois jeitos e crie a senha nova." },
   { id: 20, data: "2026-11-20", tipo: "novo", titulo: "Página como aplicativo na área de trabalho", texto: "No menu dos três pontinhos, toque em “Colocar a página na área de trabalho”. Você escolhe o nome e se o atalho fica na área de trabalho ou no Menu Iniciar. Ele abre a página direto no Velox, com o ícone do próprio site." },
 ];
 
 const PERMISSOES = "O Velox pede o mínimo, e só na hora em que você usa a função:\n\n" +
-  "🎤 Microfone e 📷 câmera — só quando um site que você abriu pedir (videochamada, por exemplo). Antes, o Velox pergunta se você permite aquele site.\n\n" +
-  "📍 Localização e 🔔 notificações — só se um site pedir, e sempre com a sua autorização. O próprio Velox só mostra um aviso quando chega uma aba enviada do seu celular.\n\n" +
+  "• Microfone e câmera — só quando um site que você abriu pedir (videochamada, por exemplo). Antes, o Velox pergunta se você permite aquele site.\n\n" +
+  "• Localização e notificações — só se um site pedir, e sempre com a sua autorização. O próprio Velox só mostra um aviso quando chega uma aba enviada do seu celular.\n\n" +
   "⬇️ Downloads — os arquivos baixados vão para a pasta Downloads, e a instalação de uma versão nova do Velox sempre pergunta antes.\n\n" +
   "O Windows não exige permissões extras para o Velox. Você pode mudar o que cada site pode usar nos Ajustes.";
 
@@ -60,6 +60,7 @@ const NOVIDADES = [
   { id: 26, data: "2026-11-25", tipo: "novo", titulo: "Abrir PDF no Vindex", texto: "Na lista de downloads, todo PDF baixado ganha o botão “Abrir no Vindex” (se o Vindex estiver instalado) para ler, anotar e preencher formulários." },
   { id: 27, data: "2026-11-25", tipo: "novo", titulo: "Traduzir página", texto: "No menu dos três pontinhos, clique em “Traduzir para o português” para ver o site traduzido. Clique em “Ver a página original” para voltar. O endereço da página é enviado ao Google Tradutor só quando você pede." },
   { id: 28, data: "2026-11-26", tipo: "correcao", titulo: "Abas e botões de volta", texto: "Depois da última atualização, as abas lá em cima e os botões de baixo (voltar, avançar, início, recarregar e ajustes) podiam não aparecer. Já voltaram ao normal." },
+  { id: 29, data: "2026-11-29", tipo: "melhoria", titulo: "Ícones no lugar dos emojis", texto: "A apresentação, as permissões, a escolha de edição e o cadeado do endereço agora usam ícones no visual do Velox, no lugar dos emojis." },
 ];
 
 const ROTULO = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

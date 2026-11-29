@@ -13,23 +13,23 @@ object Apresentacao {
     data class Novidade(val id: Int, val data: String, val tipo: String, val titulo: String, val texto: String)
 
     val TOUR = listOf(
-        Passo("🚀", "Bem-vindo ao Velox", "O navegador da Vetorial Tech: rápido, com bloqueio de anúncios, em duas edições (Gaming e Pro).\n\nDeslize pelas telas para conhecer as funções. Você pode rever tudo em Ajustes › Sobre."),
-        Passo("🛡️", "Bloqueio de anúncios", "O Velox barra anúncios e rastreadores sozinho e mostra quantos bloqueou na aba. Dá para desligar em Ajustes."),
-        Passo("🗂️", "Abas, anônima e favoritos", "Abra várias abas, use a aba anônima quando quiser e guarde seus sites favoritos para voltar rápido. E, em Ajustes, “Colocar na tela inicial” transforma a página aberta num ícone, como um aplicativo."),
-        Passo("🔐", "Cofre de senhas", "O Velox oferece guardar logins e preenche para você. O cofre fica protegido no aparelho e só sincroniza com a sua conta se você ligar."),
-        Passo("🌐", "Enviar aba, traduzir e abas dormindo", "Envie a página que você está vendo para o outro aparelho, traduza para o português com um toque e deixe o Velox pôr para dormir as abas paradas, para poupar memória."),
-        Passo("📄", "PDF direto no Vindex", "Baixou um PDF? Na lista de downloads, toque em “Abrir no Vindex” para ler, anotar e preencher."),
-        Passo("🎮", "Game Bar e janelinha", "A barra de jogo dá atalhos rápidos, e a janelinha mantém o vídeo rodando por cima de outros apps."),
-        Passo("☁️", "Sincronização", "O Velox é grátis e pede o seu Vetorial ID (você cria na hora, se não tiver). Com ele, favoritos, tema e (se quiser) senhas vão com você para os seus outros aparelhos."),
-        Passo("🔄", "Sempre atualizado", "O Velox procura versão nova sozinho ao abrir e, depois de atualizar, mostra o que mudou.")
+        Passo("foguete", "Bem-vindo ao Velox", "O navegador da Vetorial Tech: rápido, com bloqueio de anúncios, em duas edições (Gaming e Pro).\n\nDeslize pelas telas para conhecer as funções. Você pode rever tudo em Ajustes › Sobre."),
+        Passo("escudo", "Bloqueio de anúncios", "O Velox barra anúncios e rastreadores sozinho e mostra quantos bloqueou na aba. Dá para desligar em Ajustes."),
+        Passo("abas", "Abas, anônima e favoritos", "Abra várias abas, use a aba anônima quando quiser e guarde seus sites favoritos para voltar rápido. E, em Ajustes, “Colocar na tela inicial” transforma a página aberta num ícone, como um aplicativo."),
+        Passo("cofre", "Cofre de senhas", "O Velox oferece guardar logins e preenche para você. O cofre fica protegido no aparelho e só sincroniza com a sua conta se você ligar."),
+        Passo("globo", "Enviar aba, traduzir e abas dormindo", "Envie a página que você está vendo para o outro aparelho, traduza para o português com um toque e deixe o Velox pôr para dormir as abas paradas, para poupar memória."),
+        Passo("documento", "PDF direto no Vindex", "Baixou um PDF? Na lista de downloads, toque em “Abrir no Vindex” para ler, anotar e preencher."),
+        Passo("gamer", "Game Bar e janelinha", "A barra de jogo dá atalhos rápidos, e a janelinha mantém o vídeo rodando por cima de outros apps."),
+        Passo("nuvem", "Sincronização", "O Velox é grátis e pede o seu Vetorial ID (você cria na hora, se não tiver). Com ele, favoritos, tema e (se quiser) senhas vão com você para os seus outros aparelhos."),
+        Passo("atualizar", "Sempre atualizado", "O Velox procura versão nova sozinho ao abrir e, depois de atualizar, mostra o que mudou.")
     )
 
     /** Texto das permissões, mostrado antes de qualquer pedido do Android. */
     const val PERMISSOES = "O Velox pede o mínimo, e só na hora em que você usa a função:\n\n" +
-        "🔔 Notificações — só se você ligar o modo segundo plano, para mostrar o aviso de que o Velox continua rodando.\n\n" +
-        "🎤 Microfone e 📷 câmera — só quando um site que você abriu pedir (videochamada, por exemplo). Antes, o Velox pergunta se você permite aquele site.\n\n" +
-        "📍 Localização — só se um site pedir, e sempre com a sua autorização.\n\n" +
-        "📦 Instalar atualizações — para instalar uma versão nova do Velox, o Android pede a sua confirmação.\n\n" +
+        "• Notificações — só se você ligar o modo segundo plano, para mostrar o aviso de que o Velox continua rodando.\n\n" +
+        "• Microfone e câmera — só quando um site que você abriu pedir (videochamada, por exemplo). Antes, o Velox pergunta se você permite aquele site.\n\n" +
+        "• Localização — só se um site pedir, e sempre com a sua autorização.\n\n" +
+        "• Instalar atualizações — para instalar uma versão nova do Velox, o Android pede a sua confirmação.\n\n" +
         "Você pode mudar o que cada site pode usar nas configurações do Velox."
 
     val TERMOS = listOf(
@@ -67,6 +67,7 @@ object Apresentacao {
         Novidade(22, "2026-11-25", "novo", "Abrir PDF no Vindex", "Na lista de downloads, todo PDF baixado ganha o botão “Abrir no Vindex” (se o Vindex estiver instalado) para ler, anotar e preencher formulários."),
         Novidade(23, "2026-11-25", "novo", "Traduzir página", "No painel, em Nesta página, toque em “Traduzir página” para ver o site em português. Toque de novo, agora em “Ver original”, para voltar. O endereço da página é enviado ao Google Tradutor só quando você pede."),
         Novidade(24, "2026-11-26", "correcao", "Ícones de volta", "Depois da última atualização, os ícones do painel podiam não aparecer. Já voltaram ao normal."),
+        Novidade(25, "2026-11-29", "melhoria", "Ícones no lugar dos emojis", "A apresentação, as permissões e a escolha de edição agora usam ícones no visual do Velox, no lugar dos emojis."),
     )
 
     fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }

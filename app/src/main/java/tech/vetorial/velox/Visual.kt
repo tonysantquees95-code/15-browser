@@ -274,6 +274,32 @@ class IconeTraco(private val tracos: List<Path>, private val pontos: List<FloatA
         private fun p(bloco: Path.() -> Unit): Path = Path().apply(bloco)
 
         fun criar(slot: String): IconeTraco = when (slot) {
+            "foguete" -> IconeTraco(listOf(
+                p { moveTo(12f, 3f); quadTo(17f, 7f, 16f, 15f); lineTo(8f, 15f); quadTo(7f, 7f, 12f, 3f); close() },
+                p { moveTo(8f, 12f); lineTo(5f, 16f); lineTo(5f, 18f); lineTo(8f, 16f) },
+                p { moveTo(16f, 12f); lineTo(19f, 16f); lineTo(19f, 18f); lineTo(16f, 16f) },
+                p { moveTo(12f, 18f); lineTo(12f, 21f) }), listOf(floatArrayOf(12f, 9f)))
+            "escudo" -> IconeTraco(listOf(
+                p { moveTo(12f, 3f); lineTo(19f, 6f); lineTo(19f, 11f); quadTo(19f, 18f, 12f, 21f); quadTo(5f, 18f, 5f, 11f); lineTo(5f, 6f); close() },
+                p { moveTo(9f, 12f); lineTo(11f, 14f); lineTo(15f, 10f) }), emptyList())
+            "abas" -> IconeTraco(listOf(
+                p { moveTo(8f, 8f); lineTo(20f, 8f); lineTo(20f, 20f); lineTo(8f, 20f); close() },
+                p { moveTo(4f, 16f); lineTo(4f, 4f); lineTo(16f, 4f) }), emptyList())
+            "cofre" -> IconeTraco(listOf(
+                p { moveTo(5f, 10.5f); lineTo(19f, 10.5f); lineTo(19f, 20f); lineTo(5f, 20f); close() },
+                p { moveTo(8f, 10.5f); lineTo(8f, 8f); cubicTo(8f, 2.7f, 16f, 2.7f, 16f, 8f); lineTo(16f, 10.5f) },
+                p { moveTo(12f, 14f); lineTo(12f, 16.5f) }), emptyList())
+            "globo" -> IconeTraco(listOf(
+                p { addCircle(12f, 12f, 8.5f, Path.Direction.CW) },
+                p { moveTo(3.5f, 12f); lineTo(20.5f, 12f) },
+                p { addOval(RectF(8f, 3.5f, 16f, 20.5f), Path.Direction.CW) }), emptyList())
+            "documento" -> IconeTraco(listOf(
+                p { moveTo(6f, 3f); lineTo(14f, 3f); lineTo(18f, 7f); lineTo(18f, 21f); lineTo(6f, 21f); close() },
+                p { moveTo(14f, 3f); lineTo(14f, 7f); lineTo(18f, 7f) },
+                p { moveTo(9f, 12f); lineTo(15f, 12f); moveTo(9f, 16f); lineTo(15f, 16f) }), emptyList())
+            "nuvem" -> IconeTraco(listOf(
+                p { moveTo(7f, 18f); cubicTo(2f, 18f, 2f, 11f, 7f, 11f); cubicTo(8f, 5f, 16f, 5f, 17f, 10f); cubicTo(22f, 10f, 22f, 18f, 17f, 18f); close() }), emptyList())
+            "atualizar" -> criar("recarregar")
             "voltar" -> IconeTraco(listOf(p { moveTo(15f, 5f); lineTo(8f, 12f); lineTo(15f, 19f) }), emptyList())
             "avancar" -> IconeTraco(listOf(p { moveTo(9f, 5f); lineTo(16f, 12f); lineTo(9f, 19f) }), emptyList())
             "inicio" -> IconeTraco(listOf(

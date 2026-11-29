@@ -26,6 +26,7 @@ class CaixaVelox(private val a: Activity, private val tema: Tema) {
     private var titulo: CharSequence? = null
     private var mensagem: CharSequence? = null
     private var visao: View? = null
+    private var icone: IconeTraco? = null
     private var itens: Array<out CharSequence>? = null
     private var aoEscolher: DialogInterface.OnClickListener? = null
     private var cancelavel = true
@@ -37,6 +38,8 @@ class CaixaVelox(private val a: Activity, private val tema: Tema) {
     private fun com(c: Int, alfa: Int): Int = (c and 0x00FFFFFF) or (alfa shl 24)
 
     fun setTitle(t: CharSequence?) = apply { titulo = t }
+    /** Ícone em traço ao lado do título, com as cores do tema. */
+    fun setIcone(i: IconeTraco?) = apply { icone = i }
     fun setMessage(t: CharSequence?) = apply { mensagem = t }
     fun setView(v: View?) = apply { visao = v }
     fun setCancelable(v: Boolean) = apply { cancelavel = v }
@@ -70,6 +73,12 @@ class CaixaVelox(private val a: Activity, private val tema: Tema) {
             painel.addView(TextView(a).apply {
                 text = it.toString().uppercase(); textSize = 17f; setTextColor(tema.destaque)
                 typeface = Typeface.create("sans-serif-medium", Typeface.BOLD); letterSpacing = 0.06f
+                icone?.let { i ->
+                    i.cor = tema.destaque; i.c1 = tema.destaque; i.c2 = tema.destaque
+                    i.setBounds(0, 0, dp(24), dp(24))
+                    setCompoundDrawablesRelative(i, null, null, null); compoundDrawablePadding = dp(10)
+                    gravity = Gravity.CENTER_VERTICAL
+                }
             })
             // filete de neon sob o título, como nas barras do app
             painel.addView(View(a).apply { background = ColorDrawable(com(tema.destaque, 140)) }, LinearLayout.LayoutParams(dp(56), dp(2)).apply { topMargin = dp(8); bottomMargin = dp(12) })

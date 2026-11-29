@@ -1544,7 +1544,7 @@ class MainActivity : Activity() {
         fun escolher(ed: String) { mudarTema(Tema.aplicarEdicao(ajustes.temaTexto, ed)); depois() }
         CaixaVelox(this, tema).setCancelable(false)
             .setTitle("Como você quer o seu Velox?")
-            .setView(caixaDeTexto("O mesmo navegador, rápido e com bloqueio de anúncios, em duas edições:\n\n🎮 Gaming: neon, luz no logo e visual de jogo.\n\n💼 Pro: limpo e direto, sem brilho nem animações, ideal para o trabalho.\n\nVocê pode trocar quando quiser, em Painel › Visual."))
+            .setView(caixaDeTexto("O mesmo navegador, rápido e com bloqueio de anúncios, em duas edições:\n\n• Gaming: neon, luz no logo e visual de jogo.\n\n• Pro: limpo e direto, sem brilho nem animações, ideal para o trabalho.\n\nVocê pode trocar quando quiser, em Painel › Visual."))
             .setPositiveButton("Velox Gaming") { _, _ -> escolher("gaming") }
             .setNegativeButton("Velox Pro") { _, _ -> escolher("pro") }
             .show()
@@ -1689,7 +1689,8 @@ class MainActivity : Activity() {
         val p = Apresentacao.TOUR[i]
         val ultimo = i == Apresentacao.TOUR.size - 1
         val b = CaixaVelox(this, tema).setCancelable(!primeira)
-            .setTitle("${p.icone}  ${p.titulo}")
+            .setTitle(p.titulo)
+            .setIcone(IconeTraco.criar(p.icone))
             .setView(caixaDeTexto(p.texto + "\n\n(${i + 1} de ${Apresentacao.TOUR.size})"))
             .setPositiveButton(if (ultimo) (if (primeira) "Continuar" else "Fechar") else "Próximo") { _, _ -> if (ultimo) depois() else mostrarTour(i + 1, primeira, depois) }
         if (i > 0) b.setNegativeButton("Voltar") { _, _ -> mostrarTour(i - 1, primeira, depois) }
@@ -1700,7 +1701,8 @@ class MainActivity : Activity() {
     private fun mostrarPermissoes(depois: () -> Unit) {
         if (isFinishing) return
         CaixaVelox(this, tema).setCancelable(false)
-            .setTitle("🔐  Permissões")
+            .setTitle("Permissões")
+            .setIcone(IconeTraco.criar("cofre"))
             .setView(caixaDeTexto(Apresentacao.PERMISSOES))
             .setPositiveButton("Entendi") { _, _ -> depois() }
             .show()

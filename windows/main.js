@@ -1306,7 +1306,7 @@ async function iniciar() {
 // ---------------------------------------------------------------- apresentação e "o que há de novo"
 /** Caixa no visual do Velox (a mesma janelinha temática das senhas). Devolve o índice do botão, ou -1 se a pessoa fechou. */
 async function caixa(o) {
-  const r = await perguntar({ titulo: o.message, texto: o.detail || "", altura: o.altura || 520, largura: 520, botoes: o.buttons.map((rotulo, i) => ({ id: String(i), rotulo, primario: i === 0 })) });
+  const r = await perguntar({ titulo: o.message, icone: o.icone || "", texto: o.detail || "", altura: o.altura || 520, largura: 520, botoes: o.buttons.map((rotulo, i) => ({ id: String(i), rotulo, primario: i === 0 })) });
   const n = r && r.botao !== "" && r.botao !== null ? Number(r.botao) : NaN;
   return Number.isInteger(n) ? n : -1;
 }
@@ -1324,7 +1324,7 @@ async function mostrarTour(primeira) {
     const ultimo = i === T.length - 1;
     const botoes = [ultimo ? (primeira ? "Continuar" : "Fechar") : "Próximo"];
     if (i > 0) botoes.push("Voltar"); else if (primeira) botoes.push("Pular");
-    const r = await caixa({ title: "Velox", message: `${p.icone}  ${p.titulo}`, detail: `${p.texto}\n\n(${i + 1} de ${T.length})`, buttons: botoes, defaultId: 0 });
+    const r = await caixa({ title: "Velox", message: p.titulo, icone: p.icone, detail: `${p.texto}\n\n(${i + 1} de ${T.length})`, buttons: botoes, defaultId: 0 });
     if (r === 0) { i++; continue; }
     if (r === 1 && i > 0) { i--; continue; }
     return primeira && r === 1; // "Pular" na primeira vez segue para as permissões
@@ -1332,7 +1332,7 @@ async function mostrarTour(primeira) {
   return true;
 }
 async function mostrarPermissoes() {
-  await caixa({ title: "Velox", message: "🔐  Permissões", detail: apresentacao.PERMISSOES, buttons: ["Entendi"], defaultId: 0 });
+  await caixa({ title: "Velox", message: "Permissões", icone: "cofre", detail: apresentacao.PERMISSOES, buttons: ["Entendi"], defaultId: 0 });
 }
 /** Na primeira vez é preciso aceitar; depois dá para reler pelos Ajustes. */
 async function mostrarTermos(obrigatorio) {
@@ -1345,7 +1345,7 @@ async function mostrarNovidades(itens) {
 }
 /** Primeira instalação: Gaming (neon, LED) ou Pro (limpo). Dá para trocar depois em Ajustes › Tema. */
 async function escolherEdicao() {
-  const r = await caixa({ title: "Velox", message: "Como você quer o seu Velox?", detail: "O mesmo navegador, rápido e com bloqueio de anúncios, em duas edições:\n\n🎮 Gaming: neon, luz no logo e visual de jogo.\n\n💼 Pro: limpo e direto, sem brilho nem animações, ideal para o trabalho.\n\nVocê pode trocar quando quiser, em Ajustes › Tema.", buttons: ["Velox Gaming", "Velox Pro"], defaultId: 0, altura: 380 });
+  const r = await caixa({ title: "Velox", message: "Como você quer o seu Velox?", detail: "O mesmo navegador, rápido e com bloqueio de anúncios, em duas edições:\n\n• Gaming: neon, luz no logo e visual de jogo.\n\n• Pro: limpo e direto, sem brilho nem animações, ideal para o trabalho.\n\nVocê pode trocar quando quiser, em Ajustes › Tema.", buttons: ["Velox Gaming", "Velox Pro"], defaultId: 0, altura: 380 });
   ajustes.temaTexto = tema.aplicarEdicao(ajustes.temaTexto || TEMA, r === 1 ? "pro" : "gaming");
   ajustes.temaT = Date.now();
   gravarAgora();

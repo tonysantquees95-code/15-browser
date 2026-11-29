@@ -2,6 +2,8 @@
   var $ = function (id) { return document.getElementById(id); };
   var V = window.velox, estado = null;
   /* ícones no mesmo traço do celular (grade 24x24, pacote "linha") */
+  var SVG_CADEADO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10.5h14V20H5ZM8 10.5V8c0-5.3 8-5.3 8 0v2.5"/></svg>';
+  var SVG_ALERTA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3ZM12 10v4M12 17h.01"/></svg>';
   var ICONES = {
     voltar: '<path d="M15 5L8 12L15 19"/>',
     avancar: '<path d="M9 5L16 12L9 19"/>',
@@ -82,7 +84,8 @@
     var at = e.abas.filter(function (a) { return a.id === e.ativa; })[0];
     if (document.activeElement !== $("endereco")) $("endereco").value = at ? at.url : "";
     var https = at && /^https:/i.test(at.url), http = at && /^http:/i.test(at.url);
-    $("cadeado").textContent = https ? "🔒" : http ? "⚠" : "";
+    // constantes fixas do próprio app (nada da página entra aqui)
+    $("cadeado").innerHTML = https ? SVG_CADEADO : http ? SVG_ALERTA : "";
     $("cadeado").title = https ? "Conexão segura" : http ? "Conexão sem proteção" : "";
     $("chave").className = "ic" + (e.cofreAberto ? " aberta" : "");
     var fav = $("favoritos"); fav.textContent = "";
