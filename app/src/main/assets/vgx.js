@@ -8,7 +8,7 @@
   if (hex(P.get("c1"))) { S.setProperty("--neon-rgb", rgb(P.get("c1"))); var n = parseInt(P.get("c1"), 16); S.setProperty("--sobre", (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 150 ? "#06090f" : "#ffffff"); }
   if (hex(P.get("c2"))) S.setProperty("--neon2-rgb", rgb(P.get("c2")));
   var br = parseInt(P.get("br"), 10); if (br >= 0 && br <= 100) S.setProperty("--brilho", String(br / 100));
-  var fu = P.get("fu"); if (/^(aurora|grade|circuito|pontos|liso)$/.test(fu || "")) R.dataset.fundo = fu; else R.dataset.fundo = "aurora";
+  var fu = P.get("fu"); if (/^(marca|aurora|grade|circuito|pontos|liso)$/.test(fu || "")) R.dataset.fundo = fu; else R.dataset.fundo = "marca";
   var tr = parseInt(P.get("tr"), 10); if (!(tr >= 0 && tr <= 100)) tr = 30;
   S.setProperty("--painel", "color-mix(in srgb, var(--sup) " + Math.max(30, Math.round(104 - tr * 0.6)) + "%, transparent)");
   S.setProperty("--vi", Math.max(4, Math.round(66 - tr * 0.9)) + "%");
@@ -71,6 +71,9 @@
       '</svg>';
   };
   document.querySelectorAll("[data-vgx]").forEach(function (el) { window.desenharVGX(el, { brilho: el.dataset.brilho !== "0", emblema: el.dataset.emblema === "1", texto: el.dataset.texto === "1" }); });
+  /* fundo padrão da suíte: a marca do próprio app, grande e discreta, atrás dos quadros de vidro */
+  var modelo = R.dataset.fundo === "marca" && document.querySelector && document.querySelector(".fundo .modelo");
+  if (modelo) window.desenharVGX(modelo, { brilho: false, emblema: false, texto: false });
   window.TEMA_PARAMS = P;
 })();
 
@@ -111,10 +114,10 @@ window.VGX = {
   EDICOES: [["gaming", "Velox Gaming"], ["pro", "Velox Pro"]],
   /** Visual de cada edição (escolher uma edição aplica tudo isto). Igual a EDICOES em windows/tema.js e Tema.kt. */
   PRESETS: {
-    gaming: { c1: "22d3ee", c2: "a78bfa", base: "noite", br: 70, tr: 30, fu: "aurora", fo: "futurista", an: true, ti: "marca", pk: "linha", lz: "padrao", lc: "22d3ee", ed: "gaming" },
-    pro: { c1: "5b9dff", c2: "4a7fd6", base: "grafite", br: 0, tr: 20, fu: "liso", fo: "redondo", an: false, ti: "mono", pk: "fino", lz: "branca", lc: "5b9dff", ed: "pro" }
+    gaming: { c1: "22d3ee", c2: "a78bfa", base: "noite", br: 70, tr: 30, fu: "marca", fo: "futurista", an: true, ti: "marca", pk: "linha", lz: "padrao", lc: "22d3ee", ed: "gaming" },
+    pro: { c1: "5b9dff", c2: "4a7fd6", base: "grafite", br: 0, tr: 20, fu: "marca", fo: "redondo", an: false, ti: "mono", pk: "fino", lz: "branca", lc: "5b9dff", ed: "pro" }
   },
-  FUNDOS: [["aurora", "Aurora"], ["grade", "Grade"], ["circuito", "Circuito"], ["pontos", "Pontos"], ["liso", "Liso"]],
+  FUNDOS: [["marca", "Logo do app"], ["aurora", "Aurora"], ["grade", "Grade"], ["circuito", "Circuito"], ["pontos", "Pontos"], ["liso", "Liso"]],
   mistura: function (hex) { var n = parseInt(hex, 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, h = function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? "0" : "") + v.toString(16); }; return h(r * 0.55 + 10) + h(g * 0.5) + h(b * 0.7 + 20); },
   params: function (t) {
     var b = (this.BASES.filter(function (x) { return x[0] === t.base; })[0]) || this.BASES[0];
@@ -122,6 +125,6 @@ window.VGX = {
   },
   doEndereco: function (P) {
     var g = function (k, d) { var v = P.get(k); return v == null ? d : v; };
-    return { c1: g("c1", "22d3ee"), c2: g("c2", "a78bfa"), base: g("base", "noite"), br: +g("br", "70"), tr: +g("tr", "30"), fu: g("fu", "aurora"), fo: g("fo", "futurista"), an: g("an", "1") !== "0", ti: g("ti", "marca"), pk: g("pk", "linha"), dim: +g("dim", "35"), lz: g("lz", "padrao"), lc: g("lc", "22d3ee"), ed: g("ed", "gaming") === "pro" ? "pro" : "gaming" };
+    return { c1: g("c1", "22d3ee"), c2: g("c2", "a78bfa"), base: g("base", "noite"), br: +g("br", "70"), tr: +g("tr", "30"), fu: g("fu", "marca"), fo: g("fo", "futurista"), an: g("an", "1") !== "0", ti: g("ti", "marca"), pk: g("pk", "linha"), dim: +g("dim", "35"), lz: g("lz", "padrao"), lc: g("lc", "22d3ee"), ed: g("ed", "gaming") === "pro" ? "pro" : "gaming" };
   }
 };

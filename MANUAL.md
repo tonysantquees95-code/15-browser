@@ -19,4 +19,5 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-11-29 | Ícones no lugar dos emojis; fundo padrão com a marca e botão de menu abaixo dela na tela inicial | `assets/inicio.html`, `assets/vgx.js`, `vgx.css`, `Tema.kt`, `windows/tema.js` |
 | 2026-11-27 | Manual criado | `MANUAL.md` |

@@ -29,7 +29,7 @@ const BUSCADORES = {
   bing: (q) => "https://www.bing.com/search?q=" + encodeURIComponent(q),
 };
 const NOMES_BUSCADOR = { google: "Google", duckduckgo: "DuckDuckGo", bing: "Bing" };
-const TEMA = "c1=22d3ee&c2=a78bfa&bg=070b14&sup=0d1530&campo=141e40&su=8fa0cf&tx=ffffff&br=70&fu=aurora&fo=futurista&an=1&base=noite&ti=marca&pk=linha&dim=35&tr=30";
+const TEMA = "c1=22d3ee&c2=a78bfa&bg=070b14&sup=0d1530&campo=141e40&su=8fa0cf&tx=ffffff&br=70&fu=marca&fo=futurista&an=1&base=noite&ti=marca&pk=linha&dim=35&tr=30";
 const INTERNAS = { downloads: "downloads.html", ajustes: "ajustes.html", historico: "historico.html" };
 const PERMISSOES_COM_PERGUNTA = { media: "usar a câmera ou o microfone", geolocation: "saber a sua localização", notifications: "enviar notificações", midi: "usar dispositivos MIDI", "clipboard-read": "ler a área de transferência", "display-capture": "gravar a sua tela" };
 const PERMISSOES_LIBERADAS = new Set(["fullscreen", "pointerLock", "clipboard-sanitized-write", "keyboardLock"]);
@@ -493,6 +493,8 @@ function fecharAba(id) {
 }
 
 function acaoVelox(aba, u) {
+  // o botão de menu só vale na página inicial do próprio Velox
+  if (u.hostname === "menu") { if (aba.interna === "inicio") abrirPop("menu"); return; }
   if (u.hostname === "buscar") {
     const destino = resolverEntrada(u.searchParams.get("q") || "");
     if (destino) { aba.interna = null; aba.view.webContents.loadURL(destino); }

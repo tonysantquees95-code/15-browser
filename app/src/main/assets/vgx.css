@@ -98,3 +98,12 @@ html[data-edicao="pro"] * { text-shadow: none !important; }
 html[data-edicao="pro"] .so-gaming { display: none; }
 html[data-edicao="pro"] .vgx-pro { width: min(42vw, 170px); margin: 0 auto; }
 html[data-edicao="pro"] .trilho .vgx-pro, html[data-edicao="pro"] .previa .vgx-pro { width: 100%; }
+
+/* fundo "Logo do app" */
+html[data-fundo="marca"] .fundo .modelo { opacity: 1; display: grid; place-items: center; }
+html[data-fundo="marca"] .fundo .modelo .vgx { width: min(112vw, 760px); max-height: 80vh; opacity: .17; }
+html[data-fundo="marca"] .fundo .modelo .vgx * { animation: none; }
+/* tamanhos que valem também na edição Pro */
+html[data-edicao] .canto .canto-marca .vgx { width: 54px; margin: 0; }
+html[data-edicao][data-fundo="marca"] .fundo .modelo .vgx { width: min(112vw, 760px); margin: 0; }
+html[data-edicao="pro"][data-fundo="marca"] .fundo .modelo .vgx { opacity: .07; }

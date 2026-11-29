@@ -68,6 +68,7 @@ object Apresentacao {
         Novidade(23, "2026-11-25", "novo", "Traduzir página", "No painel, em Nesta página, toque em “Traduzir página” para ver o site em português. Toque de novo, agora em “Ver original”, para voltar. O endereço da página é enviado ao Google Tradutor só quando você pede."),
         Novidade(24, "2026-11-26", "correcao", "Ícones de volta", "Depois da última atualização, os ícones do painel podiam não aparecer. Já voltaram ao normal."),
         Novidade(25, "2026-11-29", "melhoria", "Ícones no lugar dos emojis", "A apresentação, as permissões e a escolha de edição agora usam ícones no visual do Velox, no lugar dos emojis."),
+        Novidade(26, "2026-11-29", "melhoria", "Visual novo na tela inicial", "No celular e no computador, a tela inicial tem a marca no canto com o botão do menu logo abaixo, e a logo do Velox virou o fundo padrão. Quem já escolheu outro fundo continua com ele; dá para trocar em Visual (Android) ou Ajustes › Tema (Windows).")
     )
 
     fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }

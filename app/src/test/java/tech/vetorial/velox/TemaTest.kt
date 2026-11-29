@@ -33,7 +33,7 @@ class TemaTest {
         assertEquals(0xFFA78BFA.toInt(), t.secundaria)
         assertEquals(100, t.brilho)
         assertFalse(t.redondo)
-        assertTrue(t.params().contains("fu=aurora"))
+        assertTrue(t.params().contains("fu=marca"))
         assertFalse(t.params().contains("script"))
     }
 
@@ -124,7 +124,7 @@ class ImagensTest {
         assertTrue(pro.pro)
         assertTrue(pro.redondo)
         assertFalse(pro.animacoes)
-        assertEquals("liso", pro.params().split('&').first { it.startsWith("fu=") }.substringAfter('='))
+        assertEquals("marca", pro.params().split('&').first { it.startsWith("fu=") }.substringAfter('='))
         assertEquals(0xFF5B9DFF.toInt(), pro.destaque)
         val volta = Tema.daString(Tema.aplicarEdicao(pro.params(), "gaming"))
         assertFalse(volta.pro)

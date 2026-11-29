@@ -87,10 +87,17 @@ html.com-abertura .abertura { display: grid; }
 @keyframes surge { 0% { opacity: 0; transform: scale(2.6); filter: blur(10px); } 60% { opacity: 1; } 100% { opacity: 1; transform: scale(1); filter: none; } }
 @keyframes clarao { 0% { opacity: 0 } 45% { opacity: 1 } 100% { opacity: 0 } }
 @keyframes some { to { opacity: 0; visibility: hidden; } }
+.canto { position: absolute; top: 12px; left: 12px; z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.canto-marca .vgx { width: 54px; }
+.canto button { width: 48px; height: 40px; display: grid; place-items: center; color: var(--tx); cursor: pointer; padding: 0; }
+.canto button svg { width: 22px; height: 22px; }
+@media (max-width: 760px) { body { padding-top: 78px; } .topo { margin-top: 0; } }
 </style>
 </head>
 <body>
 <div class="fundo"><i class="modelo"></i><i class="varredura"></i></div>
+<!-- padrão da suíte: a marca no canto de cima e o botão do menu logo abaixo dela -->
+<div class="canto"><div class="canto-marca" data-vgx data-emblema="0" data-brilho="0" aria-hidden="true"></div><button type="button" id="abre-menu" class="vidro" aria-label="Abrir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div class="abertura"><div data-vgx data-emblema="1" data-texto="1"></div></div>
 <div class="topo entrada">
   <div class="marca-luz" data-vgx data-emblema="1"></div>
@@ -159,6 +166,7 @@ html.com-abertura .abertura { display: grid; }
   var $ = function (id) { return document.getElementById(id); };
   $("n1").textContent = P.get("n1") || "0"; $("n2").textContent = P.get("n2") || "0"; $("n3").textContent = P.get("ad") === "0" ? "OFF" : "ON";
   $("mot").textContent = P.get("bus") ? "Buscando com " + P.get("bus") : "";
+  $("abre-menu").addEventListener("click", function () { location.href = "velox://menu"; });
   $("f").addEventListener("submit", function (e) { e.preventDefault(); var q = $("q").value.trim(); if (q) location.href = "velox://buscar?q=" + encodeURIComponent(q); });
 
   /* ---- atalhos (ficam guardados neste aparelho) ---- */

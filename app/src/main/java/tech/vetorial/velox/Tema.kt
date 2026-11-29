@@ -53,13 +53,13 @@ class Tema private constructor(private val campos: Map<String, String>) {
         private val HEX = Regex("[0-9a-fA-F]{6}")
         private val CHAVES = listOf("c1", "c2", "bg", "sup", "campo", "su", "tx", "br", "fu", "fo", "an", "base", "ti", "pk", "dim", "tr", "lz", "lc", "ed")
         private val PADRAO = mapOf("c1" to "22d3ee", "c2" to "a78bfa", "bg" to "070b14", "sup" to "0d1530", "campo" to "141e40", "su" to "8fa0cf", "tx" to "ffffff",
-            "br" to "70", "fu" to "aurora", "fo" to "futurista", "an" to "1", "base" to "noite", "ti" to "marca", "pk" to "linha", "dim" to "35", "tr" to "30", "lz" to "padrao", "lc" to "22d3ee", "ed" to "gaming")
+            "br" to "70", "fu" to "marca", "fo" to "futurista", "an" to "1", "base" to "noite", "ti" to "marca", "pk" to "linha", "dim" to "35", "tr" to "30", "lz" to "padrao", "lc" to "22d3ee", "ed" to "gaming")
 
         /** Cores e estilo de cada edição (escolher uma edição aplica tudo isto; depois a pessoa ajusta o que quiser). */
         val EDICOES: Map<String, Map<String, String>> = mapOf(
             "gaming" to PADRAO + ("ed" to "gaming"),
             "pro" to mapOf("c1" to "5b9dff", "c2" to "4a7fd6", "bg" to "0f1115", "sup" to "171a21", "campo" to "20242d", "su" to "9aa3b2", "tx" to "ffffff",
-                "br" to "0", "fu" to "liso", "fo" to "redondo", "an" to "0", "base" to "grafite", "ti" to "mono", "pk" to "fino", "tr" to "20", "lz" to "branca", "lc" to "5b9dff", "ed" to "pro")
+                "br" to "0", "fu" to "marca", "fo" to "redondo", "an" to "0", "base" to "grafite", "ti" to "mono", "pk" to "fino", "tr" to "20", "lz" to "branca", "lc" to "5b9dff", "ed" to "pro")
         )
 
         /** Troca de edição: aplica o visual dela por cima do tema atual (o escurecer da foto fica como está). */
@@ -68,7 +68,7 @@ class Tema private constructor(private val campos: Map<String, String>) {
             novo.putAll(EDICOES[ed] ?: EDICOES.getValue("gaming"))
             return CHAVES.joinToString("&") { it + "=" + (novo[it] ?: PADRAO[it]) }
         }
-        private val FUNDOS = setOf("aurora", "grade", "circuito", "pontos", "liso")
+        private val FUNDOS = setOf("marca", "aurora", "grade", "circuito", "pontos", "liso")
         private val BASES = setOf("noite", "carvao", "vinho", "floresta", "grafite")
         private val LUZES = setOf("padrao", "rgb", "branca", "cor")
         private val ESTILOS = setOf("marca", "neon", "mono")

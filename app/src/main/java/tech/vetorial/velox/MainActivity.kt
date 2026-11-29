@@ -2210,6 +2210,11 @@ class MainActivity : Activity() {
             val u = req.url
             val esquema = u.scheme ?: ""
             if (esquema == "velox") {
+                // o botão de menu só vale na página inicial do próprio Velox (um site não pode abrir o painel)
+                if (u.host == "menu") {
+                    if ((view.url ?: "").startsWith(INICIO)) abrirPainel("mais", true)
+                    return true
+                }
                 val q = u.getQueryParameter("q") ?: ""
                 if (q.isNotBlank()) view.loadUrl(Enderecos.resolver(q, Buscador.porId(ajustes.buscador)))
                 return true

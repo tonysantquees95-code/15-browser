@@ -32,7 +32,7 @@ test("trocar de edição aplica o visual dela e trocar de volta restaura o gamin
   const { aplicarEdicao } = require("../tema");
   const pro = doTexto(aplicarEdicao("c1=ff2a3d&fu=grade&dim=60", "pro"));
   assert.equal(pro.ed, "pro");
-  assert.equal(pro.fu, "liso");
+  assert.equal(pro.fu, "marca");
   assert.equal(pro.fo, "redondo");
   assert.equal(pro.an, "0");
   assert.equal(pro.dim, "60", "o escurecer da foto não muda");
