@@ -43,26 +43,56 @@
   function sep() { return el("div", "sep"); }
   function tamanho(b) { if (!b) return ""; var u = ["B", "KB", "MB", "GB"], i = 0; while (b >= 1024 && i < 3) { b /= 1024; i++; } return b.toFixed(i > 1 ? 1 : 0).replace(".", ",") + " " + u[i]; }
 
-  function desenharMenu(c) {
-    if (D.recebidas && D.recebidas.length) {
-      c.appendChild(el("div", "titulo", "Abas enviadas para você"));
-      D.recebidas.forEach(function (r) { var b = item(r.n, { icone: "enviar", clique: acao("abrir-recebida", r.id) }); b.title = "Enviada de " + (r.de || "outro aparelho"); c.appendChild(b); });
-      c.appendChild(sep());
+  var buscaMenu = "";
+  function semAcento(t) { return t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  /** Menu padrão da suíte (modelo: Painel Dev): logo, "Ir para…", grupos e trilho de atalhos. */
+  function desenharMenu(card, focado) {
+    var menu = el("div", "s-menu"), trilho = el("div", "s-trilho");
+    card.appendChild(menu); card.appendChild(trilho);
+    var topo = el("div", "s-topo"), logo = el("span", "s-logo"); topo.appendChild(logo);
+    var nomes = el("div"); nomes.appendChild(el("b", null, "Velox")); nomes.appendChild(el("small", null, "Vetorial Tech")); topo.appendChild(nomes);
+    var fx = el("button", "s-fechar", "×"); fx.type = "button"; fx.title = "Fechar o menu"; fx.onclick = acao("fechar"); topo.appendChild(fx);
+    menu.appendChild(topo);
+    var inp = el("input", "s-busca"); inp.type = "text"; inp.placeholder = "Ir para…"; inp.value = buscaMenu; inp.spellcheck = false; inp.setAttribute("aria-label", "Procurar no menu");
+    menu.appendChild(inp);
+    var c = el("div", "s-lista"); menu.appendChild(c);
+    montarItens(c);
+    function filtrar() {
+      var q = semAcento(buscaMenu.trim()), titulo = null;
+      Array.prototype.forEach.call(c.children, function (e) {
+        if (e.classList.contains("s-grupo")) { if (titulo) titulo.hidden = !titulo.dataset.tem; titulo = e; e.dataset.tem = ""; return; }
+        var some = !!q && semAcento(e.textContent).indexOf(q) < 0;
+        e.hidden = some; if (!some && titulo) titulo.dataset.tem = "1";
+      });
+      if (titulo) titulo.hidden = !titulo.dataset.tem;
     }
+    inp.oninput = function () { buscaMenu = inp.value; filtrar(); };
+    filtrar();
+    if (focado) setTimeout(function () { inp.focus(); }, 0);
+    [["Nova aba", "aba", "nova-aba"], ["Anônima", "anon", "anonima"], ["Captura", "captura", "captura"], ["Gamer", "gamer", "gamer"]].forEach(function (a) {
+      var b = el("button", "s-atalho"); b.type = "button"; b.title = a[0]; var i = el("i"); i.appendChild(icone(a[1])); b.appendChild(i); b.appendChild(el("span", null, a[0])); b.onclick = acao(a[2]); trilho.appendChild(b);
+    });
+  }
+  function grupo(nome) { return el("div", "s-grupo", nome); }
+
+  function montarItens(c) {
+    if (D.recebidas && D.recebidas.length) {
+      c.appendChild(grupo("Abas enviadas para você"));
+      D.recebidas.forEach(function (r) { var b = item(r.n, { icone: "enviar", clique: acao("abrir-recebida", r.id) }); b.title = "Enviada de " + (r.de || "outro aparelho"); c.appendChild(b); });
+    }
+    c.appendChild(grupo("Navegar"));
     c.appendChild(item("Nova aba", { icone: "aba", atalho: "Ctrl+T", clique: acao("nova-aba") }));
     c.appendChild(item("Nova aba anônima", { icone: "anon", atalho: "Ctrl+Shift+N", clique: acao("anonima") }));
-    c.appendChild(sep());
     c.appendChild(item("Histórico", { icone: "hist", seta: true, aberto: D.sub === "historico", clique: sub("historico"), sobre: sub("historico") }));
     c.appendChild(item("Downloads", { icone: "down", atalho: "Ctrl+J", seta: true, aberto: D.sub === "downloads", clique: sub("downloads"), sobre: sub("downloads") }));
     c.appendChild(item("Favoritos", { icone: "fav", seta: true, aberto: D.sub === "favoritos", clique: sub("favoritos"), sobre: sub("favoritos") }));
-    c.appendChild(sep());
+    c.appendChild(grupo("Esta página"));
     var z = el("div", "zoom"); z.appendChild(icone("zoom")); z.appendChild(el("span", "rot", "Zoom"));
     var m = el("button", null, "−"); m.onclick = acao("zoom-"); z.appendChild(m);
     z.appendChild(el("span", "valor", D.zoom + "%"));
     var p = el("button", null, "+"); p.onclick = acao("zoom+"); z.appendChild(p);
     var t = el("button", null, D.tela ? "⤡" : "⛶"); t.title = D.tela ? "Sair da tela cheia (F11)" : "Tela cheia (F11)"; t.onclick = acao("tela-cheia"); z.appendChild(t);
     c.appendChild(z);
-    c.appendChild(sep());
     c.appendChild(item("Colocar a página na área de trabalho", { icone: "atalho", clique: acao("atalho") }));
     c.appendChild(item("Imprimir…", { icone: "imp", atalho: "Ctrl+P", clique: acao("imprimir") }));
     c.appendChild(item(D.dividida ? "Fechar tela dividida" : "Tela dividida", { icone: "dividir", clique: acao("dividir") }));
@@ -73,7 +103,7 @@
     c.appendChild(item("Captura de tela", { icone: "captura", atalho: "Ctrl+Shift+S", clique: acao("captura") }));
     c.appendChild(item("Localizar na página…", { icone: "achar", atalho: "Ctrl+F", clique: acao("localizar") }));
     c.appendChild(item("Modo gamer", { icone: "gamer", atalho: "Ctrl+Shift+G", clique: acao("gamer") }));
-    c.appendChild(sep());
+    c.appendChild(grupo("Sistema"));
     c.appendChild(item("Personalizar…", { icone: "cores", clique: acao("personalizar") }));
     c.appendChild(item("Ajustes", { icone: "cfg", clique: acao("ajustes") }));
   }
@@ -165,18 +195,21 @@
 
   function desenhar(d) {
     D = d; aplicarTema(d.tema);
+    var ativo = document.activeElement, digitando = !!(ativo && ativo.classList && ativo.classList.contains("s-busca"));
+    var antiga = document.querySelector(".s-lista"), rolagem = antiga ? antiga.scrollTop : 0;
     var p = $("principal"), s = $("sub"); p.textContent = ""; s.textContent = ""; s.hidden = true;
     var direita = Math.max(8, d.larg - d.x);
-    p.className = "cartao" + (d.tipo === "abas" ? " topo" : "");
+    p.className = "cartao" + (d.tipo === "abas" ? " topo" : d.tipo === "menu" ? " suite" : "");
     p.style.right = direita + "px"; p.style.left = "auto"; p.hidden = false;
     if (d.tipo === "abas") {
       p.style.left = "8px"; p.style.right = "auto"; p.style.width = "340px";
       if (!p.firstChild) desenharAbas(p);
     } else if (d.tipo === "menu") {
-      p.style.width = "300px"; desenharMenu(p);
+      p.style.width = "352px"; desenharMenu(p, digitando);
+      var nova = p.querySelector(".s-lista"); if (nova) nova.scrollTop = rolagem;
       if (d.sub) {
         s.hidden = false; s.style.width = d.sub === "downloads" ? "340px" : "320px";
-        s.style.right = (direita + 300 + 8) + "px";
+        s.style.right = (direita + 352 + 8) + "px";
         if (d.sub === "downloads") desenharDownloads(s); else if (d.sub === "historico") desenharHistorico(s); else desenharFavoritos(s);
       }
     } else { p.style.width = "340px"; desenharDownloads(p); }

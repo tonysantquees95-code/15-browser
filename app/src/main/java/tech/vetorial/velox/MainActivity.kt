@@ -796,6 +796,7 @@ class MainActivity : Activity() {
         if (u.scheme != "velox") return true
         when (u.host) {
             "fechar" -> fecharPainel()
+            "secao" -> abrirPainel(u.getQueryParameter("a") ?: "abas")
             "nova" -> { fecharPainel(); novaAba(null, false) }
             "enviar-aba" -> { fecharPainel(); enviarAbaAtual() }
             "rec-abrir" -> { val id = u.getQueryParameter("id") ?: ""; fecharPainel(); abrirRecebida(id) }
@@ -2212,7 +2213,7 @@ class MainActivity : Activity() {
             if (esquema == "velox") {
                 // o botão de menu só vale na página inicial do próprio Velox (um site não pode abrir o painel)
                 if (u.host == "menu") {
-                    if ((view.url ?: "").startsWith(INICIO)) abrirPainel("mais", true)
+                    if ((view.url ?: "").startsWith(INICIO)) abrirPainel("menu", true)
                     return true
                 }
                 val q = u.getQueryParameter("q") ?: ""

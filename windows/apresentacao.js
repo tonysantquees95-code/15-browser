@@ -61,7 +61,7 @@ const NOVIDADES = [
   { id: 27, data: "2026-11-25", tipo: "novo", titulo: "Traduzir página", texto: "No menu dos três pontinhos, clique em “Traduzir para o português” para ver o site traduzido. Clique em “Ver a página original” para voltar. O endereço da página é enviado ao Google Tradutor só quando você pede." },
   { id: 28, data: "2026-11-26", tipo: "correcao", titulo: "Abas e botões de volta", texto: "Depois da última atualização, as abas lá em cima e os botões de baixo (voltar, avançar, início, recarregar e ajustes) podiam não aparecer. Já voltaram ao normal." },
   { id: 29, data: "2026-11-29", tipo: "melhoria", titulo: "Ícones no lugar dos emojis", texto: "A apresentação, as permissões, a escolha de edição e o cadeado do endereço agora usam ícones no visual do Velox, no lugar dos emojis." },
-  { id: 30, data: "2026-11-29", tipo: "melhoria", titulo: "Visual novo na tela inicial", texto: "No celular e no computador, a tela inicial tem a marca no canto com o botão do menu logo abaixo, e a logo do Velox virou o fundo padrão. Quem já escolheu outro fundo continua com ele; dá para trocar em Visual (Android) ou Ajustes › Tema (Windows)." },
+  { id: 30, data: "2026-11-29", tipo: "melhoria", titulo: "Visual novo na tela inicial", texto: "O menu aberto pelo canto agora segue o padrão da suíte, com grupos e atalhos. No celular e no computador, a tela inicial tem a marca no canto com o botão do menu logo abaixo, e a logo do Velox virou o fundo padrão. Quem já escolheu outro fundo continua com ele; dá para trocar em Visual (Android) ou Ajustes › Tema (Windows)." },
 ];
 
 const ROTULO = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };
