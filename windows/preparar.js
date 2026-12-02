@@ -1,4 +1,4 @@
-// Copia a página inicial do Velox Android (a mesma do celular) para dentro do app do Windows.
+// Copia a página inicial do Vixial Android (a mesma do celular) para dentro do app do Windows.
 const fs = require("fs"), path = require("path");
 const de = path.join(__dirname, "..", "app", "src", "main", "assets");
 const para = path.join(__dirname, "inicio");

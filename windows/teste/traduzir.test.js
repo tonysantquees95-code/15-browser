@@ -19,7 +19,7 @@ test("não traduz o que não é site nem o que já é tradução", () => {
   assert.equal(urlOriginal("https://exemplo.com/"), null);
 });
 
-test("PDF e lugares do Vindex", () => {
+test("PDF e lugares do Vindexial", () => {
   assert.ok(ehPdf("Contrato.PDF"));
   assert.ok(!ehPdf("foto.png"));
   const env = { LOCALAPPDATA: "C:\\Users\\a\\AppData\\Local", ProgramFiles: "C:\\Program Files" };

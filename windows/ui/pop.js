@@ -50,7 +50,7 @@
     var menu = el("div", "s-menu"), trilho = el("div", "s-trilho");
     card.appendChild(menu); card.appendChild(trilho);
     var topo = el("div", "s-topo"), logo = el("span", "s-logo"); topo.appendChild(logo);
-    var nomes = el("div"); nomes.appendChild(el("b", null, "Velox")); nomes.appendChild(el("small", null, "Vetorial Tech")); topo.appendChild(nomes);
+    var nomes = el("div"); nomes.appendChild(el("b", null, "Vixial")); nomes.appendChild(el("small", null, "Vetorial Tech")); topo.appendChild(nomes);
     var fx = el("button", "s-fechar", "×"); fx.type = "button"; fx.title = "Fechar o menu"; fx.onclick = acao("fechar"); topo.appendChild(fx);
     menu.appendChild(topo);
     var inp = el("input", "s-busca"); inp.type = "text"; inp.placeholder = "Ir para…"; inp.value = buscaMenu; inp.spellcheck = false; inp.setAttribute("aria-label", "Procurar no menu");
@@ -154,7 +154,7 @@
         // dois botões com os ícones do app: abrir o arquivo agora, ou só mostrar onde ele ficou
         var acoes = el("div", "dl-acoes");
         var botoes = [["abrir", "Abrir", "download-abrir"], ["pasta", "Abrir pasta", "download-pasta"]];
-        if (d.pdf && d.comVindex) botoes.unshift(["vindex", "Abrir no Vindex", "download-vindex"]);
+        if (d.pdf && d.comVindex) botoes.unshift(["vindex", "Abrir no Vindexial", "download-vindex"]);
         botoes.forEach(function (a) {
           var bt = el("button", "dl-bt"); bt.type = "button"; bt.title = a[1];
           bt.appendChild(icone(a[0])); bt.appendChild(el("span", null, a[1]));

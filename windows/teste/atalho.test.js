@@ -21,7 +21,7 @@ test("só http e https viram atalho", () => {
 test("nome sugerido usa o título ou o site", () => {
   assert.equal(nomeSugerido("Minha loja", "https://a.com"), "Minha loja");
   assert.equal(nomeSugerido("", "https://www.youtube.com/watch?v=1"), "youtube.com");
-  assert.equal(nomeSugerido("Velox", "https://www.bing.com"), "bing.com");
+  assert.equal(nomeSugerido("Vixial", "https://www.bing.com"), "bing.com");
 });
 
 test(".ico leva o PNG inteiro e o cabeçalho certo", () => {

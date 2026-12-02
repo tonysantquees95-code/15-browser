@@ -64,7 +64,7 @@ class Ajustes(contexto: Context) {
         get() = p.getBoolean("escuros", false)
         set(v) { p.edit().putBoolean("escuros", v).apply() }
 
-    /** Páginas ficam transparentes e mostram o fundo do Velox (ligado por padrão). */
+    /** Páginas ficam transparentes e mostram o fundo do Vixial (ligado por padrão). */
     var sitesNoTema: Boolean
         get() = p.getBoolean("sites_no_tema", true)
         set(v) { p.edit().putBoolean("sites_no_tema", v).apply() }
@@ -77,12 +77,12 @@ class Ajustes(contexto: Context) {
         get() = p.getBoolean("tela_ligada", false)
         set(v) { p.edit().putBoolean("tela_ligada", v).apply() }
 
-    /** Quantos anúncios e rastreadores o Velox já barrou desde que foi instalado. */
+    /** Quantos anúncios e rastreadores o Vixial já barrou desde que foi instalado. */
     var bloqueadosTotal: Long
         get() = p.getLong("bloqueados_total", 0L)
         set(v) { p.edit().putLong("bloqueados_total", v).apply() }
 
-    /** Quando o Velox procurou atualização pela última vez (milissegundos). */
+    /** Quando o Vixial procurou atualização pela última vez (milissegundos). */
     var ultimaConferencia: Long
         get() = p.getLong("ultima_conferencia", 0L)
         set(v) { p.edit().putLong("ultima_conferencia", v).apply() }
@@ -111,7 +111,7 @@ class Ajustes(contexto: Context) {
         get() = p.getInt("novidades_vistas", -1)
         set(v) { p.edit().putInt("novidades_vistas", v).apply() }
 
-    /** Já perguntou na primeira abertura se o Velox deve ser o navegador principal. */
+    /** Já perguntou na primeira abertura se o Vixial deve ser o navegador principal. */
     var perguntouPadrao: Boolean
         get() = p.getBoolean("perguntou_padrao", false)
         set(v) { p.edit().putBoolean("perguntou_padrao", v).apply() }

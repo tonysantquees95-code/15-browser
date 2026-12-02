@@ -1,4 +1,4 @@
-/* Visual gamer do Velox: usado pela página inicial e pelo painel. As cores vêm do tema (vgx.js troca as variáveis). */
+/* Visual gamer do Vixial: usado pela página inicial e pelo painel. As cores vêm do tema (vgx.js troca as variáveis). */
 :root {
   --neon: #22d3ee; --neon2: #a78bfa; --neon-rgb: 34, 211, 238; --neon2-rgb: 167, 139, 250;
   --bg: #070b14; --sup: #0d1530; --campo: #141e40; --tx: #ffffff; --su: #8fa0cf; --sobre: #06121a;
@@ -82,7 +82,7 @@ html[data-anim="0"][data-luz] .vgx .corre { animation: none; }
 html[data-anim="0"] .vgx .pulso, html[data-anim="0"] .vgx .corre, html[data-anim="0"] .vgx .gira, html[data-anim="0"] .vgx .gira-r { animation: none; }
 html[data-anim="0"] .vgx .pulso { display: none; }
 
-/* ---------- Edição Pro: o mesmo Velox, sem firula (sem brilho, LED, trilhas, cantos cortados nem fundo animado) ---------- */
+/* ---------- Edição Pro: o mesmo Vixial, sem firula (sem brilho, LED, trilhas, cantos cortados nem fundo animado) ---------- */
 html[data-edicao="pro"] .fundo { background: var(--bg); }
 html[data-edicao="pro"] .fundo > i { display: none; }
 html[data-edicao="pro"] .vidro, html[data-edicao="pro"] .botao, html[data-edicao="pro"] .chip { clip-path: none; border-radius: 12px; box-shadow: none; backdrop-filter: none; }

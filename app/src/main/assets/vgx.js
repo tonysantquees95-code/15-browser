@@ -1,4 +1,4 @@
-/* Tema e marca VX do Velox (compartilhado pelas páginas). Lê o tema do endereço (?c1=..&c2=..) e aplica nas variáveis de CSS. */
+/* Tema e marca VX do Vixial (compartilhado pelas páginas). Lê o tema do endereço (?c1=..&c2=..) e aplica nas variáveis de CSS. */
 (function () {
   var P = new URLSearchParams(location.search), R = document.documentElement, S = R.style;
   var hex = function (v) { return /^[0-9a-fA-F]{6}$/.test(v || ""); };
@@ -46,9 +46,9 @@
     if (pro) {
       /* Edição Pro: as mesmas letras V e X, lisas e na cor de destaque, sem brilho, trilhas nem luz. */
       var vbp = texto ? "-14 -14 428 330" : "-14 -14 428 218";
-      alvo.innerHTML = '<svg class="vgx vgx-pro" viewBox="' + vbp + '" role="img" aria-label="Velox Pro">' +
+      alvo.innerHTML = '<svg class="vgx vgx-pro" viewBox="' + vbp + '" role="img" aria-label="Vixial Pro">' +
         '<g style="fill:var(--neon)">' + poly("") + '</g>' +
-        (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="50" letter-spacing="6" style="fill:var(--tx)">VELOX</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="600" font-size="26" letter-spacing="14" style="fill:var(--su)">PRO</text>' : '') +
+        (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="50" letter-spacing="6" style="fill:var(--tx)">VIXIAL</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="600" font-size="26" letter-spacing="14" style="fill:var(--su)">PRO</text>' : '') +
         '</svg>';
       return;
     }
@@ -67,7 +67,7 @@
       '<g class="corredores" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#' + id + 'g)">' +
         [LETRAS.x1, LETRAS.x2, LETRAS.v].map(function (d, j) { return '<path class="corre a" pathLength="100" d="' + d + '" style="animation-delay:-' + (j * 0.9).toFixed(1) + 's"/><path class="corre b" pathLength="100" d="' + d + '" style="animation-delay:-' + (1.6 + j * 0.9).toFixed(1) + 's"/>'; }).join("") + '</g>' +
       '<path d="M16 14 L56 14 L100 130 M236 14 L260 14 L392 178" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="6"/>' +
-      (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="800" font-size="50" letter-spacing="6" fill="#9fb0cc">VELOX GAMING</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="14" fill="#8fa0cf">SEARCH</text>' : '') +
+      (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="800" font-size="50" letter-spacing="6" fill="#9fb0cc">VIXIAL GAMING</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="14" fill="#8fa0cf">SEARCH</text>' : '') +
       '</svg>';
   };
   document.querySelectorAll("[data-vgx]").forEach(function (el) { window.desenharVGX(el, { brilho: el.dataset.brilho !== "0", emblema: el.dataset.emblema === "1", texto: el.dataset.texto === "1" }); });
@@ -111,7 +111,7 @@ window.VGX = {
     else corpo = cam(W, 1.9);
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + def + corpo + '</svg>';
   },
-  EDICOES: [["gaming", "Velox Gaming"], ["pro", "Velox Pro"]],
+  EDICOES: [["gaming", "Vixial Gaming"], ["pro", "Vixial Pro"]],
   /** Visual de cada edição (escolher uma edição aplica tudo isto). Igual a EDICOES em windows/tema.js e Tema.kt. */
   PRESETS: {
     gaming: { c1: "22d3ee", c2: "a78bfa", base: "noite", br: 70, tr: 30, fu: "marca", fo: "futurista", an: true, ti: "marca", pk: "linha", lz: "padrao", lc: "22d3ee", ed: "gaming" },

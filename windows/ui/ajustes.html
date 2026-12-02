@@ -2,12 +2,12 @@
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Ajustes</title>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' file:; style-src 'self' 'unsafe-inline'">
 <link rel="stylesheet" href="comum.css"><script src="tema.js"></script></head><body><main>
-<h1>Ajustes do Velox</h1><p class="sub" id="versao"></p>
+<h1>Ajustes do Vixial</h1><p class="sub" id="versao"></p>
 
 <section class="cartao"><h2>Privacidade e bloqueio</h2>
   <label class="linha"><span>Bloquear anúncios e rastreadores <span class="s nota" id="bloq-n"></span></span><input type="checkbox" id="bloqueio"></label>
   <p class="nota" id="bloq-modo"></p>
-  <label class="linha"><span>Continuar de onde parou ao abrir o Velox</span><input type="checkbox" id="continuar"></label>
+  <label class="linha"><span>Continuar de onde parou ao abrir o Vixial</span><input type="checkbox" id="continuar"></label>
   <label class="linha"><span>Mostrar a barra de favoritos</span><input type="checkbox" id="barrafav"></label>
 </section>
 
@@ -20,20 +20,20 @@
 
 <section class="cartao"><h2>Tema</h2>
   <p class="nota">As mesmas escolhas do celular. Se a sincronização do tema estiver ligada, o que você escolher aqui aparece no celular e vice-versa (a foto de fundo não vai junto: é grande demais).</p>
-  <p class="rot">Edição do Velox</p><div class="chips" id="t-edicao"></div>
+  <p class="rot">Edição do Vixial</p><div class="chips" id="t-edicao"></div>
   <p class="nota">Gaming tem neon, LED e fundo animado. Pro é limpo, sem brilho nem animações. Ao trocar, as cores e o estilo da edição são aplicados e você ajusta o que quiser depois.</p>
   <p class="rot">Cores</p><div class="chips" id="t-cores"></div>
   <p class="rot">Base</p><div class="chips" id="t-bases"></div>
   <p class="rot">Fundo da página inicial</p><div class="chips" id="t-fundos"></div>
   <p class="rot">Foto de fundo</p>
-  <p class="nota">Busque uma foto na internet, abra a que gostar e clique com o botão direito nela: “Usar imagem como fundo do Velox”. Ou escolha uma foto do computador.</p>
+  <p class="nota">Busque uma foto na internet, abra a que gostar e clique com o botão direito nela: “Usar imagem como fundo do Vixial”. Ou escolha uma foto do computador.</p>
   <div class="linha"><input type="text" id="f-busca" value="wallpaper gamer 4k" aria-label="O que buscar" style="flex:1;min-width:0"><button type="button" id="f-buscar" class="btn">Buscar fotos</button></div>
   <div class="chips"><button type="button" id="f-escolher">Escolher do computador…</button><button type="button" id="f-remover">Remover foto</button><span id="f-estado" class="nota"></span></div>
   <p class="rot">Atalhos da página inicial</p><div class="chips" id="t-estilos"></div>
   <p class="rot">Pacote de ícones</p><div class="chips" id="t-pacotes"></div>
   <p class="rot">Formato</p><div class="chips" id="t-formato"></div>
   <div class="so-gaming"><p class="rot">Luz do logo (LED)</p><div class="chips" id="t-luz"></div><div class="chips" id="t-luzcor"></div>
-  <p class="nota">A luz que corre em volta das letras do Velox na página inicial: a padrão, RGB (muda de cor), branca ou uma cor que você escolher.</p></div>
+  <p class="nota">A luz que corre em volta das letras do Vixial na página inicial: a padrão, RGB (muda de cor), branca ou uma cor que você escolher.</p></div>
   <label class="linha"><span>Animações</span><input type="checkbox" id="t-an"></label>
   <label class="linha so-gaming"><span>Brilho do neon</span><input type="range" id="t-br" min="0" max="100"></label>
   <label class="linha"><span>Escurecer a foto de fundo</span><input type="range" id="t-dim" min="0" max="80"></label>
@@ -41,10 +41,10 @@
 </section>
 
 <section class="cartao"><h2>Barra de rolagem</h2>
-  <p class="nota">Vale para todos os sites e telas do Velox. Por padrão ela fica invisível e só aparece quando o mouse passa por cima.</p>
+  <p class="nota">Vale para todos os sites e telas do Vixial. Por padrão ela fica invisível e só aparece quando o mouse passa por cima.</p>
   <label class="linha"><span>Aparência</span><select id="rol-modo"><option value="hover">Some até passar o mouse</option><option value="sempre">Sempre visível (fina)</option><option value="padrao">Padrão do Windows</option></select></label>
   <label class="linha"><span>Espessura <span class="s nota" id="rol-n"></span></span><input type="range" id="rol-larg" min="6" max="16"></label>
-  <label class="linha"><span>Cor</span><select id="rol-cor"><option value="tema">Ciano do Velox</option><option value="roxo">Roxo</option><option value="vermelho">Vermelho gamer</option><option value="branco">Branco</option></select></label>
+  <label class="linha"><span>Cor</span><select id="rol-cor"><option value="tema">Ciano do Vixial</option><option value="roxo">Roxo</option><option value="vermelho">Vermelho gamer</option><option value="branco">Branco</option></select></label>
 </section>
 
 <section class="cartao"><h2>Senhas</h2>
@@ -65,19 +65,19 @@
 </section>
 
 <section class="cartao"><h2>Atualizações</h2>
-  <p class="nota">O Velox procura versão nova sozinho a cada poucas horas e avisa. Você escolhe quando baixar e quando instalar.</p>
+  <p class="nota">O Vixial procura versão nova sozinho a cada poucas horas e avisa. Você escolhe quando baixar e quando instalar.</p>
   <p class="nota" id="atu-versao"></p>
   <div class="barra-atu" id="atu-barra" hidden><i id="atu-barra-i"></i></div>
   <div class="linha"><span><button type="button" id="atu-procurar" class="btn">Verificar atualizações</button> <button type="button" id="atu-baixar" class="p" hidden>Baixar</button> <button type="button" id="atu-instalar" class="p" hidden>Instalar agora</button></span><span id="atu-msg" class="nota" role="status"></span></div>
 </section>
 
-<section class="cartao"><h2>Sobre o Velox</h2>
+<section class="cartao"><h2>Sobre o Vixial</h2>
   <p class="nota">Rever a apresentação das funções, ler os termos que você aceitou ou ver tudo o que já mudou e melhorou.</p>
   <div class="linha"><button type="button" id="sobre-tour" class="btn">Rever a apresentação</button><button type="button" id="sobre-termos" class="btn">Termos de uso</button><button type="button" id="sobre-novidades" class="btn">O que há de novo</button><button type="button" id="sobre-feedback" class="btn">Enviar feedback</button><button type="button" id="sobre-erro" class="btn">Reportar um erro</button></div>
 </section>
 
 <section class="cartao"><h2>Sincronização com o celular</h2>
-  <p class="nota">Entre com o seu Vetorial ID (o mesmo do Vênus, Vindex e Vortex) para levar os favoritos para os seus outros aparelhos.</p>
+  <p class="nota">Entre com o seu Vetorial ID (o mesmo do Valenial AI, Vindexial e Vortexial) para levar os favoritos para os seus outros aparelhos.</p>
   <div id="sync-fora"><div class="linha"><input type="email" id="sync-email" placeholder="E-mail do Vetorial ID"><input type="password" id="sync-senha" placeholder="Senha"><button id="sync-entrar" class="p">Entrar</button></div></div>
   <div id="sync-dentro" hidden><div class="linha"><span id="sync-info"></span><span><button id="sync-agora" class="p">Sincronizar agora</button> <button id="sync-sair" class="perigo">Sair</button></span></div></div>
   <p class="rot">O que sincronizar neste computador</p>

@@ -16,7 +16,7 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
 
-    <!-- para saber se o Vindex está instalado e poder abri-lo -->
+    <!-- para saber se o Vindexial está instalado e poder abri-lo -->
     <queries>
         <package android:name="tech.vetorial.vindex" />
     </queries>
@@ -53,7 +53,7 @@
             </intent-filter>
         </activity>
 
-        <!-- recebe o resultado da instalação da atualização do próprio Velox -->
+        <!-- recebe o resultado da instalação da atualização do próprio Vixial -->
         <receiver android:name=".InstalacaoReceiver" android:exported="false" />
     </application>
 </manifest>

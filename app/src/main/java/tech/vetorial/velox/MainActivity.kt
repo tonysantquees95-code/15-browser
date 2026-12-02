@@ -45,7 +45,7 @@ import android.widget.TextView
 import android.widget.Toast
 import java.io.ByteArrayInputStream
 
-/** Velox Search: navegador com abas, bloqueio de anúncios, temas e downloads. */
+/** Vixial Search: navegador com abas, bloqueio de anúncios, temas e downloads. */
 class MainActivity : Activity() {
 
     private lateinit var ajustes: Ajustes
@@ -125,7 +125,7 @@ class MainActivity : Activity() {
         if (u != null) { if (nova?.getBooleanExtra(EXTRA_ATALHO, false) != true) avisarOrigem(); novaAba(u, false, deFora = true) }
     }
 
-    /** Quando outro app manda um link para o Velox (somos o navegador padrão), diz qual app mandou, para a pessoa saber de onde veio. */
+    /** Quando outro app manda um link para o Vixial (somos o navegador padrão), diz qual app mandou, para a pessoa saber de onde veio. */
     private fun avisarOrigem() {
         try {
             val de = if (Build.VERSION.SDK_INT >= 22) referrer else null
@@ -201,7 +201,7 @@ class MainActivity : Activity() {
         perguntouJanelinha = System.currentTimeMillis()
         CaixaVelox(this, tema)
             .setTitle("Ligar a janelinha de vídeo")
-            .setMessage("Para o vídeo do YouTube continuar numa janela pequena quando você sair do Velox, o Android precisa que a permissão “Picture-in-picture” esteja ligada para o Velox.")
+            .setMessage("Para o vídeo do YouTube continuar numa janela pequena quando você sair do Vixial, o Android precisa que a permissão “Picture-in-picture” esteja ligada para o Vixial.")
             .setPositiveButton("Abrir configuração") { _, _ ->
                 try {
                     startActivity(Intent("android.settings.PICTURE_IN_PICTURE_SETTINGS", Uri.parse("package:$packageName")))
@@ -233,7 +233,7 @@ class MainActivity : Activity() {
                 if (tocando) { semMidiaDesde = 0L; SegundoPlano.ligar(this@MainActivity, titulo, true) }
                 else {
                     if (semMidiaDesde == 0L) semMidiaDesde = System.currentTimeMillis()
-                    // pausado de propósito (pelo botão) fica no player por 2 minutos; depois o Velox sossega
+                    // pausado de propósito (pelo botão) fica no player por 2 minutos; depois o Vixial sossega
                     if (System.currentTimeMillis() - semMidiaDesde > 120_000) { SegundoPlano.desligar(this@MainActivity); atual?.webView?.onPause(); return@consultarMidia }
                     if (SegundoPlano.tocando) SegundoPlano.ligar(this@MainActivity, titulo, false)
                 }
@@ -267,7 +267,7 @@ class MainActivity : Activity() {
                 atual?.webView?.evaluateJavascript("window.__veloxFundo=true", null)
                 SegundoPlano.ligar(this, titulo, true)
                 raizApp.postDelayed(monitorPlayer, 4000)
-            } else atual?.webView?.onPause() // nada tocando: o Velox sai de cena sem aviso nenhum
+            } else atual?.webView?.onPause() // nada tocando: o Vixial sai de cena sem aviso nenhum
         }
     }
 
@@ -316,7 +316,7 @@ class MainActivity : Activity() {
         logo = LogoVgx(this).apply {
             setOnClickListener { abrirTexto(INICIO) }
             isClickable = true
-            contentDescription = "Página inicial do Velox"
+            contentDescription = "Página inicial do Vixial"
         }
         campo = EditText(this).apply {
             hint = "Pesquisar ou digitar endereço"
@@ -404,7 +404,7 @@ class MainActivity : Activity() {
         // puxar a página para baixo recarrega (só quando a página está no topo e não é a tela inicial)
         puxar = PuxarSoNaVertical(this).apply {
             addView(conteudo, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            // páginas que rolam por dentro (apps web, como a Vênus) têm scrollY 0 mesmo no meio da lista: sem a conferência abaixo, rolar para cima recarregava a página
+            // páginas que rolam por dentro (apps web, como a Valenial AI) têm scrollY 0 mesmo no meio da lista: sem a conferência abaixo, rolar para cima recarregava a página
             setOnChildScrollUpCallback { _, _ -> val a = atual; a == null || a.url.isEmpty() || a.webView.scrollY > 0 || a.rolagemInterna }
             // exige puxar mais para recarregar, para não disparar sem querer
             setDistanceToTriggerSync(dp(140))
@@ -568,7 +568,7 @@ class MainActivity : Activity() {
         b("recarregar", "Recarregar") { atual?.webView?.reload() }
         b("captura", "Captura de tela") { capturarTela() }
         b("som", "Som da página") { alternarSom() }
-        b("painel", "Painel do Velox") { abrirPainel("jogo") }
+        b("painel", "Painel do Vixial") { abrirPainel("jogo") }
         b("lado", "Mudar a barra de lado") {
             val ordem = listOf("dir", "esq", "cima", "baixo")
             ajustes.posGameBar = ordem[(ordem.indexOf(ajustes.posGameBar) + 1) % ordem.size]
@@ -925,7 +925,7 @@ class MainActivity : Activity() {
         if (!Atalhos.enderecoValido(url)) { Toast.makeText(this, "Abra uma página da internet primeiro.", Toast.LENGTH_LONG).show(); return }
         val gerente = getSystemService(android.content.pm.ShortcutManager::class.java)
         if (gerente == null || !gerente.isRequestPinShortcutSupported) {
-            Toast.makeText(this, "Seu celular não deixa o Velox criar ícones na tela inicial. Tente pelo menu do Android: segure o ícone do Velox e arraste.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Seu celular não deixa o Vixial criar ícones na tela inicial. Tente pelo menu do Android: segure o ícone do Vixial e arraste.", Toast.LENGTH_LONG).show()
             return
         }
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), 0) }
@@ -936,7 +936,7 @@ class MainActivity : Activity() {
             maxLines = 1
         }
         col.addView(campo)
-        CaixaVelox(this, tema).setTitle("Colocar na tela inicial").setMessage("Escolha o nome do ícone. Ao tocar nele, a página abre direto no Velox.").setView(col)
+        CaixaVelox(this, tema).setTitle("Colocar na tela inicial").setMessage("Escolha o nome do ícone. Ao tocar nele, a página abre direto no Vixial.").setView(col)
             .setPositiveButton("Adicionar") { _, _ -> criarAtalho(url, campo.text.toString(), a?.webView?.favicon) }
             .setNegativeButton("Cancelar", null)
             .show()
@@ -1495,10 +1495,10 @@ class MainActivity : Activity() {
         }
     }
 
-    /** Pede ao Android para tornar o Velox o navegador principal (Android 10+); senão abre os apps padrão. */
+    /** Pede ao Android para tornar o Vixial o navegador principal (Android 10+); senão abre os apps padrão. */
     private fun pedirNavegadorPrincipal() {
         if (ehNavegadorPrincipal()) {
-            Toast.makeText(this, "O Velox já é o seu navegador principal.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "O Vixial já é o seu navegador principal.", Toast.LENGTH_SHORT).show()
             return
         }
         try {
@@ -1510,13 +1510,13 @@ class MainActivity : Activity() {
                 }
             }
             startActivity(Intent(android.provider.Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS))
-            Toast.makeText(this, "Toque em \"App de navegador\" e escolha o Velox.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Toque em \"App de navegador\" e escolha o Vixial.", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
             try { startActivity(Intent(android.provider.Settings.ACTION_SETTINGS)) } catch (e2: Exception) { /* sem tela de ajustes */ }
         }
     }
 
-    /** Só na primeira abertura: pergunta se o Velox deve ser o navegador principal. */
+    /** Só na primeira abertura: pergunta se o Vixial deve ser o navegador principal. */
     // ---------------------------------------------------------------- apresentação e "o que há de novo"
 
     private fun caixaDeTexto(texto: String): View {
@@ -1544,10 +1544,10 @@ class MainActivity : Activity() {
         if (isFinishing) return
         fun escolher(ed: String) { mudarTema(Tema.aplicarEdicao(ajustes.temaTexto, ed)); depois() }
         CaixaVelox(this, tema).setCancelable(false)
-            .setTitle("Como você quer o seu Velox?")
+            .setTitle("Como você quer o seu Vixial?")
             .setView(caixaDeTexto("O mesmo navegador, rápido e com bloqueio de anúncios, em duas edições:\n\n• Gaming: neon, luz no logo e visual de jogo.\n\n• Pro: limpo e direto, sem brilho nem animações, ideal para o trabalho.\n\nVocê pode trocar quando quiser, em Painel › Visual."))
-            .setPositiveButton("Velox Gaming") { _, _ -> escolher("gaming") }
-            .setNegativeButton("Velox Pro") { _, _ -> escolher("pro") }
+            .setPositiveButton("Vixial Gaming") { _, _ -> escolher("gaming") }
+            .setNegativeButton("Vixial Pro") { _, _ -> escolher("pro") }
             .show()
     }
 
@@ -1559,7 +1559,7 @@ class MainActivity : Activity() {
     }
 
     /**
-     * O Velox é grátis, mas só abre com Vetorial ID (uma conta para todos os apps da Vetorial Tech).
+     * O Vixial é grátis, mas só abre com Vetorial ID (uma conta para todos os apps da Vetorial Tech).
      * Sem login: caixa que não fecha, para entrar ou criar a conta na hora.
      */
     private var caixaDoId: android.app.Dialog? = null
@@ -1588,7 +1588,7 @@ class MainActivity : Activity() {
         col.addView(esqueci)
         val rolagem = android.widget.ScrollView(this).apply { addView(col) }
         val caixa = CaixaVelox(this, tema).setTitle("Entre com o Vetorial ID")
-            .setMessage("O Velox é 100% grátis, mas precisa do seu Vetorial ID: é a conta única da Vetorial Tech. Se ainda não tem, crie agora, é rápido.")
+            .setMessage("O Vixial é 100% grátis, mas precisa do seu Vetorial ID: é a conta única da Vetorial Tech. Se ainda não tem, crie agora, é rápido.")
             .setView(rolagem).setCancelable(false)
             .setPositiveButton("Entrar", null)
             .setNeutralButton("Criar conta", null)
@@ -1714,7 +1714,7 @@ class MainActivity : Activity() {
         if (isFinishing) return
         val texto = Apresentacao.TERMOS.joinToString("\n\n") { (t, c) -> "$t\n$c" }
         val b = CaixaVelox(this, tema).setCancelable(!obrigatorio)
-            .setTitle("Termos de uso do Velox")
+            .setTitle("Termos de uso do Vixial")
             .setView(caixaDeTexto(texto))
         if (obrigatorio) {
             b.setPositiveButton("Li e aceito") { _, _ -> depois() }
@@ -1738,14 +1738,14 @@ class MainActivity : Activity() {
         if (ajustes.perguntouPadrao || isFinishing || ehNavegadorPrincipal()) return
         ajustes.perguntouPadrao = true
         CaixaVelox(this, tema)
-            .setTitle("Usar o Velox como navegador principal?")
+            .setTitle("Usar o Vixial como navegador principal?")
             .setMessage("Os links que você abrir em outros apps vão abrir aqui, já com o bloqueio de anúncios. Você pode mudar isso depois em Painel > Mais.")
             .setPositiveButton("Sim, usar") { _, _ -> pedirNavegadorPrincipal() }
             .setNegativeButton("Agora não", null)
             .show()
     }
 
-    // ---------------------------------------------------------------- atualização do próprio Velox
+    // ---------------------------------------------------------------- atualização do próprio Vixial
 
     private var atualizando = false
 
@@ -1779,11 +1779,11 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    /** Mesmo jeito da Vênus: avisa da versão nova, mostra a barra do download e deixa a pessoa confirmar a instalação na tela do Android. */
+    /** Mesmo jeito da Valenial AI: avisa da versão nova, mostra a barra do download e deixa a pessoa confirmar a instalação na tela do Android. */
     private fun oferecerAtualizacao(v: Atualizador.Versao) {
         if (isFinishing) return
         CaixaVelox(this, tema)
-            .setTitle("Nova versão do Velox: 1.${v.numero}")
+            .setTitle("Nova versão do Vixial: 1.${v.numero}")
             .setMessage("A atualização mantém suas abas, favoritos, senhas e ajustes.")
             .setPositiveButton("Atualizar agora") { _, _ -> baixarAtualizacao(v) }
             .setNegativeButton("Depois", null)
@@ -1802,7 +1802,7 @@ class MainActivity : Activity() {
             addView(texto)
             addView(barra, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(10)).apply { topMargin = dp(10) })
         }
-        val dialogo = CaixaVelox(this, tema).setTitle("Atualizando o Velox").setView(col).setCancelable(false).show()
+        val dialogo = CaixaVelox(this, tema).setTitle("Atualizando o Vixial").setView(col).setCancelable(false).show()
         Thread {
             try {
                 val apk = Atualizador.baixar(this, v) { pct -> runOnUiThread { texto.text = "Baixando… $pct%"; barra.progress = pct } }
@@ -1822,7 +1822,7 @@ class MainActivity : Activity() {
 
     /** O Android só deixa um app se atualizar depois que a pessoa libera "instalar apps desconhecidos" para ele. */
     private fun pedirPermissaoDeInstalar(numero: Int) {
-        Toast.makeText(this, "Velox 1.$numero disponível. Libere \"Permitir desta fonte\" para ele se atualizar sozinho.", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, "Vixial 1.$numero disponível. Libere \"Permitir desta fonte\" para ele se atualizar sozinho.", Toast.LENGTH_LONG).show()
         try {
             startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
         } catch (e: Exception) {
@@ -1953,7 +1953,7 @@ class MainActivity : Activity() {
 
     // ---------------------------------------------------------------- abas dormindo, abas enviadas e traduzir
 
-    /** A cada minuto, com o Velox aberto: põe para dormir as abas paradas e vê se chegou aba de outro aparelho. */
+    /** A cada minuto, com o Vixial aberto: põe para dormir as abas paradas e vê se chegou aba de outro aparelho. */
     private val tickAbas = object : Runnable {
         override fun run() {
             varrerAbas()
@@ -2058,17 +2058,17 @@ class MainActivity : Activity() {
         aba.webView.loadUrl(destino)
     }
 
-    /** Abre o PDF baixado direto no Vindex (o leitor da suíte). */
+    /** Abre o PDF baixado direto no Vindexial (o leitor da suíte). */
     private fun abrirPdfNoVindex(id: Long) {
         try {
             val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
             val uri = dm.getUriForDownloadedFile(id)
             if (uri == null) { Toast.makeText(this, "O arquivo não está mais lá.", Toast.LENGTH_LONG).show(); return }
-            startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf").setPackage(VINDEX).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
+            startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf").setPackage(VINDEXIAL).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, "Atualize o Vindex para abrir PDFs por aqui.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Atualize o Vindexial para abrir PDFs por aqui.", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
-            Toast.makeText(this, "Não consegui abrir no Vindex.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Não consegui abrir no Vindexial.", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -2211,7 +2211,7 @@ class MainActivity : Activity() {
             val u = req.url
             val esquema = u.scheme ?: ""
             if (esquema == "velox") {
-                // o botão de menu só vale na página inicial do próprio Velox (um site não pode abrir o painel)
+                // o botão de menu só vale na página inicial do próprio Vixial (um site não pode abrir o painel)
                 if (u.host == "menu") {
                     if ((view.url ?: "").startsWith(INICIO)) abrirPainel("menu", true)
                     return true
@@ -2309,7 +2309,7 @@ class MainActivity : Activity() {
 
         override fun onReceivedTitle(view: WebView, titulo: String?) {
             if (aba.dormindo) return
-            aba.titulo = if (titulo.isNullOrBlank() || titulo == "Velox") "Nova aba" else titulo
+            aba.titulo = if (titulo.isNullOrBlank() || titulo == "Vixial") "Nova aba" else titulo
             desenharFaixaAbas()
         }
 
@@ -2379,7 +2379,7 @@ class MainActivity : Activity() {
         perguntouSegundoPlano = true
         CaixaVelox(this, tema)
             .setTitle("Ativar o segundo plano?")
-            .setMessage("Para usar a janelinha de vídeo, o Velox precisa do modo segundo plano ligado: assim o vídeo continua tocando quando você sai do Velox. Quer ativar agora?")
+            .setMessage("Para usar a janelinha de vídeo, o Vixial precisa do modo segundo plano ligado: assim o vídeo continua tocando quando você sai do Vixial. Quer ativar agora?")
             .setPositiveButton("Ativar") { _, _ ->
                 ajustes.segundoPlano = true
                 for (a in abas) ligarBloqueioYoutube(a)
@@ -2470,7 +2470,7 @@ class MainActivity : Activity() {
         if (painel != null) abrirPainel("fundo")
     }
 
-    /** As páginas iniciais (do Velox) leem o tema no endereço; recarrega para pegar foto e estilo novos. */
+    /** As páginas iniciais (do Vixial) leem o tema no endereço; recarrega para pegar foto e estilo novos. */
     private fun recarregarInicios() {
         for (a in abas) if (a.webView.url?.startsWith(INICIO) == true) a.webView.loadUrl(enderecoInicial())
     }
@@ -2481,7 +2481,7 @@ class MainActivity : Activity() {
         fecharPainel()
         val q = Uri.encode((consulta ?: "wallpaper").take(80).ifBlank { "wallpaper" })
         novaAba("https://www.bing.com/images/search?q=$q", false)
-        Toast.makeText(this, "Segure o dedo numa imagem para usar no Velox.", Toast.LENGTH_LONG).show()
+        Toast.makeText(this, "Segure o dedo numa imagem para usar no Vixial.", Toast.LENGTH_LONG).show()
     }
 
     private fun menuDaImagem(url: String) {
@@ -2490,7 +2490,7 @@ class MainActivity : Activity() {
         val acoes = ArrayList<() -> Unit>()
         val direto = iconeEscolhido
         if (direto != null) { opcoes.add("Usar como ícone: ${rotulos[direto]}"); acoes.add { imagemDaRede(url, direto) } }
-        opcoes.add("Usar como fundo do Velox"); acoes.add { imagemDaRede(url, null) }
+        opcoes.add("Usar como fundo do Vixial"); acoes.add { imagemDaRede(url, null) }
         opcoes.add("Usar como ícone da barra…"); acoes.add { escolherSlot(url) }
         opcoes.add("Baixar imagem"); acoes.add { baixar(url, null, null, null) }
         CaixaVelox(this, tema).setItems(opcoes.toTypedArray()) { _, i -> acoes[i]() }.show()
@@ -2501,11 +2501,11 @@ class MainActivity : Activity() {
         CaixaVelox(this, tema).setTitle("Qual botão?").setItems(nomes) { _, i -> imagemDaRede(url, Imagens.SLOTS[i]) }.show()
     }
 
-    // ---------------------------------------------------------------- Vindex (outro app da Vetorial Tech)
+    // ---------------------------------------------------------------- Vindexial (outro app da Vetorial Tech)
 
-    private fun vindexInstalado(): Boolean = try { packageManager.getLaunchIntentForPackage(VINDEX) != null } catch (e: Exception) { false }
+    private fun vindexInstalado(): Boolean = try { packageManager.getLaunchIntentForPackage(VINDEXIAL) != null } catch (e: Exception) { false }
 
-    // ---- página de downloads (dentro do Velox)
+    // ---- página de downloads (dentro do Vixial)
 
     private var paginaDownloads: WebView? = null
     private val velocidadeAnterior = HashMap<Long, Triple<Long, Long, Float>>() // id -> (bytes, instante, velocidade suavizada)
@@ -2536,7 +2536,7 @@ class MainActivity : Activity() {
         wv.postDelayed(tick, 800)
     }
 
-    /** Lê os downloads do aparelho feitos pelo Velox e manda para a página (progresso, tamanho e velocidade). */
+    /** Lê os downloads do aparelho feitos pelo Vixial e manda para a página (progresso, tamanho e velocidade). */
     private fun enviarDownloads() {
         val wv = paginaDownloads ?: return
         if (painel !== wv) return
@@ -2633,7 +2633,7 @@ class MainActivity : Activity() {
         }
     }
 
-    /** Abre os downloads no gerenciador que a pessoa usa (Vindex, Arquivos do Google ou outro); sem um padrão, o Android pergunta. */
+    /** Abre os downloads no gerenciador que a pessoa usa (Vindexial, Arquivos do Google ou outro); sem um padrão, o Android pergunta. */
     private fun abrirVindex() {
         fecharPainel()
         try {
@@ -2735,7 +2735,7 @@ class MainActivity : Activity() {
         const val PEDIDO_PADRAO = 9
         const val PEDIDO_ICONE = 3
         const val PEDIDO_PERMISSAO = 4
-        const val VINDEX = "tech.vetorial.vindex"
+        const val VINDEXIAL = "tech.vetorial.vindex"
 
         /** Vê o envio de formulários de login e avisa o app; só observa, nunca preenche sozinho. */
         /** A cada toque, avisa o app se o que foi tocado está dentro de uma área que rola e já desceu (aí puxar para baixo não recarrega a página). */
@@ -2760,7 +2760,7 @@ class MainActivity : Activity() {
             "for(var i=0;i<c.length;i++){if(c[i]===p)break;var t=(c[i].type||'text').toLowerCase();if(t==='text'||t==='email'||t==='tel')user=c[i];}" +
             "if(user&&u)p2(user,u);p2(p,s);return true;})"
 
-        /** Deixa transparentes os fundos grandes e lisos da página para aparecer o fundo do Velox por trás. */
+        /** Deixa transparentes os fundos grandes e lisos da página para aparecer o fundo do Vixial por trás. */
         /** Resultados do Google: tira o fundo sólido de tudo e deixa só um vidro escuro e leve atrás de cada resultado. */
         const val JS_GOOGLE = "(function(){try{var s=document.getElementById('velox-google');if(!s){s=document.createElement('style');s.id='velox-google';" +
             "s.textContent='html,body,#main,#cnt,#center_col,#rcnt,#sfcnt,#searchform,.sfbg,.sfbgg,#appbar,#hdtb,#hdtb-msb,#top_nav,#rso,#botstuff,#foot,#fbar,header,[role=main],[role=banner]{background:transparent!important;background-image:none!important}" +

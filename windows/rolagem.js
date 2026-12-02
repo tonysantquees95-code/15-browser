@@ -1,4 +1,4 @@
-// Barra de rolagem do Velox: fina, no tema do navegador e (por padrão) invisível até o mouse passar por cima.
+// Barra de rolagem do Vixial: fina, no tema do navegador e (por padrão) invisível até o mouse passar por cima.
 const MODOS = ["hover", "sempre", "padrao"];
 const CORES = { tema: "34, 211, 238", roxo: "167, 139, 250", branco: "255, 255, 255", vermelho: "255, 77, 99" };
 

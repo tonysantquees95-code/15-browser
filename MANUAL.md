@@ -19,6 +19,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-02 | Nome visível passou de Velox para Vixial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |
 | 2026-11-30 | Correção do menu: logo gigante cobria o título e o fechar (edição Pro); fundo do menu agora é sólido | painel.html, Apresentacao.kt |
 | 2026-11-29 | Menu padrão da suíte (modelo: Painel Dev) no botão de menu | painel.html, MainActivity.kt, windows/ui/pop.* |
 | 2026-11-29 | Ícones no lugar dos emojis; fundo padrão com a marca e botão de menu abaixo dela na tela inicial | `assets/inicio.html`, `assets/vgx.js`, `vgx.css`, `Tema.kt`, `windows/tema.js` |

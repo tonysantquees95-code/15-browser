@@ -2,7 +2,7 @@ package tech.vetorial.velox
 
 import java.net.URLEncoder
 
-/** Buscadores que o Velox oferece. */
+/** Buscadores que o Vixial oferece. */
 enum class Buscador(val id: String, val nome: String, private val modelo: String) {
     GOOGLE("google", "Google", "https://www.google.com/search?q=%s"),
     DUCK("duckduckgo", "DuckDuckGo", "https://duckduckgo.com/?q=%s"),

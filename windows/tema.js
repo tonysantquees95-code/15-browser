@@ -1,4 +1,4 @@
-// Tema do Velox: um texto "c1=22d3ee&c2=a78bfa&..." igual ao do celular. Valores estranhos são descartados.
+// Tema do Vixial: um texto "c1=22d3ee&c2=a78bfa&..." igual ao do celular. Valores estranhos são descartados.
 const HEX = /^[0-9a-fA-F]{6}$/;
 const CHAVES = ["c1", "c2", "bg", "sup", "campo", "su", "tx", "br", "fu", "fo", "an", "base", "ti", "pk", "dim", "tr", "lz", "lc", "ed"];
 const PADRAO = { c1: "22d3ee", c2: "a78bfa", bg: "070b14", sup: "0d1530", campo: "141e40", su: "8fa0cf", tx: "ffffff", br: "70", fu: "marca", fo: "futurista", an: "1", base: "noite", ti: "marca", pk: "linha", dim: "35", tr: "30", lz: "padrao", lc: "22d3ee", ed: "gaming" };

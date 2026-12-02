@@ -16,7 +16,7 @@ import android.os.Build
 import android.os.IBinder
 
 /**
- * Player do Velox: só existe enquanto há áudio ou vídeo tocando de verdade. Mantém o Velox vivo e aparece como player do Android
+ * Player do Vixial: só existe enquanto há áudio ou vídeo tocando de verdade. Mantém o Vixial vivo e aparece como player do Android
  * (barra de notificações, tela de bloqueio e fones), com título da página e botões de tocar/pausar.
  */
 class SegundoPlano : Service() {
@@ -44,7 +44,7 @@ class SegundoPlano : Service() {
 
     private fun publicar() {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        nm.createNotificationChannel(NotificationChannel("segundo_plano", "Player do Velox", NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel("segundo_plano", "Player do Vixial", NotificationManager.IMPORTANCE_LOW))
         val s = sessao ?: MediaSession(this, "Velox").also { ms ->
             ms.setCallback(object : MediaSession.Callback() {
                 override fun onPlay() { controle?.invoke(ACAO_TOCAR); tocando = true; publicar() }
@@ -54,8 +54,8 @@ class SegundoPlano : Service() {
             ms.isActive = true
             sessao = ms
         }
-        val nome = titulo.ifBlank { "Velox" }
-        s.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, nome).putString(MediaMetadata.METADATA_KEY_ARTIST, "Velox").build())
+        val nome = titulo.ifBlank { "Vixial" }
+        s.setMetadata(MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, nome).putString(MediaMetadata.METADATA_KEY_ARTIST, "Vixial").build())
         s.setPlaybackState(
             PlaybackState.Builder()
                 .setActions(PlaybackState.ACTION_PLAY or PlaybackState.ACTION_PAUSE or PlaybackState.ACTION_PLAY_PAUSE or PlaybackState.ACTION_STOP)
@@ -67,7 +67,7 @@ class SegundoPlano : Service() {
         val n = Notification.Builder(this, "segundo_plano")
             .setSmallIcon(android.R.drawable.ic_media_play)
             .setContentTitle(nome)
-            .setContentText(if (tocando) "Tocando no Velox" else "Pausado")
+            .setContentText(if (tocando) "Tocando no Vixial" else "Pausado")
             .setContentIntent(abrir)
             .setVisibility(Notification.VISIBILITY_PUBLIC)
             .setOngoing(tocando)

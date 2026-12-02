@@ -1,4 +1,4 @@
-// Velox Search para Windows: janela com barra de abas própria e uma página (WebContentsView) por aba.
+// Vixial Search para Windows: janela com barra de abas própria e uma página (WebContentsView) por aba.
 const { app, BrowserWindow, WebContentsView, ipcMain, session, shell, dialog, Menu, safeStorage, clipboard, net, nativeImage, Notification } = require("electron");
 const path = require("path");
 const fs = require("fs");
@@ -229,7 +229,7 @@ function criarAba(destino, opcoes = {}) {
   const aba = { id: proximoId++, view, interna, titulo: "", url: "", carregando: false, anonima: !!opcoes.anonima, ultimoUso: Date.now() };
   const wc = view.webContents;
   view.setBackgroundColor(interna === "inicio" ? "#00000000" : interna ? "#" + tema.doTexto(temaAtual()).bg + "ff" : "#ffffffff");
-  // aba nova só aparece quando a página já tem o que mostrar: antes disso fica o fundo do próprio Velox (sem piscar branco)
+  // aba nova só aparece quando a página já tem o que mostrar: antes disso fica o fundo do próprio Vixial (sem piscar branco)
   let revelada = false;
   const revelar = () => { if (revelada) return; revelada = true; try { view.setVisible(true); } catch { /* sem suporte */ } };
   try { view.setVisible(false); } catch { /* sem suporte */ }
@@ -269,7 +269,7 @@ function criarAba(destino, opcoes = {}) {
   wc.on("context-menu", (_e, p) => {
     const itens = [];
     if (p.linkURL) itens.push({ label: "Abrir link em nova aba", click: () => criarAba(p.linkURL, { anonima: aba.anonima }) }, { label: "Copiar endereço do link", click: () => clipboard.writeText(p.linkURL) });
-    if (p.srcURL && p.mediaType === "image") itens.push({ label: "Usar imagem como fundo do Velox", click: () => baixarComoFundo(p.srcURL) }, { label: "Salvar imagem", click: () => wc.downloadURL(p.srcURL) }, { label: "Copiar imagem", click: () => wc.copyImageAt(p.x, p.y) });
+    if (p.srcURL && p.mediaType === "image") itens.push({ label: "Usar imagem como fundo do Vixial", click: () => baixarComoFundo(p.srcURL) }, { label: "Salvar imagem", click: () => wc.downloadURL(p.srcURL) }, { label: "Copiar imagem", click: () => wc.copyImageAt(p.x, p.y) });
     if (p.selectionText) itens.push({ role: "copy", label: "Copiar" }, { label: "Pesquisar “" + p.selectionText.slice(0, 24) + "”", click: () => criarAba((BUSCADORES[ajustes.buscador] || BUSCADORES.google)(p.selectionText), { anonima: aba.anonima }) });
     if (p.isEditable) itens.push({ role: "cut", label: "Recortar" }, { role: "copy", label: "Copiar" }, { role: "paste", label: "Colar" });
     if (!itens.length) itens.push({ label: "Voltar", enabled: wc.navigationHistory.canGoBack(), click: () => wc.navigationHistory.goBack() }, { label: "Recarregar", click: () => wc.reload() });
@@ -462,14 +462,14 @@ function traduzirAtual() {
   ativa.view.webContents.loadURL(destino);
 }
 
-// ------------------------------------------------------------------ abrir PDF no Vindex
+// ------------------------------------------------------------------ abrir PDF no Vindexial
 let vindexExe; // undefined = ainda não procurou
 const vindexInstalado = () => { if (vindexExe === undefined) vindexExe = vindex.achar((c) => { try { return fs.existsSync(c); } catch { return false; } }); return vindexExe; };
 function abrirNoVindex(caminho) {
   const exe = vindexInstalado();
-  if (!exe) { avisar("O Vindex não está instalado neste computador."); return; }
+  if (!exe) { avisar("O Vindexial não está instalado neste computador."); return; }
   try { require("child_process").spawn(exe, [caminho], { detached: true, stdio: "ignore" }).unref(); }
-  catch { avisar("Não consegui abrir o Vindex agora."); }
+  catch { avisar("Não consegui abrir o Vindexial agora."); }
 }
 
 function fecharAba(id) {
@@ -493,7 +493,7 @@ function fecharAba(id) {
 }
 
 function acaoVelox(aba, u) {
-  // o botão de menu só vale na página inicial do próprio Velox
+  // o botão de menu só vale na página inicial do próprio Vixial
   if (u.hostname === "menu") { if (aba.interna === "inicio") abrirPop("menu"); return; }
   if (u.hostname === "buscar") {
     const destino = resolverEntrada(u.searchParams.get("q") || "");
@@ -532,7 +532,7 @@ function dadosPop() {
     tipo: pop.tipo, sub: pop.sub, x: pop.tipo === "menu" ? ancoras.menu || l - 20 : ancoras.baixados || l - 120, larg: l, tema: temaAtual(),
     verticais: !!ajustes.abasVerticais, dividida: !!divisao,
     ativa: ativa ? ativa.id : null,
-    abas: abas.map((a) => ({ id: a.id, titulo: a.titulo || (a.interna ? "Velox" : "Nova aba"), url: a.interna ? "" : a.url || "", anonima: !!a.anonima })),
+    abas: abas.map((a) => ({ id: a.id, titulo: a.titulo || (a.interna ? "Vixial" : "Nova aba"), url: a.interna ? "" : a.url || "", anonima: !!a.anonima })),
     fechadas: fechadas.slice(-8).reverse().map((u) => ({ u, n: (() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } })() })),
     zoom: Math.round(Math.pow(1.2, nivel) * 100), tela: janela.isFullScreen(),
     downloads: resumoDownloads().slice(0, 8),
@@ -618,7 +618,7 @@ function atalhos(e, input) {
 async function criarAtalhoDaPagina() {
   if (!ativa || !atalho.enderecoValido(ativa.url)) { avisar("Abra uma página da internet primeiro."); return; }
   const url = ativa.url;
-  const r = await perguntar({ titulo: "Atalho da página", texto: "Cria um atalho que abre esta página direto no Velox, com o ícone do site.", altura: 330,
+  const r = await perguntar({ titulo: "Atalho da página", texto: "Cria um atalho que abre esta página direto no Vixial, com o ícone do site.", altura: 330,
     campos: [{ id: "nome", tipo: "text", rotulo: "Nome do atalho", valor: atalho.nomeSugerido(ativa.titulo, url) }],
     botoes: [{ id: "desktop", rotulo: "Área de trabalho", primario: true }, { id: "iniciar", rotulo: "Menu Iniciar" }, { id: "cancelar", rotulo: "Cancelar" }] });
   if (r.botao !== "desktop" && r.botao !== "iniciar") return;
@@ -769,7 +769,7 @@ async function baixarComoFundo(url) {
     const tmp = path.join(app.getPath("temp"), "velox-fundo" + ext);
     fs.writeFileSync(tmp, Buffer.from(await r.arrayBuffer()));
     guardarFundo(tmp);
-  } catch { dialog.showErrorBox("Velox", "Essa imagem não abriu. Tente outra."); }
+  } catch { dialog.showErrorBox("Vixial", "Essa imagem não abriu. Tente outra."); }
 }
 function recarregarInicios() {
   for (const a of abas) if (a.interna === "inicio") a.view.webContents.loadURL(enderecoInicio());
@@ -888,7 +888,7 @@ function perguntar(def) {
     const id = proximoDialogo++;
     const j = new BrowserWindow({
       parent: janela, modal: true, width: def.largura || 440, height: def.altura || 280, resizable: false, minimizable: false, maximizable: false, show: false,
-      backgroundColor: "#0d1530", title: def.titulo || "Velox", autoHideMenuBar: true,
+      backgroundColor: "#0d1530", title: def.titulo || "Vixial", autoHideMenuBar: true,
       webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false },
     });
     j.setMenuBarVisibility(false);
@@ -907,7 +907,7 @@ function perguntar(def) {
 async function desbloquear(motivo) {
   if (cofre.aberto()) return true;
   for (let t = 0; t < 3; t++) {
-    const r = await perguntar({ titulo: "Cofre de senhas", texto: motivo || "Digite a senha mestra para abrir o cofre de senhas do Velox.", altura: 260, campos: [{ id: "senha", tipo: "password", rotulo: "Senha mestra" }], botoes: [{ id: "ok", rotulo: "Abrir", primario: true }, { id: "cancelar", rotulo: "Cancelar" }] });
+    const r = await perguntar({ titulo: "Cofre de senhas", texto: motivo || "Digite a senha mestra para abrir o cofre de senhas do Vixial.", altura: 260, campos: [{ id: "senha", tipo: "password", rotulo: "Senha mestra" }], botoes: [{ id: "ok", rotulo: "Abrir", primario: true }, { id: "cancelar", rotulo: "Cancelar" }] });
     if (r.botao !== "ok") return false;
     try { cofre.abrir(r.valores.senha || ""); avisarBarra(); sincronizarDepois(500); return true; } catch (e) { motivo = e.message + " Tente de novo."; }
   }
@@ -916,8 +916,8 @@ async function desbloquear(motivo) {
 async function criarCofre() {
   const r = await perguntar({ titulo: "Criar o cofre de senhas", texto: "Crie uma senha mestra. Ela protege todas as suas senhas neste computador e não pode ser recuperada se você esquecer.", altura: 340, campos: [{ id: "senha", tipo: "password", rotulo: "Senha mestra (mínimo 6 caracteres)" }, { id: "conf", tipo: "password", rotulo: "Repita a senha mestra" }], botoes: [{ id: "ok", rotulo: "Criar cofre", primario: true }, { id: "cancelar", rotulo: "Agora não" }] });
   if (r.botao !== "ok") return false;
-  if (r.valores.senha !== r.valores.conf) { dialog.showErrorBox("Velox", "As senhas mestras não são iguais."); return false; }
-  try { cofre.criar(r.valores.senha); avisarBarra(); sincronizarDepois(500); return true; } catch (e) { dialog.showErrorBox("Velox", e.message); return false; }
+  if (r.valores.senha !== r.valores.conf) { dialog.showErrorBox("Vixial", "As senhas mestras não são iguais."); return false; }
+  try { cofre.criar(r.valores.senha); avisarBarra(); sincronizarDepois(500); return true; } catch (e) { dialog.showErrorBox("Vixial", e.message); return false; }
 }
 
 async function aoCapturarSenha(wc, d) {
@@ -1114,7 +1114,7 @@ function ligarComandos() {
   }));
   ipcMain.on("abrir-interna", daBarra((_e, nome) => { if (INTERNAS[nome]) abrirInterna(nome); }));
   ipcMain.on("escolher-fundo", daBarra(async () => {
-    const r = await dialog.showOpenDialog(janela, { title: "Escolher fundo do Velox", properties: ["openFile"], filters: [{ name: "Imagens", extensions: ["jpg", "jpeg", "png", "webp", "bmp"] }] });
+    const r = await dialog.showOpenDialog(janela, { title: "Escolher fundo do Vixial", properties: ["openFile"], filters: [{ name: "Imagens", extensions: ["jpg", "jpeg", "png", "webp", "bmp"] }] });
     if (!r.canceled && r.filePaths[0]) guardarFundo(r.filePaths[0]);
   }));
   ipcMain.on("remover-fundo", daBarra(() => { ajustes.fundo = ""; gravarAjustes(); recarregarInicios(); avisarBarra(); }));
@@ -1157,7 +1157,7 @@ function ligarComandos() {
   ipcMain.handle("ajustes:bloqueio", so((_e, v) => { ajustes.bloqueio = !!v; bloqueio.definir(v); gravarAjustes(); avisarBarra(); return resumoAjustes(); }));
   ipcMain.handle("ajustes:buscar-fotos", so((_e, q) => { criarAba("https://www.bing.com/images/search?q=" + encodeURIComponent(String(q || "wallpaper").slice(0, 80)) + "&qft=+filterui:imagesize-large"); return {}; }));
   ipcMain.handle("ajustes:escolher-fundo", so(async () => {
-    const r = await dialog.showOpenDialog(janela, { title: "Escolher fundo do Velox", properties: ["openFile"], filters: [{ name: "Imagens", extensions: ["jpg", "jpeg", "png", "webp", "bmp"] }] });
+    const r = await dialog.showOpenDialog(janela, { title: "Escolher fundo do Vixial", properties: ["openFile"], filters: [{ name: "Imagens", extensions: ["jpg", "jpeg", "png", "webp", "bmp"] }] });
     if (!r.canceled && r.filePaths[0]) guardarFundo(r.filePaths[0]);
     return resumoAjustes();
   }));
@@ -1229,7 +1229,7 @@ function ligarComandos() {
   ipcMain.handle("sites:remover", so((_e, origem) => { delete ajustes.permissoes[origem]; gravarAjustes(); return resumoAjustes(); }));
 
   ipcMain.handle("sync:entrar", so((_e, email, senha) => tente(async () => {
-    const r = await sincronia.entrar(String(email || "").trim(), String(senha || ""), { id: ajustes.aparelho, nome: "Velox (Windows)", plataforma: "windows" });
+    const r = await sincronia.entrar(String(email || "").trim(), String(senha || ""), { id: ajustes.aparelho, nome: "Vixial (Windows)", plataforma: "windows" });
     tokenSync = r.token;
     ajustes.sync = { email: r.email, token: guardarToken(r.token), ultimo: 0 };
     gravarAjustes();
@@ -1263,7 +1263,7 @@ async function iniciar() {
   janela = new BrowserWindow({
     icon: path.join(__dirname, "build", "icon.png"),
     width: 1280, height: 800, minWidth: 720, minHeight: 480,
-    backgroundColor: "#070b14", title: "Velox", autoHideMenuBar: true,
+    backgroundColor: "#070b14", title: "Vixial", autoHideMenuBar: true,
     titleBarStyle: "hidden", titleBarOverlay: { color: "#" + tema.doTexto(temaAtual()).sup, symbolColor: "#ffffff", height: ALTURA_TOPO },
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false },
   });
@@ -1306,13 +1306,13 @@ async function iniciar() {
 
 
 // ---------------------------------------------------------------- apresentação e "o que há de novo"
-/** Caixa no visual do Velox (a mesma janelinha temática das senhas). Devolve o índice do botão, ou -1 se a pessoa fechou. */
+/** Caixa no visual do Vixial (a mesma janelinha temática das senhas). Devolve o índice do botão, ou -1 se a pessoa fechou. */
 async function caixa(o) {
   const r = await perguntar({ titulo: o.message, icone: o.icone || "", texto: o.detail || "", altura: o.altura || 520, largura: 520, botoes: o.buttons.map((rotulo, i) => ({ id: String(i), rotulo, primario: i === 0 })) });
   const n = r && r.botao !== "" && r.botao !== null ? Number(r.botao) : NaN;
   return Number.isInteger(n) ? n : -1;
 }
-/** Mesmo formato do dialog.showMessageBox, mas com a janelinha do Velox. */
+/** Mesmo formato do dialog.showMessageBox, mas com a janelinha do Vixial. */
 async function caixaTema(_janela, o) {
   const r = await caixa({ message: o.message, detail: o.detail, buttons: o.buttons, altura: o.detail ? 340 : 240 });
   return { response: r < 0 ? (Number.isInteger(o.cancelId) ? o.cancelId : o.buttons.length - 1) : r };
@@ -1326,7 +1326,7 @@ async function mostrarTour(primeira) {
     const ultimo = i === T.length - 1;
     const botoes = [ultimo ? (primeira ? "Continuar" : "Fechar") : "Próximo"];
     if (i > 0) botoes.push("Voltar"); else if (primeira) botoes.push("Pular");
-    const r = await caixa({ title: "Velox", message: p.titulo, icone: p.icone, detail: `${p.texto}\n\n(${i + 1} de ${T.length})`, buttons: botoes, defaultId: 0 });
+    const r = await caixa({ title: "Vixial", message: p.titulo, icone: p.icone, detail: `${p.texto}\n\n(${i + 1} de ${T.length})`, buttons: botoes, defaultId: 0 });
     if (r === 0) { i++; continue; }
     if (r === 1 && i > 0) { i--; continue; }
     return primeira && r === 1; // "Pular" na primeira vez segue para as permissões
@@ -1334,20 +1334,20 @@ async function mostrarTour(primeira) {
   return true;
 }
 async function mostrarPermissoes() {
-  await caixa({ title: "Velox", message: "Permissões", icone: "cofre", detail: apresentacao.PERMISSOES, buttons: ["Entendi"], defaultId: 0 });
+  await caixa({ title: "Vixial", message: "Permissões", icone: "cofre", detail: apresentacao.PERMISSOES, buttons: ["Entendi"], defaultId: 0 });
 }
 /** Na primeira vez é preciso aceitar; depois dá para reler pelos Ajustes. */
 async function mostrarTermos(obrigatorio) {
-  const r = await caixa({ title: "Velox", message: "Termos de uso do Velox", detail: apresentacao.textoDosTermos(), buttons: obrigatorio ? ["Li e aceito", "Não aceito"] : ["Fechar"], defaultId: 0 });
+  const r = await caixa({ title: "Vixial", message: "Termos de uso do Vixial", detail: apresentacao.textoDosTermos(), buttons: obrigatorio ? ["Li e aceito", "Não aceito"] : ["Fechar"], defaultId: 0 });
   return !obrigatorio || r === 0;
 }
 async function mostrarNovidades(itens) {
-  if (!itens.length) { await caixa({ title: "Velox", message: "O que há de novo", detail: "Nada de novo por aqui ainda.", buttons: ["Fechar"] }); return; }
-  await caixa({ title: "Velox", message: `O que há de novo · versão 1.${atualizador.numeroDaVersao(app.getVersion())}`, detail: apresentacao.textoDasNovidades(itens), buttons: ["Entendi"], defaultId: 0 });
+  if (!itens.length) { await caixa({ title: "Vixial", message: "O que há de novo", detail: "Nada de novo por aqui ainda.", buttons: ["Fechar"] }); return; }
+  await caixa({ title: "Vixial", message: `O que há de novo · versão 1.${atualizador.numeroDaVersao(app.getVersion())}`, detail: apresentacao.textoDasNovidades(itens), buttons: ["Entendi"], defaultId: 0 });
 }
 /** Primeira instalação: Gaming (neon, LED) ou Pro (limpo). Dá para trocar depois em Ajustes › Tema. */
 async function escolherEdicao() {
-  const r = await caixa({ title: "Velox", message: "Como você quer o seu Velox?", detail: "O mesmo navegador, rápido e com bloqueio de anúncios, em duas edições:\n\n• Gaming: neon, luz no logo e visual de jogo.\n\n• Pro: limpo e direto, sem brilho nem animações, ideal para o trabalho.\n\nVocê pode trocar quando quiser, em Ajustes › Tema.", buttons: ["Velox Gaming", "Velox Pro"], defaultId: 0, altura: 380 });
+  const r = await caixa({ title: "Vixial", message: "Como você quer o seu Vixial?", detail: "O mesmo navegador, rápido e com bloqueio de anúncios, em duas edições:\n\n• Gaming: neon, luz no logo e visual de jogo.\n\n• Pro: limpo e direto, sem brilho nem animações, ideal para o trabalho.\n\nVocê pode trocar quando quiser, em Ajustes › Tema.", buttons: ["Vixial Gaming", "Vixial Pro"], defaultId: 0, altura: 380 });
   ajustes.temaTexto = tema.aplicarEdicao(ajustes.temaTexto || TEMA, r === 1 ? "pro" : "gaming");
   ajustes.temaT = Date.now();
   gravarAgora();
@@ -1373,8 +1373,8 @@ async function apresentar() {
 }
 
 /**
- * O Velox é grátis, mas só abre com Vetorial ID (conta única da Vetorial Tech). Sem login: janelinha que pede e-mail e senha,
- * com opção de criar a conta na hora. Fechar a janelinha ou escolher "Sair" fecha o Velox.
+ * O Vixial é grátis, mas só abre com Vetorial ID (conta única da Vetorial Tech). Sem login: janelinha que pede e-mail e senha,
+ * com opção de criar a conta na hora. Fechar a janelinha ou escolher "Sair" fecha o Vixial.
  */
 let pedindoId = false;
 /** Passo do cadastro: senha de 6 números e pergunta secreta, cada uma digitada duas vezes. Devolve o objeto ou null se cancelou. */
@@ -1435,14 +1435,14 @@ async function exigirVetorialId() {
   try {
     let aviso = "";
     let criando = false;
-    const aparelho = { id: ajustes.aparelho, nome: "Velox (Windows)", plataforma: "windows" };
+    const aparelho = { id: ajustes.aparelho, nome: "Vixial (Windows)", plataforma: "windows" };
     while (!tokenSync) {
       const r = await perguntar({
         titulo: criando ? "Criar o Vetorial ID" : "Entre com o Vetorial ID",
-        texto: (aviso ? aviso + "\n\n" : "") + "O Velox é 100% grátis, mas precisa do seu Vetorial ID: a conta única da Vetorial Tech." + (criando ? " Crie a sua agora, é rápido." : ""),
+        texto: (aviso ? aviso + "\n\n" : "") + "O Vixial é 100% grátis, mas precisa do seu Vetorial ID: a conta única da Vetorial Tech." + (criando ? " Crie a sua agora, é rápido." : ""),
         altura: criando ? 460 : 400, largura: 480,
         campos: [...(criando ? [{ id: "nome", rotulo: "Seu nome" }] : []), { id: "email", rotulo: "E-mail do Vetorial ID" }, { id: "senha", tipo: "password", rotulo: "Senha" }],
-        botoes: [{ id: "ok", rotulo: criando ? "Criar e entrar" : "Entrar", primario: true }, { id: "alternar", rotulo: criando ? "Já tenho conta" : "Criar conta" }, ...(criando ? [] : [{ id: "esqueci", rotulo: "Esqueci a senha" }]), { id: "sair", rotulo: "Sair do Velox" }],
+        botoes: [{ id: "ok", rotulo: criando ? "Criar e entrar" : "Entrar", primario: true }, { id: "alternar", rotulo: criando ? "Já tenho conta" : "Criar conta" }, ...(criando ? [] : [{ id: "esqueci", rotulo: "Esqueci a senha" }]), { id: "sair", rotulo: "Sair do Vixial" }],
       });
       if (!r || r.botao === "sair" || r.botao === "fechar") { app.quit(); return; }
       if (r.botao === "alternar") { criando = !criando; aviso = ""; continue; }
@@ -1465,7 +1465,7 @@ async function exigirVetorialId() {
   } finally { pedindoId = false; }
 }
 
-// ---------------------------------------------------------------- atualização (mesmo jeito da Vênus: verificar → barra de download → instalar)
+// ---------------------------------------------------------------- atualização (mesmo jeito da Valenial AI: verificar → barra de download → instalar)
 // fases: parada · em-dia · nova · baixando · pronta · erro · teste
 const atu = { fase: "parada", numero: 0, url: "", sha: "", tamanho: 0, baixado: 0, total: 0, arquivo: "", portatil: false, aviso: "" };
 let versaoAvisada = 0;
@@ -1534,7 +1534,7 @@ async function atuBaixar() {
   return atuParaTela();
 }
 
-/** Instala o que já foi baixado: o instalador fecha o Velox, instala em silêncio e abre de novo (--force-run). */
+/** Instala o que já foi baixado: o instalador fecha o Vixial, instala em silêncio e abre de novo (--force-run). */
 async function atuInstalar() {
   if (atu.fase !== "pronta" || !atu.arquivo || !fs.existsSync(atu.arquivo)) return atuParaTela();
   const { spawn } = require("child_process");
@@ -1558,16 +1558,16 @@ async function procurarAtualizacao() {
   const r = await atuProcurar(false);
   if (r.fase !== "nova" || !atu.numero || atu.numero <= versaoAvisada) return;
   versaoAvisada = atu.numero;
-  const o = await caixaTema(janela, { type: "question", buttons: ["Baixar agora", "Depois"], defaultId: 0, cancelId: 1, title: "Velox", message: `Há uma versão nova do Velox (1.${atu.numero}).`, detail: atu.portatil ? "Você usa a versão portátil: baixe a nova e substitua o arquivo." : "Vou baixar e mostrar o andamento em Ajustes › Atualizações. Depois é só escolher a hora de instalar." });
+  const o = await caixaTema(janela, { type: "question", buttons: ["Baixar agora", "Depois"], defaultId: 0, cancelId: 1, title: "Vixial", message: `Há uma versão nova do Vixial (1.${atu.numero}).`, detail: atu.portatil ? "Você usa a versão portátil: baixe a nova e substitua o arquivo." : "Vou baixar e mostrar o andamento em Ajustes › Atualizações. Depois é só escolher a hora de instalar." });
   if (o.response !== 0) return;
   if (!atu.portatil) abrirInterna("ajustes");
   const b = await atuBaixar();
   if (b.fase !== "pronta") return;
-  const o2 = await caixaTema(janela, { type: "question", buttons: ["Instalar agora", "Depois"], defaultId: 0, cancelId: 1, title: "Velox", message: `A versão 1.${atu.numero} do Velox está pronta.`, detail: "O Velox fecha, instala a atualização e abre de novo. Suas abas, favoritos e senhas continuam como estão." });
+  const o2 = await caixaTema(janela, { type: "question", buttons: ["Instalar agora", "Depois"], defaultId: 0, cancelId: 1, title: "Vixial", message: `A versão 1.${atu.numero} do Vixial está pronta.`, detail: "O Vixial fecha, instala a atualização e abre de novo. Suas abas, favoritos e senhas continuam como estão." });
   if (o2.response === 0) await atuInstalar();
 }
 
-// teste de fumaça no CI: abre o Velox de verdade, espera carregar e sai com código 0 (ou 1 se algo quebrar)
+// teste de fumaça no CI: abre o Vixial de verdade, espera carregar e sai com código 0 (ou 1 se algo quebrar)
 const TESTE = process.env.VELOX_TESTE === "1";
 if (TESTE) {
   app.setPath("userData", path.join(require("os").tmpdir(), "velox-teste-" + process.pid));
