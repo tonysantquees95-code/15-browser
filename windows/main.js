@@ -1465,7 +1465,7 @@ async function exigirVetorialId() {
   } finally { pedindoId = false; }
 }
 
-// ---------------------------------------------------------------- atualização (mesmo jeito da Valenial AI: verificar → barra de download → instalar)
+// ---------------------------------------------------------------- atualização (mesmo jeito da Valeny AI: verificar → barra de download → instalar)
 // fases: parada · em-dia · nova · baixando · pronta · erro · teste
 const atu = { fase: "parada", numero: 0, url: "", sha: "", tamanho: 0, baixado: 0, total: 0, arquivo: "", portatil: false, aviso: "" };
 let versaoAvisada = 0;

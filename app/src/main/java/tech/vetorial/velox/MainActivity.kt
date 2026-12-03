@@ -404,7 +404,7 @@ class MainActivity : Activity() {
         // puxar a página para baixo recarrega (só quando a página está no topo e não é a tela inicial)
         puxar = PuxarSoNaVertical(this).apply {
             addView(conteudo, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            // páginas que rolam por dentro (apps web, como a Valenial AI) têm scrollY 0 mesmo no meio da lista: sem a conferência abaixo, rolar para cima recarregava a página
+            // páginas que rolam por dentro (apps web, como a Valeny AI) têm scrollY 0 mesmo no meio da lista: sem a conferência abaixo, rolar para cima recarregava a página
             setOnChildScrollUpCallback { _, _ -> val a = atual; a == null || a.url.isEmpty() || a.webView.scrollY > 0 || a.rolagemInterna }
             // exige puxar mais para recarregar, para não disparar sem querer
             setDistanceToTriggerSync(dp(140))
@@ -1779,7 +1779,7 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    /** Mesmo jeito da Valenial AI: avisa da versão nova, mostra a barra do download e deixa a pessoa confirmar a instalação na tela do Android. */
+    /** Mesmo jeito da Valeny AI: avisa da versão nova, mostra a barra do download e deixa a pessoa confirmar a instalação na tela do Android. */
     private fun oferecerAtualizacao(v: Atualizador.Versao) {
         if (isFinishing) return
         CaixaVelox(this, tema)
