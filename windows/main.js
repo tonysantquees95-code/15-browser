@@ -462,14 +462,14 @@ function traduzirAtual() {
   ativa.view.webContents.loadURL(destino);
 }
 
-// ------------------------------------------------------------------ abrir PDF no Vindexial
+// ------------------------------------------------------------------ abrir PDF no Vlop Clean
 let vindexExe; // undefined = ainda não procurou
 const vindexInstalado = () => { if (vindexExe === undefined) vindexExe = vindex.achar((c) => { try { return fs.existsSync(c); } catch { return false; } }); return vindexExe; };
 function abrirNoVindex(caminho) {
   const exe = vindexInstalado();
-  if (!exe) { avisar("O Vindexial não está instalado neste computador."); return; }
+  if (!exe) { avisar("O Vlop Clean não está instalado neste computador."); return; }
   try { require("child_process").spawn(exe, [caminho], { detached: true, stdio: "ignore" }).unref(); }
-  catch { avisar("Não consegui abrir o Vindexial agora."); }
+  catch { avisar("Não consegui abrir o Vlop Clean agora."); }
 }
 
 function fecharAba(id) {
@@ -1465,7 +1465,7 @@ async function exigirVetorialId() {
   } finally { pedindoId = false; }
 }
 
-// ---------------------------------------------------------------- atualização (mesmo jeito da Valeny AI: verificar → barra de download → instalar)
+// ---------------------------------------------------------------- atualização (mesmo jeito da Mayvis AI: verificar → barra de download → instalar)
 // fases: parada · em-dia · nova · baixando · pronta · erro · teste
 const atu = { fase: "parada", numero: 0, url: "", sha: "", tamanho: 0, baixado: 0, total: 0, arquivo: "", portatil: false, aviso: "" };
 let versaoAvisada = 0;

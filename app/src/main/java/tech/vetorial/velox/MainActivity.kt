@@ -404,7 +404,7 @@ class MainActivity : Activity() {
         // puxar a página para baixo recarrega (só quando a página está no topo e não é a tela inicial)
         puxar = PuxarSoNaVertical(this).apply {
             addView(conteudo, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            // páginas que rolam por dentro (apps web, como a Valeny AI) têm scrollY 0 mesmo no meio da lista: sem a conferência abaixo, rolar para cima recarregava a página
+            // páginas que rolam por dentro (apps web, como a Mayvis AI) têm scrollY 0 mesmo no meio da lista: sem a conferência abaixo, rolar para cima recarregava a página
             setOnChildScrollUpCallback { _, _ -> val a = atual; a == null || a.url.isEmpty() || a.webView.scrollY > 0 || a.rolagemInterna }
             // exige puxar mais para recarregar, para não disparar sem querer
             setDistanceToTriggerSync(dp(140))
@@ -1779,7 +1779,7 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    /** Mesmo jeito da Valeny AI: avisa da versão nova, mostra a barra do download e deixa a pessoa confirmar a instalação na tela do Android. */
+    /** Mesmo jeito da Mayvis AI: avisa da versão nova, mostra a barra do download e deixa a pessoa confirmar a instalação na tela do Android. */
     private fun oferecerAtualizacao(v: Atualizador.Versao) {
         if (isFinishing) return
         CaixaVelox(this, tema)
@@ -2058,7 +2058,7 @@ class MainActivity : Activity() {
         aba.webView.loadUrl(destino)
     }
 
-    /** Abre o PDF baixado direto no Vindexial (o leitor da suíte). */
+    /** Abre o PDF baixado direto no Vlop Clean (o leitor da suíte). */
     private fun abrirPdfNoVindex(id: Long) {
         try {
             val dm = getSystemService(DOWNLOAD_SERVICE) as DownloadManager
@@ -2066,9 +2066,9 @@ class MainActivity : Activity() {
             if (uri == null) { Toast.makeText(this, "O arquivo não está mais lá.", Toast.LENGTH_LONG).show(); return }
             startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf").setPackage(VINDEXIAL).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: ActivityNotFoundException) {
-            Toast.makeText(this, "Atualize o Vindexial para abrir PDFs por aqui.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Atualize o Vlop Clean para abrir PDFs por aqui.", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
-            Toast.makeText(this, "Não consegui abrir no Vindexial.", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "Não consegui abrir no Vlop Clean.", Toast.LENGTH_LONG).show()
         }
     }
 
@@ -2501,7 +2501,7 @@ class MainActivity : Activity() {
         CaixaVelox(this, tema).setTitle("Qual botão?").setItems(nomes) { _, i -> imagemDaRede(url, Imagens.SLOTS[i]) }.show()
     }
 
-    // ---------------------------------------------------------------- Vindexial (outro app da Vetorial Tech)
+    // ---------------------------------------------------------------- Vlop Clean (outro app da Vetorial Tech)
 
     private fun vindexInstalado(): Boolean = try { packageManager.getLaunchIntentForPackage(VINDEXIAL) != null } catch (e: Exception) { false }
 
@@ -2633,7 +2633,7 @@ class MainActivity : Activity() {
         }
     }
 
-    /** Abre os downloads no gerenciador que a pessoa usa (Vindexial, Arquivos do Google ou outro); sem um padrão, o Android pergunta. */
+    /** Abre os downloads no gerenciador que a pessoa usa (Vlop Clean, Arquivos do Google ou outro); sem um padrão, o Android pergunta. */
     private fun abrirVindex() {
         fecharPainel()
         try {

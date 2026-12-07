@@ -154,7 +154,7 @@
         // dois botões com os ícones do app: abrir o arquivo agora, ou só mostrar onde ele ficou
         var acoes = el("div", "dl-acoes");
         var botoes = [["abrir", "Abrir", "download-abrir"], ["pasta", "Abrir pasta", "download-pasta"]];
-        if (d.pdf && d.comVindex) botoes.unshift(["vindex", "Abrir no Vindexial", "download-vindex"]);
+        if (d.pdf && d.comVindex) botoes.unshift(["vindex", "Abrir no Vlop Clean", "download-vindex"]);
         botoes.forEach(function (a) {
           var bt = el("button", "dl-bt"); bt.type = "button"; bt.title = a[1];
           bt.appendChild(icone(a[0])); bt.appendChild(el("span", null, a[1]));

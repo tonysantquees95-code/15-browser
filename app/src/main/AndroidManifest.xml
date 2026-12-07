@@ -16,7 +16,7 @@
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
 
-    <!-- para saber se o Vindexial está instalado e poder abri-lo -->
+    <!-- para saber se o Vlop Clean está instalado e poder abri-lo -->
     <queries>
         <package android:name="tech.vetorial.vindex" />
     </queries>

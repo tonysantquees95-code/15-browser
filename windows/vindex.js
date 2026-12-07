@@ -3,7 +3,7 @@ const path = require("path");
 
 const ehPdf = (nome) => /\.pdf$/i.test(String(nome || ""));
 
-/** Lugares onde o Vindexial costuma estar, do mais provável ao menos. */
+/** Lugares onde o Vlop Clean costuma estar, do mais provável ao menos. */
 function candidatos(env = process.env) {
   const l = [];
   if (env.LOCALAPPDATA) l.push(path.join(env.LOCALAPPDATA, "Programs", "Vindex", "Vindex.exe"));
