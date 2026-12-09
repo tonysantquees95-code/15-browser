@@ -1,4 +1,4 @@
-// Atualização do Vixial no Windows: consulta a versão mais nova, baixa o instalador, confere o SHA-256 e instala em silêncio.
+// Atualização do 15 Browser no Windows: consulta a versão mais nova, baixa o instalador, confere o SHA-256 e instala em silêncio.
 // A parte de decisão fica aqui (sem Electron) para poder testar.
 const crypto = require("crypto");
 

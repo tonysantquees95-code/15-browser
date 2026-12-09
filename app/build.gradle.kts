@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = "tech.vetorial.velox"
-        resValue("string", "app_name", "Vixial")
+        resValue("string", "app_name", "15 Browser")
         minSdk = 26
         targetSdk = 34
         versionCode = numeroDaVersao

@@ -13,7 +13,7 @@ import javax.crypto.spec.PBEKeySpec
 import javax.crypto.spec.SecretKeySpec
 
 /**
- * Cofre de senhas do Vixial: arquivo local cifrado com AES-256-GCM; a chave vem da senha mestra (PBKDF2-HMAC-SHA256).
+ * Cofre de senhas do 15 Browser: arquivo local cifrado com AES-256-GCM; a chave vem da senha mestra (PBKDF2-HMAC-SHA256).
  * A senha mestra nunca é guardada. Tranca sozinho depois de 15 minutos sem uso.
  */
 class Cofre(private val arquivo: File, private val minutosAteTravar: Long = 15) {

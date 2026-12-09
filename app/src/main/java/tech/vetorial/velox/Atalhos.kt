@@ -12,7 +12,7 @@ object Atalhos {
     /** Nome sugerido: o título da página ou, sem ele, o site. */
     fun nomeSugerido(titulo: String?, url: String): String {
         val t = titulo?.trim().orEmpty()
-        if (t.isNotEmpty() && !t.equals("Vixial", true) && !t.equals("Nova aba", true)) return t.take(40)
+        if (t.isNotEmpty() && !t.equals("15 Browser", true) && !t.equals("Nova aba", true)) return t.take(40)
         return try { java.net.URI(url).host?.removePrefix("www.") ?: "Página" } catch (e: Exception) { "Página" }
     }
 

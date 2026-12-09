@@ -1,4 +1,4 @@
-/* Tema e marca VX do Vixial (compartilhado pelas páginas). Lê o tema do endereço (?c1=..&c2=..) e aplica nas variáveis de CSS. */
+/* Tema e marca VX do 15 Browser (compartilhado pelas páginas). Lê o tema do endereço (?c1=..&c2=..) e aplica nas variáveis de CSS. */
 (function () {
   var P = new URLSearchParams(location.search), R = document.documentElement, S = R.style;
   var hex = function (v) { return /^[0-9a-fA-F]{6}$/.test(v || ""); };
@@ -16,6 +16,8 @@
   R.dataset.anim = P.get("an") === "0" ? "0" : "1";
   /* edição: gaming (neon e LED) ou pro (visual limpo, sem brilho) */
   R.dataset.edicao = P.get("ed") === "pro" ? "pro" : "gaming";
+  /* base clara: texto escuro, vidro claro e a marca VX na versão clara */
+  R.dataset.claro = P.get("base") === "claro" ? "1" : "0";
   /* luz (LED) que corre em volta das letras: padrao, rgb, branca ou uma cor (lc) */
   R.dataset.luz = /^(rgb|branca|cor)$/.test(P.get("lz") || "") ? P.get("lz") : "padrao";
   S.setProperty("--luz-cor", hex(P.get("lc")) ? "#" + P.get("lc") : "#22d3ee");
@@ -46,28 +48,30 @@
     if (pro) {
       /* Edição Pro: as mesmas letras V e X, lisas e na cor de destaque, sem brilho, trilhas nem luz. */
       var vbp = texto ? "-14 -14 428 330" : "-14 -14 428 218";
-      alvo.innerHTML = '<svg class="vgx vgx-pro" viewBox="' + vbp + '" role="img" aria-label="Vixial Pro">' +
+      alvo.innerHTML = '<svg class="vgx vgx-pro" viewBox="' + vbp + '" role="img" aria-label="15 Browser Pro">' +
         '<g style="fill:var(--neon)">' + poly("") + '</g>' +
-        (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="50" letter-spacing="6" style="fill:var(--tx)">VIXIAL</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="600" font-size="26" letter-spacing="14" style="fill:var(--su)">PRO</text>' : '') +
+        (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="50" letter-spacing="6" style="fill:var(--tx)">15 BROWSER</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="600" font-size="26" letter-spacing="14" style="fill:var(--su)">PRO</text>' : '') +
         '</svg>';
       return;
     }
+    var claro = R.dataset.claro === "1";
+    var cor3 = claro ? ["#fff7f8", "#ffe3e8", "#ffcad3"] : ["#2a3f63", "#101a30", "#070c18"], contorno = claro ? "#ffffff" : "#03050c";
     var vb = emblema ? "-140 -100 680 " + (texto ? 400 : 380) : "-14 -14 428 218";
     alvo.innerHTML = '<svg class="vgx" viewBox="' + vb + '" role="img" aria-label="VX">' +
-      '<defs><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3f63"/><stop offset=".55" stop-color="#101a30"/><stop offset="1" stop-color="#070c18"/></linearGradient>' +
+      '<defs><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + cor3[0] + '"/><stop offset=".55" stop-color="' + cor3[1] + '"/><stop offset="1" stop-color="' + cor3[2] + '"/></linearGradient>' +
       '<clipPath id="' + id + 'k">' + poly("") + '</clipPath>' +
       '<filter id="' + id + 'g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="m"/><feMerge><feMergeNode in="m"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
       '<filter id="' + id + 'b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="12"/></filter></defs>' +
       fundo +
       (o.brilho === false ? "" : '<g filter="url(#' + id + 'b)" opacity=".62" style="fill:var(--neon)">' + poly("") + '</g>') +
       '<g transform="translate(-8 8)" style="fill:var(--neon2);stroke:var(--neon2)" stroke-width="4" stroke-linejoin="miter" opacity=".95">' + poly("") + '</g>' +
-      '<g fill="#03050c" stroke="#03050c" stroke-width="16" stroke-linejoin="miter">' + poly("") + '</g>' +
+      '<g fill="' + contorno + '" stroke="' + contorno + '" stroke-width="16" stroke-linejoin="miter">' + poly("") + '</g>' +
       '<g fill="url(#' + id + 'c)">' + poly("") + '</g>' +
       '<g clip-path="url(#' + id + 'k)" fill="none" stroke-linejoin="miter"><g style="stroke:var(--neon)" stroke-width="9">' + poly("") + '</g><g stroke="#fff" stroke-opacity=".4" stroke-width="3">' + poly("") + '</g></g>' +
       '<g class="corredores" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#' + id + 'g)">' +
         [LETRAS.x1, LETRAS.x2, LETRAS.v].map(function (d, j) { return '<path class="corre a" pathLength="100" d="' + d + '" style="animation-delay:-' + (j * 0.9).toFixed(1) + 's"/><path class="corre b" pathLength="100" d="' + d + '" style="animation-delay:-' + (1.6 + j * 0.9).toFixed(1) + 's"/>'; }).join("") + '</g>' +
       '<path d="M16 14 L56 14 L100 130 M236 14 L260 14 L392 178" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="6"/>' +
-      (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="800" font-size="50" letter-spacing="6" fill="#9fb0cc">VIXIAL GAMING</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="14" fill="#8fa0cf">SEARCH</text>' : '') +
+      (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="800" font-size="50" letter-spacing="6" fill="#9fb0cc">15 BROWSER GAMING</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="14" fill="#8fa0cf">SEARCH</text>' : '') +
       '</svg>';
   };
   document.querySelectorAll("[data-vgx]").forEach(function (el) { window.desenharVGX(el, { brilho: el.dataset.brilho !== "0", emblema: el.dataset.emblema === "1", texto: el.dataset.texto === "1" }); });
@@ -85,7 +89,8 @@ window.VGX = {
   ],
   BASES: [
     ["noite", "Noite", "070b14", "0d1530", "141e40", "8fa0cf"], ["carvao", "Carvão", "0a0a0d", "15151a", "1f1f27", "9a9aa8"],
-    ["vinho", "Vinho", "12060b", "230c15", "33111f", "c79aa8"], ["floresta", "Floresta", "05110d", "0b2119", "113026", "8fc7b0"], ["grafite", "Grafite", "0f1115", "171a21", "20242d", "9aa3b2"]
+    ["vinho", "Vinho", "12060b", "230c15", "33111f", "c79aa8"], ["floresta", "Floresta", "05110d", "0b2119", "113026", "8fc7b0"], ["grafite", "Grafite", "0f1115", "171a21", "20242d", "9aa3b2"],
+    ["claro", "Claro", "eef3fb", "ffffff", "e3e9f4", "526079", "0f172a"]
   ],
   LUZES: [["padrao", "Padrão"], ["rgb", "RGB"], ["branca", "Branca"], ["cor", "Cor escolhida"]],
   ESTILOS: [["marca", "Cores da marca"], ["neon", "Neon do tema"], ["mono", "Branco"]],
@@ -111,7 +116,7 @@ window.VGX = {
     else corpo = cam(W, 1.9);
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + def + corpo + '</svg>';
   },
-  EDICOES: [["gaming", "Vixial Gaming"], ["pro", "Vixial Pro"]],
+  EDICOES: [["gaming", "15 Browser Gaming"], ["pro", "15 Browser Pro"]],
   /** Visual de cada edição (escolher uma edição aplica tudo isto). Igual a EDICOES em windows/tema.js e Tema.kt. */
   PRESETS: {
     gaming: { c1: "22d3ee", c2: "a78bfa", base: "noite", br: 70, tr: 30, fu: "marca", fo: "futurista", an: true, ti: "marca", pk: "linha", lz: "padrao", lc: "22d3ee", ed: "gaming" },
@@ -121,7 +126,7 @@ window.VGX = {
   mistura: function (hex) { var n = parseInt(hex, 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, h = function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? "0" : "") + v.toString(16); }; return h(r * 0.55 + 10) + h(g * 0.5) + h(b * 0.7 + 20); },
   params: function (t) {
     var b = (this.BASES.filter(function (x) { return x[0] === t.base; })[0]) || this.BASES[0];
-    return new URLSearchParams({ c1: t.c1, c2: t.c2, bg: b[2], sup: b[3], campo: b[4], su: b[5], tx: "ffffff", br: String(t.br), tr: String(t.tr), fu: t.fu, fo: t.fo, an: t.an ? "1" : "0", base: t.base, ti: t.ti, pk: t.pk, dim: String(t.dim), lz: t.lz || "padrao", lc: t.lc || "22d3ee", ed: t.ed === "pro" ? "pro" : "gaming" }).toString();
+    return new URLSearchParams({ c1: t.c1, c2: t.c2, bg: b[2], sup: b[3], campo: b[4], su: b[5], tx: b[6] || "ffffff", br: String(t.br), tr: String(t.tr), fu: t.fu, fo: t.fo, an: t.an ? "1" : "0", base: t.base, ti: t.ti, pk: t.pk, dim: String(t.dim), lz: t.lz || "padrao", lc: t.lc || "22d3ee", ed: t.ed === "pro" ? "pro" : "gaming" }).toString();
   },
   doEndereco: function (P) {
     var g = function (k, d) { var v = P.get(k); return v == null ? d : v; };

@@ -12,7 +12,7 @@
     "Extensões": '<path d="M5 9h4V7a2 2 0 114 0v2h4v4h-2a2 2 0 100 4h2v3H5z"/>',
     "Sites e permissões": '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 3.5 3 13.5 0 17M12 3.5c-3 3.5-3 13.5 0 17"/>',
     "Atualizações": '<path d="M19 12A7 7 0 1 1 16.95 7.05"/><path d="M19 4V8H15"/>',
-    "Sobre o Vixial": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
+    "Sobre o 15 Browser": '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/>',
     "Sincronização com o celular": '<path d="M7 17a4 4 0 010-8 5 5 0 019.5-1A4.5 4.5 0 0117 17z"/>'
   };
   var titulo = main.querySelector("h1"), sub = main.querySelector(".sub");

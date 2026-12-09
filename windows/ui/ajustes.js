@@ -44,7 +44,7 @@
       a.appendChild(btn("Apagar", function () { V.chamar("cofre:apagar", i.id).then(recarregar); }, "perigo"));
       linha.appendChild(t); linha.appendChild(a); l.appendChild(linha);
     });
-    if (c.aberto && !c.itens.length) l.appendChild(el("p", "Nenhuma senha salva ainda. Entre em um site e o Vixial pergunta se quer salvar.", "nota"));
+    if (c.aberto && !c.itens.length) l.appendChild(el("p", "Nenhuma senha salva ainda. Entre em um site e o 15 Browser pergunta se quer salvar.", "nota"));
 
     var xl = $("ext-lista"); xl.textContent = "";
     e.extensoes.forEach(function (x) {
@@ -143,9 +143,9 @@
     $("atu-instalar").hidden = e.fase !== "pronta";
     $("atu-procurar").disabled = baixando;
     $("atu-msg").textContent = baixando ? "Baixando… " + pct + "%" + (e.total ? " (" + tamanhoMB(e.baixado) + " de " + tamanhoMB(e.total) + ")" : "")
-      : e.fase === "pronta" ? "Pronta para instalar. O Vixial fecha, atualiza e abre de novo."
+      : e.fase === "pronta" ? "Pronta para instalar. O 15 Browser fecha, atualiza e abre de novo."
       : e.fase === "nova" ? "Tem uma versão nova: " + e.nova + "."
-      : e.fase === "em-dia" ? "O Vixial já está na versão mais nova (" + e.atual + ")."
+      : e.fase === "em-dia" ? "O 15 Browser já está na versão mais nova (" + e.atual + ")."
       : e.fase === "teste" ? "Atualização desligada neste modo de teste."
       : e.fase === "erro" ? (e.aviso || "Não consegui agora.") : (e.aviso || "");
   }

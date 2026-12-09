@@ -4,7 +4,7 @@
 function nomeDeArquivo(nome, padrao) {
   const base = String(nome || "").replace(/[\\/:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").trim().replace(/[. ]+$/, "").slice(0, 60);
   const proibidos = /^(con|prn|aux|nul|com\d|lpt\d)$/i;
-  const r = base && !proibidos.test(base) ? base : String(padrao || "Vixial");
+  const r = base && !proibidos.test(base) ? base : String(padrao || "15 Browser");
   return r;
 }
 
@@ -14,7 +14,7 @@ function enderecoValido(url) { return /^https?:\/\/[^\s]+$/i.test(String(url || 
 /** Nome sugerido: o título da página ou, sem ele, o endereço do site. */
 function nomeSugerido(titulo, url) {
   const t = String(titulo || "").trim();
-  if (t && t.toLowerCase() !== "vixial") return t.slice(0, 40);
+  if (t && !["vixial", "15 browser"].includes(t.toLowerCase())) return t.slice(0, 40);
   try { return new URL(url).hostname.replace(/^www\./, ""); } catch (_) { return "Página"; }
 }
 
@@ -30,7 +30,7 @@ function icoDePng(png, lado) {
   return Buffer.concat([cab, png]);
 }
 
-/** Argumentos do atalho: só o endereço, entre aspas (o Vixial já abre o endereço recebido). */
+/** Argumentos do atalho: só o endereço, entre aspas (o 15 Browser já abre o endereço recebido). */
 function argumentosDe(url) { return `"${String(url).replace(/"/g, "%22")}"`; }
 
 module.exports = { nomeDeArquivo, enderecoValido, nomeSugerido, icoDePng, argumentosDe };
