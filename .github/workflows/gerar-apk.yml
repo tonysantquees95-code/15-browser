@@ -69,4 +69,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "v1.${{ github.run_number }}" Velox.apk --title "Velox 1.${{ github.run_number }}" --notes "Versão 1.${{ github.run_number }} do Velox Search." --latest
+          gh release create "v1.${{ github.run_number }}" Velox.apk --title "Velox 1.${{ github.run_number }}" --notes "Versão 1.${{ github.run_number }} do Velox Search." $([ "$GITHUB_REF_NAME" = "main" ] && echo "--latest" || echo "--prerelease --latest=false")
