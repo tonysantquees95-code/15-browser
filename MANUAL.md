@@ -19,6 +19,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-09 | Retrofit visual "15 Browser" (inspirado no Firefox): nova aba com widgets e botão Personalizar, base Claro e logo VX claro; ramo `retrofit-15-browser`, ainda sem lançar | inicio.html, vgx.js, vgx.css, Tema.kt, windows/tema.js, main.js |
 | 2026-12-07 | Nomes novos nos textos (Mayvis AI, Vlop Clean, RoyalHub) e teste `nomes.test.mjs` que barra nome antigo | textos do app, teste de nomes |
 | 2026-12-02 | Nome visível passou de Velox para Vixial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |
 | 2026-11-30 | Correção do menu: logo gigante cobria o título e o fechar (edição Pro); fundo do menu agora é sólido | painel.html, Apresentacao.kt |

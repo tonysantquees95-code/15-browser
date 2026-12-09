@@ -2,8 +2,8 @@
   var def = {};
   try { def = JSON.parse(decodeURIComponent(location.hash.slice(1))); } catch (e) { def = {}; }
   var $ = function (id) { return document.getElementById(id); };
-  $("t").textContent = def.titulo || "Vixial"; $("x").textContent = def.texto || "";
-  // ícones em traço (24x24), os mesmos desenhos do Vixial no celular
+  $("t").textContent = def.titulo || "15 Browser"; $("x").textContent = def.texto || "";
+  // ícones em traço (24x24), os mesmos desenhos do 15 Browser no celular
   var ICONES = {
     foguete: '<path d="M12 3Q17 7 16 15H8Q7 7 12 3Z"/><path d="M8 12L5 16v2l3-2M16 12l3 4v2l-3-2M12 18v3M12 9h.01"/>',
     escudo: '<path d="M12 3l7 3v5q0 7-7 10-7-3-7-10V6Z"/><path d="M9 12l2 2 4-4"/>',

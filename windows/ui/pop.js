@@ -50,7 +50,7 @@
     var menu = el("div", "s-menu"), trilho = el("div", "s-trilho");
     card.appendChild(menu); card.appendChild(trilho);
     var topo = el("div", "s-topo"), logo = el("span", "s-logo"); topo.appendChild(logo);
-    var nomes = el("div"); nomes.appendChild(el("b", null, "Vixial")); nomes.appendChild(el("small", null, "Vetorial Tech")); topo.appendChild(nomes);
+    var nomes = el("div"); nomes.appendChild(el("b", null, "15 Browser")); nomes.appendChild(el("small", null, "Vetorial Tech")); topo.appendChild(nomes);
     var fx = el("button", "s-fechar", "×"); fx.type = "button"; fx.title = "Fechar o menu"; fx.onclick = acao("fechar"); topo.appendChild(fx);
     menu.appendChild(topo);
     var inp = el("input", "s-busca"); inp.type = "text"; inp.placeholder = "Ir para…"; inp.value = buscaMenu; inp.spellcheck = false; inp.setAttribute("aria-label", "Procurar no menu");

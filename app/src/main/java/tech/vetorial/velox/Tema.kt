@@ -26,11 +26,11 @@ class Tema private constructor(private val campos: Map<String, String>) {
     /** Luz (LED) que corre em volta das letras do logo: padrao, rgb, branca ou cor (a de [luzCor]). */
     val luz: String = campos["lz"]?.takeIf { it in LUZES } ?: "padrao"
     val luzCor: Int = cor("lc", 0x22D3EE)
-    /** Edição do Vixial: "gaming" (neon, LED, cantos cortados) ou "pro" (visual limpo, sem brilho nem animações). */
+    /** Edição do 15 Browser: "gaming" (neon, LED, cantos cortados) ou "pro" (visual limpo, sem brilho nem animações). */
     val edicao: String = if (campos["ed"] == "pro") "pro" else "gaming"
     val pro: Boolean get() = edicao == "pro"
-    val claro: Boolean = false
-    val nome: String get() = "Vixial"
+    val claro: Boolean = campos["base"] == "claro"
+    val nome: String get() = "15 Browser"
 
     val redondo: Boolean get() = formato == "redondo"
 
@@ -43,7 +43,7 @@ class Tema private constructor(private val campos: Map<String, String>) {
         return 0xFF000000.toInt() or n
     }
 
-    /** O texto que as páginas do Vixial recebem no endereço (só chaves e valores conhecidos). */
+    /** O texto que as páginas do 15 Browser recebem no endereço (só chaves e valores conhecidos). */
     /** Todos os campos (já corrigidos). */
     fun campos(): Map<String, String> = CHAVES.associateWith { campos[it] ?: PADRAO[it]!! }
 
@@ -69,7 +69,7 @@ class Tema private constructor(private val campos: Map<String, String>) {
             return CHAVES.joinToString("&") { it + "=" + (novo[it] ?: PADRAO[it]) }
         }
         private val FUNDOS = setOf("marca", "aurora", "grade", "circuito", "pontos", "liso")
-        private val BASES = setOf("noite", "carvao", "vinho", "floresta", "grafite")
+        private val BASES = setOf("noite", "carvao", "vinho", "floresta", "grafite", "claro")
         private val LUZES = setOf("padrao", "rgb", "branca", "cor")
         private val ESTILOS = setOf("marca", "neon", "mono")
         private val PACOTES = setOf("linha", "fino", "grossa", "duo", "aurora", "cor", "neon", "reto", "sombra")

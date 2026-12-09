@@ -1,4 +1,4 @@
-/* Visual gamer do Vixial: usado pela página inicial e pelo painel. As cores vêm do tema (vgx.js troca as variáveis). */
+/* Visual gamer do 15 Browser: usado pela página inicial e pelo painel. As cores vêm do tema (vgx.js troca as variáveis). */
 :root {
   --neon: #22d3ee; --neon2: #a78bfa; --neon-rgb: 34, 211, 238; --neon2-rgb: 167, 139, 250;
   --bg: #070b14; --sup: #0d1530; --campo: #141e40; --tx: #ffffff; --su: #8fa0cf; --sobre: #06121a;
@@ -82,7 +82,7 @@ html[data-anim="0"][data-luz] .vgx .corre { animation: none; }
 html[data-anim="0"] .vgx .pulso, html[data-anim="0"] .vgx .corre, html[data-anim="0"] .vgx .gira, html[data-anim="0"] .vgx .gira-r { animation: none; }
 html[data-anim="0"] .vgx .pulso { display: none; }
 
-/* ---------- Edição Pro: o mesmo Vixial, sem firula (sem brilho, LED, trilhas, cantos cortados nem fundo animado) ---------- */
+/* ---------- Edição Pro: o mesmo 15 Browser, sem firula (sem brilho, LED, trilhas, cantos cortados nem fundo animado) ---------- */
 html[data-edicao="pro"] .fundo { background: var(--bg); }
 html[data-edicao="pro"] .fundo > i { display: none; }
 html[data-edicao="pro"] .vidro, html[data-edicao="pro"] .botao, html[data-edicao="pro"] .chip { clip-path: none; border-radius: 12px; box-shadow: none; backdrop-filter: none; }
@@ -107,3 +107,15 @@ html[data-fundo="marca"] .fundo .modelo .vgx * { animation: none; }
 html[data-edicao] .canto .canto-marca .vgx { width: 54px; margin: 0; }
 html[data-edicao][data-fundo="marca"] .fundo .modelo .vgx { width: min(112vw, 760px); margin: 0; }
 html[data-edicao="pro"][data-fundo="marca"] .fundo .modelo .vgx { opacity: .07; }
+
+/* ---------- Base Claro: texto escuro, vidro claro e a marca VX na versão clara ---------- */
+html[data-claro="1"] .fundo { background:
+  radial-gradient(900px 560px at 12% -8%, rgba(var(--neon2-rgb), .16), transparent 62%),
+  radial-gradient(760px 520px at 100% 8%, rgba(var(--neon-rgb), .12), transparent 60%), var(--bg); }
+html[data-claro="1"] .fundo .varredura { display: none; }
+html[data-claro="1"] .nome-marca { color: var(--tx); text-shadow: none; }
+html[data-claro="1"] .escudo b, html[data-claro="1"] .prod h3 { text-shadow: none; color: color-mix(in srgb, var(--neon) 55%, #0f172a); }
+html[data-claro="1"] .chip[data-ativa="true"], html[data-claro="1"] .mini[data-lig="true"] { color: var(--tx); }
+html[data-claro="1"] .ti-mono .ic { color: var(--tx); background: rgba(15, 23, 42, .08); }
+html[data-claro="1"] .fundo-modal { background: rgba(15, 23, 42, .35); }
+html[data-claro="1"] .vgx .corre.a { stroke: #c2102b; }

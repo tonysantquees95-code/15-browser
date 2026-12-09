@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vixial</title>
+<title>15 Browser</title>
 <link rel="stylesheet" href="vgx.css">
 <style>
 html.com-foto body, html.com-foto { background: transparent; }
@@ -92,6 +92,70 @@ html.com-abertura .abertura { display: grid; }
 .canto button { width: 48px; height: 40px; display: grid; place-items: center; color: var(--tx); cursor: pointer; padding: 0; }
 .canto button svg { width: 22px; height: 22px; }
 @media (max-width: 760px) { body { padding-top: 78px; } .topo { margin-top: 0; } }
+/* ---- retrofit: widgets e Personalizar (nova aba) ---- */
+.bloco.larga { width: min(100%, 860px); }
+.rotulo-bt { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; min-height: 34px; font-size: 12px; letter-spacing: .22em; color: var(--su); text-transform: uppercase; cursor: pointer; }
+.rotulo-bt svg { width: 16px; height: 16px; transition: transform .2s; }
+.rotulo-bt[aria-expanded="false"] svg { transform: rotate(-90deg); }
+.widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 8px; }
+.widgets[hidden] { display: none; }
+.w-cartao { min-height: 150px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: color-mix(in srgb, var(--bg) var(--vi, 42%), transparent); backdrop-filter: blur(12px) saturate(1.2); }
+.w-rel { display: flex; flex-direction: column; justify-content: space-between; flex: 1; gap: 10px; }
+.w-linha { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; color: var(--su); }
+.w-linha b { color: var(--tx); font-size: 18px; font-variant-numeric: tabular-nums; }
+.w-rot { font-size: 12px; color: var(--su); text-align: center; }
+.w-foco { align-items: center; justify-content: center; }
+.w-anel { --p: 0; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--neon) calc(var(--p) * 1%), color-mix(in srgb, var(--su) 28%, transparent) 0); }
+.w-play { width: 62px; height: 62px; border-radius: 50%; border: 0; display: grid; place-items: center; background: color-mix(in srgb, var(--bg) 92%, #000); color: var(--tx); cursor: pointer; padding: 0; }
+.w-play svg { width: 22px; height: 22px; }
+.w-play .i-pausa, .w-play[data-lig="true"] .i-play { display: none; }
+.w-play[data-lig="true"] .i-pausa { display: block; }
+.w-tempo-linha { display: flex; align-items: center; gap: 14px; }
+.w-tempo-linha b { font-size: 20px; font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+.w-mm { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--borda); background: none; color: var(--tx); font-size: 20px; cursor: pointer; }
+.w-add { display: flex; gap: 8px; align-items: center; }
+.w-add input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border-radius: 10px; background: var(--campo); border: 1px solid var(--borda); color: var(--tx); font-size: 14px; outline: 0; }
+.w-add input:focus { border-color: var(--neon); }
+.w-add .mini { width: 40px; padding: 0; font-size: 18px; }
+.w-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 120px; overflow-y: auto; }
+.w-lista li { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 14px; }
+.w-lista li button { background: none; border: 0; color: inherit; padding: 0; text-align: left; flex: 1; min-height: 36px; cursor: pointer; }
+.w-lista li[data-feito="true"] button { text-decoration: line-through; color: var(--su); }
+.w-lista li i { width: 18px; height: 18px; border-radius: 5px; border: 2px solid var(--neon); flex: none; display: grid; place-items: center; font-style: normal; font-size: 12px; line-height: 1; }
+.w-lista li[data-feito="true"] i { background: var(--neon); color: var(--sobre); }
+html.sem-atalhos #sec-atalhos, html.sem-widgets #sec-widgets, html.sem-escudo #sec-escudo, html.sem-produtos #sec-produtos { display: none; }
+.p-abrir { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px 0 14px; color: var(--tx); font-size: 14px; font-weight: 700; cursor: pointer; }
+.p-abrir svg { width: 18px; height: 18px; }
+.p-fundo { position: fixed; inset: 0; z-index: 60; display: none; background: rgba(2,3,8,.5); }
+.p-fundo.aberto { display: block; }
+.p-folha { position: absolute; left: 0; right: 0; bottom: 0; max-height: 92vh; overflow-y: auto; padding: 12px 18px 26px; background: color-mix(in srgb, var(--sup) 96%, #000); color: var(--tx); border-top: 2px solid var(--neon); border-radius: 22px 22px 0 0; animation: sobe .28s cubic-bezier(.2,.8,.2,1) both; }
+@media (min-width: 760px) { .p-fundo { background: transparent; } .p-folha { left: auto; top: 12px; right: 12px; bottom: 12px; width: 360px; max-height: none; border: 1px solid var(--borda); border-radius: 18px; box-shadow: 0 18px 44px rgba(0,0,0,.4); } }
+.p-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.p-topo h3 { margin: 0; font-size: 17px; letter-spacing: .06em; }
+.p-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--borda); background: none; color: var(--tx); display: grid; place-items: center; cursor: pointer; padding: 0; }
+.p-x svg { width: 18px; height: 18px; }
+.p-folha .rotulo { margin: 18px 0 10px; }
+.p-ed { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p-op { text-align: left; padding: 12px; border-radius: 12px; border: 2px solid var(--borda); background: transparent; color: var(--tx); cursor: pointer; display: flex; flex-direction: column; gap: 4px; min-height: 64px; }
+.p-op b { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.p-op small { font-size: 11px; color: var(--su); }
+.p-op[aria-pressed="true"] { border-color: var(--neon); background: rgba(var(--neon-rgb), .12); }
+.p-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 10px; }
+.p-sw { background: none; border: 0; padding: 0; color: var(--tx); display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; cursor: pointer; min-height: 44px; }
+.p-sw i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--borda); }
+.p-sw[aria-pressed="true"] i { box-shadow: 0 0 0 3px var(--sup), 0 0 0 5px var(--tx); }
+.p-sw[aria-pressed="true"] { font-weight: 700; }
+.p-sw svg, .p-op svg { width: 18px; height: 18px; }
+.p-sw i svg { color: #fff; filter: drop-shadow(0 0 2px rgba(0,0,0,.6)); }
+.p-fundos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.p-fundos .chip { justify-content: center; padding: 0 8px; min-height: 44px; }
+.p-lista { display: flex; flex-direction: column; gap: 8px; }
+.p-lin { display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--borda); background: transparent; color: var(--tx); font-size: 14px; cursor: pointer; }
+.p-lin span { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; }
+.p-mais { width: 100%; margin-top: 18px; }
+html[data-edicao="pro"] .p-folha, html[data-edicao="pro"] .p-abrir { box-shadow: none; }
+@media (max-width: 760px) { .p-abrir { bottom: 14px; } body { padding-bottom: 84px; } }
+
 </style>
 </head>
 <body>
@@ -101,7 +165,7 @@ html.com-abertura .abertura { display: grid; }
 <div class="abertura"><div data-vgx data-emblema="1" data-texto="1"></div></div>
 <div class="topo entrada">
   <div class="marca-luz" data-vgx data-emblema="1"></div>
-  <div class="nome-marca">VIXIAL<small id="edicao-nome">GAMING SEARCH</small></div>
+  <div class="nome-marca">15 BROWSER<small id="edicao-nome">GAMING</small></div>
 </div>
 <form id="f" class="entrada">
   <div class="busca">
@@ -110,26 +174,48 @@ html.com-abertura .abertura { display: grid; }
   </div>
   <p class="mot" id="mot"></p>
 </form>
-<section class="bloco entrada" aria-label="Escudo">
+<section class="bloco entrada" id="sec-atalhos" aria-label="Atalhos">
+  <div class="cab"><p class="rotulo">Atalhos</p><button class="mini" id="editar" type="button">EDITAR</button></div>
+  <nav class="sites" id="sites"></nav>
+</section>
+
+<section class="bloco larga entrada" id="sec-widgets" aria-label="Widgets">
+  <div class="cab"><button class="rotulo-bt" id="w-recolher" type="button" aria-expanded="true"><span>Widgets</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
+  <div class="widgets" id="w-corpo">
+    <div class="vidro w-cartao"><div id="w-rel" class="w-rel"></div></div>
+    <div class="vidro w-cartao w-foco"><div class="w-anel" id="w-anel"><button type="button" id="w-play" class="w-play" aria-label="Iniciar"><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><svg class="i-pausa" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button></div>
+      <div class="w-tempo-linha"><button type="button" class="w-mm" id="w-menos" aria-label="Menos 5 minutos">&minus;</button><b id="w-tempo">25:00</b><button type="button" class="w-mm" id="w-mais" aria-label="Mais 5 minutos">+</button></div><span class="w-rot">Foco</span></div>
+    <div class="vidro w-cartao"><span class="w-rot">Lista de tarefas</span>
+      <form id="w-form" class="w-add"><input id="w-novo" type="text" maxlength="80" placeholder="Adicionar um item" autocomplete="off" aria-label="Adicionar um item"><button type="submit" class="mini" aria-label="Adicionar">+</button></form>
+      <ul id="w-lista" class="w-lista"></ul></div>
+  </div>
+</section>
+<section class="bloco entrada" id="sec-escudo" aria-label="Escudo">
   <div class="escudo">
     <div class="vidro"><b id="n1">0</b><span>nesta sessão</span></div>
     <div class="vidro"><b id="n2">0</b><span>no total</span></div>
     <div class="vidro"><b id="n3">ON</b><span>anúncios</span></div>
   </div>
 </section>
-<section class="bloco entrada" aria-label="Produtos da Vetorial Tech">
+<section class="bloco entrada" id="sec-produtos" aria-label="Produtos da Vetorial Tech">
   <div class="cab"><p class="rotulo">Da Vetorial Tech</p></div>
   <div class="prods">
     <article class="prod vidro"><span class="papel">Assistente de IA</span><h3>Mayvis AI</h3><p>Fale ou escreva e ela controla o celular, cuida da sua loja e do catálogo, e abre jogos e otimiza o aparelho por você.</p><div class="acoes-p"><a class="exp" data-app="venus" href="apps.html#venus">Experimentar</a><a data-app="venus" href="apps.html#venus">Saiba mais</a></div></article>
     <article class="prod vidro"><span class="papel">Jogos e emuladores</span><h3>RoyalHub</h3><p>Todos os seus jogos num só lugar, com emuladores embutidos, saves na nuvem e controles na tela.</p><div class="acoes-p"><a class="exp" data-app="vortex" href="apps.html#vortex">Experimentar</a><a data-app="vortex" href="apps.html#vortex">Saiba mais</a></div></article>
     <article class="prod vidro"><span class="papel">Arquivos e cofre</span><h3>Vlop Clean</h3><p>Diagnóstico e limpeza segura, organização automática de arquivos e um cofre protegido para documentos e senhas.</p><div class="acoes-p"><a class="exp" data-app="vindex" href="apps.html#vindex">Experimentar</a><a data-app="vindex" href="apps.html#vindex">Saiba mais</a></div></article>
   </div>
-  <p class="sub-p">7 dias de teste grátis em cada app. O Vixial continua grátis.</p>
+  <p class="sub-p">7 dias de teste grátis em cada app. O 15 Browser continua grátis.</p>
 </section>
-<section class="bloco entrada" aria-label="Atalhos">
-  <div class="cab"><p class="rotulo">Atalhos</p><button class="mini" id="editar" type="button">EDITAR</button></div>
-  <nav class="sites" id="sites"></nav>
-</section>
+<button type="button" id="p-abrir" class="p-abrir vidro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z"/></svg>Personalizar</button>
+<div class="p-fundo" id="p-fundo"><aside class="p-folha" role="dialog" aria-label="Personalizar" id="p-folha">
+  <div class="p-topo"><h3>Personalizar</h3><button type="button" id="p-fechar" class="p-x" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <p class="rotulo">Edição</p><div class="p-ed" id="p-ed"></div>
+  <p class="rotulo">Base</p><div class="p-grade" id="p-bases"></div>
+  <p class="rotulo">Cor de destaque</p><div class="p-grade" id="p-cores"></div>
+  <p class="rotulo">Fundo da nova aba</p><div class="p-fundos" id="p-fundos"></div>
+  <p class="rotulo">Mostrar nesta página</p><div class="p-lista" id="p-mostrar"></div>
+  <button type="button" class="botao p-mais" id="p-mais">Mais opções de visual</button>
+</aside></div>
 
 <div class="fundo-modal" id="modal">
   <div class="folha-m" role="dialog" aria-label="Atalho">
@@ -258,6 +344,86 @@ html.com-abertura .abertura { display: grid; }
   };
   $("modal").addEventListener("click", function (e) { if (e.target === this) this.classList.remove("aberto"); });
   desenhar();
+})();
+
+/* ---- retrofit: widgets (relógios, foco, tarefas) e painel Personalizar ---- */
+(function () {
+  var $ = function (id) { return document.getElementById(id); }, R = document.documentElement;
+  var ler = function (k, d) { try { var v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
+  var gravar = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  /* o que aparece nesta página */
+  var MOSTRAR = [["atalhos", "Atalhos"], ["widgets", "Widgets"], ["escudo", "Escudo de anúncios"], ["produtos", "Da Vetorial Tech"]];
+  var vis = ler("vgx:mostrar", {});
+  var aplicarVis = function () { MOSTRAR.forEach(function (m) { R.classList.toggle("sem-" + m[0], vis[m[0]] === false); }); };
+  aplicarVis();
+  /* widgets recolhidos */
+  var rec = ler("vgx:widgets-recolhido", false);
+  var pintaRec = function () { $("w-corpo").hidden = rec; $("w-recolher").setAttribute("aria-expanded", String(!rec)); };
+  pintaRec(); $("w-recolher").onclick = function () { rec = !rec; gravar("vgx:widgets-recolhido", rec); pintaRec(); };
+  /* relógios */
+  var Z = [["America/Sao_Paulo", "São Paulo"], ["Europe/Berlin", "Berlim"], ["Australia/Sydney", "Sydney"]], rel = $("w-rel");
+  Z.forEach(function (z) { var l = document.createElement("div"); l.className = "w-linha"; var n = document.createElement("span"); n.textContent = z[1]; var h = document.createElement("b"); h.dataset.z = z[0]; l.appendChild(n); l.appendChild(h); rel.appendChild(l); });
+  var tic = function () { Array.prototype.forEach.call(rel.querySelectorAll("b"), function (b) { try { b.textContent = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit", timeZone: b.dataset.z }).format(new Date()); } catch (e) { b.textContent = "--:--"; } }); };
+  tic(); setInterval(tic, 15000);
+  /* foco */
+  var min = Math.max(5, Math.min(120, ler("vgx:foco-min", 25))), resta = min * 60, rod = null;
+  var dois = function (n) { return (n < 10 ? "0" : "") + n; };
+  var pintaFoco = function () { var tot = min * 60; $("w-tempo").textContent = dois(Math.floor(resta / 60)) + ":" + dois(resta % 60); $("w-play").dataset.lig = String(!!rod); $("w-play").setAttribute("aria-label", rod ? "Pausar" : "Iniciar"); $("w-anel").style.setProperty("--p", String(Math.round(100 * (tot - resta) / tot))); };
+  var parar = function () { if (rod) { clearInterval(rod); rod = null; } };
+  $("w-play").onclick = function () {
+    if (rod) { parar(); pintaFoco(); return; }
+    if (resta <= 0) resta = min * 60;
+    rod = setInterval(function () { resta -= 1; if (resta <= 0) { resta = 0; parar(); } pintaFoco(); }, 1000); pintaFoco();
+  };
+  var muda = function (d) { if (rod) return; min = Math.max(5, Math.min(120, min + d)); gravar("vgx:foco-min", min); resta = min * 60; pintaFoco(); };
+  $("w-menos").onclick = function () { muda(-5); }; $("w-mais").onclick = function () { muda(5); };
+  pintaFoco();
+  /* tarefas (guardadas neste aparelho) */
+  var tarefas = ler("vgx:tarefas", []).filter(function (t) { return t && typeof t.t === "string"; }).slice(0, 30);
+  var pintaTarefas = function () {
+    var ul = $("w-lista"); ul.textContent = "";
+    tarefas.forEach(function (t, k) {
+      var li = document.createElement("li"); li.dataset.feito = String(!!t.f);
+      var caixa = document.createElement("i"); caixa.textContent = t.f ? "✓" : "";
+      var b = document.createElement("button"); b.type = "button"; b.textContent = t.t;
+      b.onclick = function () { t.f = !t.f; gravar("vgx:tarefas", tarefas); pintaTarefas(); };
+      var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label", "Remover"); x.style.cssText = "flex:none;width:36px;text-align:center;color:var(--su)";
+      x.onclick = function () { tarefas.splice(k, 1); gravar("vgx:tarefas", tarefas); pintaTarefas(); };
+      li.appendChild(caixa); li.appendChild(b); li.appendChild(x); ul.appendChild(li);
+    });
+  };
+  $("w-form").addEventListener("submit", function (e) { e.preventDefault(); var v = $("w-novo").value.trim(); if (!v || tarefas.length >= 30) return; tarefas.push({ t: v.slice(0, 80), f: false }); $("w-novo").value = ""; gravar("vgx:tarefas", tarefas); pintaTarefas(); });
+  pintaTarefas();
+
+  /* ---- Personalizar: edição, base, cor e fundo na própria nova aba ---- */
+  var V = window.VGX, P = window.TEMA_PARAMS, T = V.doEndereco(P);
+  var NS = "http://www.w3.org/2000/svg";
+  var marca = function (pai) { var v = document.createElementNS(NS, "svg"); v.setAttribute("viewBox", "0 0 24 24"); v.setAttribute("fill", "none"); v.setAttribute("stroke", "currentColor"); v.setAttribute("stroke-width", "3"); v.setAttribute("stroke-linecap", "round"); v.setAttribute("stroke-linejoin", "round"); v.setAttribute("aria-hidden", "true"); var c = document.createElementNS(NS, "path"); c.setAttribute("d", "M5 12l5 5 9-10"); v.appendChild(c); pai.appendChild(v); };
+  var salvarTema = function () { try { localStorage.setItem("vgx:folha-aberta", "1"); } catch (e) {} location.href = "velox://tema?" + V.params(T); };
+  var fecha = function () { $("p-fundo").classList.remove("aberto"); try { localStorage.removeItem("vgx:folha-aberta"); } catch (e) {} };
+  var abre = function () { $("p-fundo").classList.add("aberto"); };
+  var nova = function (tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  var cima = function (pai, lista, fn) { pai.textContent = ""; lista.forEach(function (x) { pai.appendChild(fn(x)); }); };
+  var EDS = [["gaming", "Gaming", "Brilho, LED e cantos cortados"], ["pro", "Pro", "Limpo, sem brilho"]];
+  cima($("p-ed"), EDS, function (x) { var b = nova("button", "p-op"); b.type = "button"; var on = T.ed === x[0]; b.setAttribute("aria-pressed", String(on));
+    var t = nova("b"); t.appendChild(document.createTextNode(x[1])); if (on) { var c = nova("span"); marca(c); t.appendChild(c); } var d = nova("small"); d.textContent = x[2]; b.appendChild(t); b.appendChild(d);
+    b.onclick = function () { Object.assign(T, V.PRESETS[x[0]]); salvarTema(); }; return b; });
+  cima($("p-bases"), V.BASES, function (x) { var b = nova("button", "p-sw"); b.type = "button"; b.setAttribute("aria-pressed", String(T.base === x[0]));
+    var i = nova("i"); i.style.background = "linear-gradient(135deg,#" + x[2] + ",#" + x[3] + ")"; if (T.base === x[0]) marca(i); b.appendChild(i); b.appendChild(document.createTextNode(x[1]));
+    b.onclick = function () { T.base = x[0]; salvarTema(); }; return b; });
+  cima($("p-cores"), V.CORES, function (x) { var b = nova("button", "p-sw"); var on = T.c1 === x[2] && T.c2 === x[3]; b.type = "button"; b.setAttribute("aria-pressed", String(on));
+    var i = nova("i"); i.style.background = "linear-gradient(135deg,#" + x[2] + ",#" + x[3] + ")"; if (on) marca(i); b.appendChild(i); b.appendChild(document.createTextNode(x[1]));
+    b.onclick = function () { T.c1 = x[2]; T.c2 = x[3]; salvarTema(); }; return b; });
+  cima($("p-fundos"), V.FUNDOS, function (x) { var b = nova("button", "chip"); b.type = "button"; b.dataset.ativa = String(T.fu === x[0]); b.setAttribute("aria-pressed", String(T.fu === x[0])); b.textContent = (T.fu === x[0] ? "✓ " : "") + x[1];
+    b.onclick = function () { T.fu = x[0]; salvarTema(); }; return b; });
+  var pintaMostrar = function () { cima($("p-mostrar"), MOSTRAR, function (m) { var on = vis[m[0]] !== false; var b = nova("button", "p-lin"); b.type = "button"; b.setAttribute("role", "switch"); b.setAttribute("aria-checked", String(on));
+    var n = nova("div"); n.textContent = m[1]; var e = nova("span"); e.textContent = on ? "Ligado" : "Desligado"; var k = nova("button", "interruptor"); k.type = "button"; k.tabIndex = -1; k.dataset.lig = String(on); e.appendChild(k); b.appendChild(n); b.appendChild(e);
+    b.onclick = function () { vis[m[0]] = !on; gravar("vgx:mostrar", vis); aplicarVis(); pintaMostrar(); }; return b; }); };
+  pintaMostrar();
+  $("p-abrir").onclick = abre; $("p-fechar").onclick = fecha;
+  $("p-fundo").addEventListener("click", function (e) { if (e.target === this) fecha(); });
+  $("p-mais").onclick = function () { fecha(); location.href = "velox://ajustes"; };
+  if (ler("vgx:folha-aberta", null) !== null) abre();
 })();
   try { Array.prototype.forEach.call(document.querySelectorAll('a[data-app]'), function (al) { al.href = 'apps.html' + location.search + '#' + al.dataset.app; }); } catch (e) {}
 </script>

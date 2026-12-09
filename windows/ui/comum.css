@@ -24,7 +24,7 @@ input:focus{outline:none;border-color:var(--c1)}
 .chips button[data-ativa="true"]{border-color:var(--c1);box-shadow:0 0 8px color-mix(in srgb,var(--c1) 45%,transparent)}
 .chips button i{width:16px;height:16px;border-radius:50%;display:inline-block}
 .chips button svg{width:22px;height:22px}
-/* Caixas de marcar, barras e listas no visual do Vixial (cores do tema instalado), no lugar do padrão azul/branco do sistema */
+/* Caixas de marcar, barras e listas no visual do 15 Browser (cores do tema instalado), no lugar do padrão azul/branco do sistema */
 input[type=checkbox]{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin:0;flex:none;border-radius:7px;border:1px solid rgba(255,255,255,.28);background:var(--campo);cursor:pointer;display:inline-grid;place-content:center;transition:border-color .15s,box-shadow .15s,background .15s}
 input[type=checkbox]:hover{border-color:var(--c1)}
 input[type=checkbox]::after{content:"";width:6px;height:11px;border:solid #04101c;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg) scale(0);transition:transform .12s}

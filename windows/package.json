@@ -10,7 +10,8 @@
     "start": "electron .",
     "preparar": "node preparar.js",
     "dist": "node preparar.js && electron-builder --win portable nsis --publish never",
-    "test": "node --test teste/*.test.js teste/*.test.mjs"
+    "test": "node --test teste/*.test.js teste/*.test.mjs",
+    "dist:linux": "node preparar.js && electron-builder --linux AppImage deb --publish never"
   },
   "build": {
     "appId": "tech.vetorial.velox.windows",
@@ -55,6 +56,16 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "perMachine": false
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Network",
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "artifactName": "Velox-Linux-${version}.${ext}",
+      "maintainer": "Vetorial Tech"
     }
   },
   "devDependencies": {

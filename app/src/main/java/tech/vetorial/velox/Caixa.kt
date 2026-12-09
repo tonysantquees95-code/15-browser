@@ -16,7 +16,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
-/** A caixa de diálogo do Vixial: mesmo desenho do resto do app (cantos recortados, cores e brilho do tema). Usa a mesma ordem de chamadas do AlertDialog.Builder. */
+/** A caixa de diálogo do 15 Browser: mesmo desenho do resto do app (cantos recortados, cores e brilho do tema). Usa a mesma ordem de chamadas do AlertDialog.Builder. */
 class CaixaDialogo(a: Activity) : Dialog(a) {
     internal val botoes = HashMap<Int, Button>()
     fun getButton(qual: Int): Button? = botoes[qual]

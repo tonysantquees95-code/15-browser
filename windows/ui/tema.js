@@ -1,4 +1,4 @@
-/* Tema do Vixial nas telas internas: lê as cores do endereço e também recebe mudanças ao vivo (sem recarregar a página). */
+/* Tema do 15 Browser nas telas internas: lê as cores do endereço e também recebe mudanças ao vivo (sem recarregar a página). */
 (function () {
   var S = document.documentElement.style;
   function aplicar(texto) {

@@ -53,7 +53,7 @@
             </intent-filter>
         </activity>
 
-        <!-- recebe o resultado da instalação da atualização do próprio Vixial -->
+        <!-- recebe o resultado da instalação da atualização do próprio 15 Browser -->
         <receiver android:name=".InstalacaoReceiver" android:exported="false" />
     </application>
 </manifest>

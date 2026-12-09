@@ -3,7 +3,7 @@
     "regra": "cleartext",
     "arquivo": "AndroidManifest.xml",
     "trecho": "usesCleartextTraffic",
-    "motivo": "O Vixial é um navegador: a pessoa pode abrir sites que ainda só têm http. Ideia futura: aviso 'site não seguro' e modo só-HTTPS."
+    "motivo": "O 15 Browser é um navegador: a pessoa pode abrir sites que ainda só têm http. Ideia futura: aviso 'site não seguro' e modo só-HTTPS."
   },
   {
     "regra": "html",

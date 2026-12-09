@@ -13,7 +13,7 @@ import java.net.URL
 import java.security.MessageDigest
 import java.util.Locale
 
-/** Atualização do próprio Vixial: pergunta ao servidor da Mayvis AI (ou direto ao GitHub) qual é a versão mais nova, baixa, confere e instala. */
+/** Atualização do próprio 15 Browser: pergunta ao servidor da Mayvis AI (ou direto ao GitHub) qual é a versão mais nova, baixa, confere e instala. */
 object Atualizador {
     const val SERVIDOR = "https://venus-servidor.tonysantquees95.workers.dev"
     private const val REPOSITORIO = "tonysantquees95-code/velox-gaming-search"

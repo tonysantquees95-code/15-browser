@@ -1,0 +1,24 @@
+name: Gerar 15 Browser para Linux
+# Só roda quando você pede (Actions › Run workflow): nada é publicado sozinho.
+on:
+  workflow_dispatch:
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test
+      - run: npx electron-builder --linux AppImage deb --publish never -c.extraMetadata.version=1.${{ github.run_number }}.0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: velox-linux
+          path: |
+            windows/dist/*.AppImage
+            windows/dist/*.deb

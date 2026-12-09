@@ -1,4 +1,4 @@
-// Cofre de senhas do Vixial: arquivo local cifrado com AES-256-GCM; a chave vem da senha mestra (scrypt).
+// Cofre de senhas do 15 Browser: arquivo local cifrado com AES-256-GCM; a chave vem da senha mestra (scrypt).
 // A senha mestra nunca é guardada. Sem ela, o arquivo não abre.
 const crypto = require("crypto");
 const fs = require("fs");
