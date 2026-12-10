@@ -74,5 +74,6 @@
   },
   "dependencies": {
     "@ghostery/adblocker-electron": "^2.0.0"
-  }
+  },
+  "homepage": "https://github.com/tonysantquees95-code/Velox-gaming-search"
 }
