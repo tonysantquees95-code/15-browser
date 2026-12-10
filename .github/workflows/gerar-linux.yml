@@ -5,6 +5,7 @@ on:
 jobs:
   linux:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: windows
@@ -14,7 +15,7 @@ jobs:
         with:
           node-version: 20
       - run: npm ci
-      - run: npm test
+      - run: node --test --test-reporter=spec --test-timeout=60000 teste/*.test.js teste/*.test.mjs
       - run: npx electron-builder --linux AppImage deb --publish never -c.extraMetadata.version=1.${{ github.run_number }}.0
       - uses: actions/upload-artifact@v4
         with:
