@@ -20,20 +20,20 @@ const pasta = fs.mkdtempSync(path.join(os.tmpdir(), "velox-"));
 test("sonda: servidor com faixas", async () => {
   const { s, url } = await servidor(dados);
   const r = await sondar(fetch, url);
-  s.close();
+  s.close(); s.closeAllConnections();
   assert.deepStrictEqual({ ok: r.ok, total: r.total }, { ok: true, total: dados.length });
 });
 test("sonda: servidor sem faixas manda baixar do jeito normal", async () => {
   const { s, url } = await servidor(dados, { faixas: false });
   const r = await sondar(fetch, url);
-  s.close();
+  s.close(); s.closeAllConnections();
   assert.strictEqual(r.ok, false);
 });
 test("baixa em partes e o arquivo sai idêntico", async () => {
   const { s, url } = await servidor(dados);
   const destino = path.join(pasta, "ok.bin"); let ultimo = 0;
   await baixarEmPartes({ buscar: fetch, url, destino, total: dados.length, conexoes: 5, pedaco: 64 * 1024, aoProgresso: (b) => { ultimo = b; } });
-  s.close();
+  s.close(); s.closeAllConnections();
   assert.ok(fs.readFileSync(destino).equals(dados));
   assert.strictEqual(ultimo, dados.length);
   assert.ok(!fs.existsSync(destino + ".parte"));
@@ -42,7 +42,7 @@ test("refaz o pedaço que quebrou no meio", async () => {
   const { s, url } = await servidor(dados, { quebrarUma: true });
   const destino = path.join(pasta, "retoma.bin");
   await baixarEmPartes({ buscar: fetch, url, destino, total: dados.length, conexoes: 3, pedaco: 100 * 1024 });
-  s.close();
+  s.close(); s.closeAllConnections();
   assert.ok(fs.readFileSync(destino).equals(dados));
 });
 test("cancelar apaga o que estava pela metade", async () => {
@@ -50,6 +50,6 @@ test("cancelar apaga o que estava pela metade", async () => {
   const destino = path.join(pasta, "cancela.bin"); const ac = new AbortController();
   const p = baixarEmPartes({ buscar: fetch, url, destino, total: dados.length, conexoes: 2, pedaco: 32 * 1024, sinal: ac.signal, aoProgresso: () => ac.abort() });
   await assert.rejects(p);
-  s.close();
+  s.close(); s.closeAllConnections();
   assert.ok(!fs.existsSync(destino) && !fs.existsSync(destino + ".parte"));
 });

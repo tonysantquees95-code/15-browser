@@ -32,6 +32,8 @@ async function baixarEmPartes({ buscar, url, destino, total, etag = "", cabecalh
   const temp = destino + ".parte";
   const ac = new AbortController();
   if (sinal) { if (sinal.aborted) ac.abort(); else sinal.addEventListener("abort", () => ac.abort(), { once: true }); }
+  const cancelado = new Promise((_, rej) => { ac.signal.addEventListener("abort", () => rej(new Error("cancelado")), { once: true }); });
+  cancelado.catch(() => {});
   const fh = await fs.promises.open(temp, "w");
   let recebido = 0, proximo = 0;
   const n = Math.ceil(total / pedaco);
@@ -51,7 +53,9 @@ async function baixarEmPartes({ buscar, url, destino, total, etag = "", cabecalh
           if (!m || Number(m[1]) !== ini) throw new Error("faixa errada");
           const leitor = r.body.getReader();
           for (;;) {
-            const { done, value } = await leitor.read();
+            if (ac.signal.aborted) { leitor.cancel().catch(() => {}); throw new Error("cancelado"); }
+            // se cancelar enquanto espera, não fica preso à leitura (em alguns Node o fetch não solta a leitura sozinho)
+            const { done, value } = await Promise.race([leitor.read(), cancelado]);
             if (done) break;
             if (pos + value.length > fim + 1) throw new Error("veio mais do que o pedido");
             await fh.write(value, 0, value.length, pos);
