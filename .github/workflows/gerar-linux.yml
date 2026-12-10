@@ -2,6 +2,8 @@ name: Gerar 15 Browser para Linux
 # Só roda quando você pede (Actions › Run workflow): nada é publicado sozinho.
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   linux:
     runs-on: ubuntu-latest
@@ -23,3 +25,9 @@ jobs:
           path: |
             windows/dist/*.AppImage
             windows/dist/*.deb
+      - name: Publicar a versão
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          gh release create "linux-1.${{ github.run_number }}" *.AppImage *.deb --title "15 Browser para Linux 1.${{ github.run_number }}" --notes "15 Browser para Linux, versão 1.${{ github.run_number }}. AppImage (roda direto) ou pacote .deb (Ubuntu, Debian, Mint)." --latest=false
