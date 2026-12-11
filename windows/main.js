@@ -222,7 +222,7 @@ function criarAba(destino, opcoes = {}) {
       partition: opcoes.anonima ? "velox-anonima" : "persist:velox",
       preload: especial ? path.join(__dirname, "preload.js") : interna ? undefined : path.join(__dirname, "preload-paginas.js"),
       contextIsolation: true,
-      sandbox: !especial,
+      sandbox: true,
       nodeIntegration: false,
     },
   });
@@ -257,7 +257,18 @@ function criarAba(destino, opcoes = {}) {
   wc.on("did-navigate", (_e, url) => { if (aba.dormindo) return; aba.url = aba.interna ? "" : url; historicoVisita(aba, url); avisarBarra(); });
   wc.on("did-navigate-in-page", (_e, url) => { if (aba.dormindo) return; if (!aba.interna) aba.url = url; avisarBarra(); });
   wc.on("will-navigate", (e, url) => {
-    if (url.startsWith("velox://")) { e.preventDefault(); acaoVelox(aba, new URL(url)); }
+    if (url.startsWith("velox://")) { e.preventDefault(); acaoVelox(aba, new URL(url)); return; }
+    // tela interna (ajustes/downloads/histórico) tem a ponte com o app: ela nunca navega para fora,
+    // senão um site herdaria os comandos internos (cofre, atualização). Link de fora abre em aba comum.
+    if (aba.interna && aba.interna !== "inicio") {
+      const propria = enderecoInterno(aba.interna).split("?")[0];
+      if (url.split("?")[0] === propria) return;
+      e.preventDefault();
+      if (/^https?:\/\//i.test(url)) criarAba(url, { anonima: aba.anonima });
+    }
+  });
+  wc.on("will-redirect", (e, url) => {
+    if (aba.interna && aba.interna !== "inicio" && url.split("?")[0] !== enderecoInterno(aba.interna).split("?")[0]) e.preventDefault();
   });
   wc.setWindowOpenHandler(({ url }) => {
     if (/^https?:/i.test(url)) criarAba(url, { anonima: aba.anonima });
@@ -892,7 +903,7 @@ function perguntar(def) {
     const j = new BrowserWindow({
       parent: janela, modal: true, width: def.largura || 440, height: def.altura || 280, resizable: false, minimizable: false, maximizable: false, show: false,
       backgroundColor: "#0d1530", title: def.titulo || "15 Browser", autoHideMenuBar: true,
-      webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false },
+      webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
     });
     j.setMenuBarVisibility(false);
     menuDeEdicao(j.webContents);
@@ -1021,7 +1032,11 @@ const resumoAjustes = () => ({
   versao: app.getVersion(),
 });
 const tente = async (f) => { try { return { ok: true, ...(await f()) }; } catch (e) { return { ok: false, erro: e && e.message ? e.message : String(e) }; } };
-const dasInternas = (e) => { const a = abas.find((x) => x.view.webContents === e.sender); return !!(a && a.interna && a.interna !== "inicio"); };
+const dasInternas = (e) => {
+  const a = abas.find((x) => x.view.webContents === e.sender);
+  if (!a || !a.interna || a.interna === "inicio") return false;
+  try { return e.sender.getURL().split("?")[0] === enderecoInterno(a.interna).split("?")[0]; } catch { return false; }
+};
 const so = (fn) => (e, ...a) => (dasInternas(e) ? fn(e, ...a) : undefined);
 
 function menuPersonalizar() {
@@ -1268,7 +1283,7 @@ async function iniciar() {
     width: 1280, height: 800, minWidth: 720, minHeight: 480,
     backgroundColor: "#070b14", title: "15 Browser", autoHideMenuBar: true,
     titleBarStyle: "hidden", titleBarOverlay: { color: "#" + tema.doTexto(temaAtual()).sup, symbolColor: "#ffffff", height: ALTURA_TOPO },
-    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false },
+    webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
   janela.setMenuBarVisibility(false);
   janela.loadFile(path.join(__dirname, "ui", "index.html"));
@@ -1540,6 +1555,14 @@ async function atuBaixar() {
 /** Instala o que já foi baixado: o instalador fecha o 15 Browser, instala em silêncio e abre de novo (--force-run). */
 async function atuInstalar() {
   if (atu.fase !== "pronta" || !atu.arquivo || !fs.existsSync(atu.arquivo)) return atuParaTela();
+  // reconfere o arquivo na hora de instalar: ele ficou guardado na pasta temporária desde o download
+  if (!atualizador.shaValido(atu.sha) || atualizador.sha256DoArquivo(fs.readFileSync(atu.arquivo)) !== atu.sha) {
+    fs.rmSync(atu.arquivo, { force: true });
+    atu.fase = "erro"; atu.arquivo = "";
+    atu.aviso = "O arquivo baixado não confere com o publicado. Não instalei, por segurança.";
+    atuAvisar();
+    return atuParaTela();
+  }
   const { spawn } = require("child_process");
   const filho = spawn(atu.arquivo, ["--updated", "/S", "--force-run"], { detached: true, stdio: "ignore", windowsHide: true });
   const erroAoAbrir = await new Promise((resolver) => { filho.once("error", (e) => resolver(e)); filho.once("spawn", () => resolver(null)); });
