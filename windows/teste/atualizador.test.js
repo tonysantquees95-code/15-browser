@@ -13,9 +13,14 @@ test("o número da versão vem do segundo pedaço", () => {
   assert.equal(numeroDaVersao(undefined), 0);
 });
 
-test("só link https do GitHub, sem caracteres perigosos", () => {
+test("só link da publicação deste app (repo e instalador, nomes antigo e novo), sem caracteres perigosos", () => {
   assert.ok(urlPermitida(U));
-  assert.ok(urlPermitida("https://objects.githubusercontent.com/x/y"));
+  assert.ok(urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe"));
+  assert.ok(urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/15Browser-Instalador-1.9.0.exe"));
+  assert.ok(!urlPermitida("https://github.com/outro/15-browser/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe"), "outro dono não vale");
+  assert.ok(!urlPermitida("https://github.com/tonysantquees95-code/outro/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe"), "outro repositório não vale");
+  assert.ok(!urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Outro.exe"), "outro arquivo não vale");
+  assert.ok(!urlPermitida("https://objects.githubusercontent.com/x/y"));
   assert.ok(!urlPermitida("http://github.com/x/y.exe"));
   assert.ok(!urlPermitida("https://evil.com/github.com/x.exe"));
   assert.ok(!urlPermitida("https://github.com.evil.com/x.exe"));

@@ -57,12 +57,20 @@ class TemaTest {
 }
 
 class AtualizadorTest {
-    @Test fun soBaixaDoGithubPorHttps() {
-        assertTrue(Atualizador.enderecoPermitido("https://github.com/x/y/releases/download/v1.2/Velox.apk"))
-        assertTrue(Atualizador.enderecoPermitido("https://objects.githubusercontent.com/abc"))
-        assertFalse(Atualizador.enderecoPermitido("http://github.com/x"))
+    @Test fun soBaixaDaPublicacaoOficialPorHttps() {
+        // repo e arquivo, nomes antigo e novo (transição da renomeação)
+        assertTrue(Atualizador.enderecoPermitido("https://github.com/tonysantquees95-code/15-browser/releases/download/v1.2/Velox.apk"))
+        assertTrue(Atualizador.enderecoPermitido("https://github.com/tonysantquees95-code/velox-gaming-search/releases/download/v1.2/Velox.apk"))
+        assertTrue(Atualizador.enderecoPermitido("https://github.com/tonysantquees95-code/15-browser/releases/download/v1.2/15Browser.apk"))
+        assertFalse(Atualizador.enderecoPermitido("https://github.com/x/y/releases/download/v1.2/Velox.apk"))
+        assertFalse(Atualizador.enderecoPermitido("https://github.com/tonysantquees95-code/outro/releases/download/v1.2/Velox.apk"))
+        assertFalse(Atualizador.enderecoPermitido("https://github.com/tonysantquees95-code/15-browser/releases/download/v1.2/Outro.apk"))
+        assertFalse(Atualizador.enderecoPermitido("https://objects.githubusercontent.com/abc"))
+        assertFalse(Atualizador.enderecoPermitido("http://github.com/tonysantquees95-code/15-browser/releases/download/v1.2/Velox.apk"))
         assertFalse(Atualizador.enderecoPermitido("https://github.com.mal.com/x"))
         assertFalse(Atualizador.enderecoPermitido("https://exemplo.com/Velox.apk"))
+        assertTrue(Atualizador.shaValido("a".repeat(64)))
+        assertFalse(Atualizador.shaValido(""))
     }
 
     @Test fun comparaVersoes() {

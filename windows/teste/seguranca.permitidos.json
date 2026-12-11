@@ -20,19 +20,97 @@
   {
     "regra": "html",
     "arquivo": "painel.html",
-    "trecho": "",
+    "trecho": "I[s[0]]",
+    "motivo": "painel: só ícones SVG das tabelas fixas do app e rótulos fixos; cores do tema validadas (HEX) na entrada e de novo em pacoteSvg"
+  },
+  {
+    "regra": "html",
+    "arquivo": "painel.html",
+    "trecho": "svg(i[0]",
+    "motivo": "painel: só ícones SVG das tabelas fixas do app e rótulos fixos; cores do tema validadas (HEX) na entrada e de novo em pacoteSvg"
+  },
+  {
+    "regra": "html",
+    "arquivo": "painel.html",
+    "trecho": "svg(a[1])",
+    "motivo": "painel: só ícones SVG das tabelas fixas do app e rótulos fixos; cores do tema validadas (HEX) na entrada e de novo em pacoteSvg"
+  },
+  {
+    "regra": "html",
+    "arquivo": "painel.html",
+    "trecho": "insertAdjacentHTML(\"beforeend\", icone(",
+    "motivo": "painel: só ícones SVG das tabelas fixas do app e rótulos fixos; cores do tema validadas (HEX) na entrada e de novo em pacoteSvg"
+  },
+  {
+    "regra": "html",
+    "arquivo": "painel.html",
+    "trecho": "icone(T.pk, s)",
+    "motivo": "painel: só ícones SVG das tabelas fixas do app e rótulos fixos; cores do tema validadas (HEX) na entrada e de novo em pacoteSvg"
+  },
+  {
+    "regra": "html",
+    "arquivo": "painel.html",
+    "trecho": "icone(T.pk, s[0])",
     "motivo": "painel: só ícones SVG das tabelas fixas do app e rótulos fixos; cores do tema validadas (HEX) na entrada e de novo em pacoteSvg"
   },
   {
     "regra": "html",
     "arquivo": "assets/vgx.js",
-    "trecho": "",
+    "trecho": "alvo.innerHTML = '<svg class=\"vgx vgx-pro\"",
+    "motivo": "logo e ícones desenhados em SVG com medidas e cores do próprio app; cores só passam se forem 6 dígitos hexa"
+  },
+  {
+    "regra": "html",
+    "arquivo": "assets/vgx.js",
+    "trecho": "alvo.innerHTML = '<svg class=\"vgx\"",
     "motivo": "logo e ícones desenhados em SVG com medidas e cores do próprio app; cores só passam se forem 6 dígitos hexa"
   },
   {
     "regra": "html",
     "arquivo": "windows/ui/",
-    "trecho": "",
+    "trecho": "IC[nome]",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "svg(b.dataset.i)",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "svg(e.mudo",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "b.innerHTML = o",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "ICONES[def.icone]",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "window.VGX.pacoteSvg(pacote, ICONES[nome]",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "VGX.pacoteSvg(p[0], GEAR",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "ICONES[nome(s)]",
     "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
   },
   {
@@ -46,5 +124,11 @@
     "arquivo": "windows/bloqueio.js",
     "trecho": "http://*/*",
     "motivo": "padrão de filtro do bloqueador de anúncios (casa com endereços http e https); não abre conexão nenhuma"
+  },
+  {
+    "regra": "html",
+    "arquivo": "windows/ui/",
+    "trecho": "SVG_CADEADO",
+    "motivo": "janelinhas do Windows: ícones SVG de tabelas fixas (IC, ICONES); texto de site ou do usuário usa textContent"
   }
 ]

@@ -1,4 +1,4 @@
-# Manual — Velox
+# Manual — 15 Browser
 
 > Escrito para a Vetorial Tech. Não contém segredos: só diz ONDE ficam. Visão de todos os apps: Manual da Vetorial Tech (Drive).
 
@@ -19,6 +19,7 @@ Uma linha por mudança que valha lembrar (a mais nova em cima). O Painel Dev tam
 
 | Data | O que mudou | Onde |
 | --- | --- | --- |
+| 2026-12-11 | Auditoria lote 1: APK sai com `assembleRelease` (não depurável; mesma chave permanente, instala por cima; asset continua `Velox.apk` na transição) e o teste de segurança barra `assembleDebug`/`debuggable` e exceção com trecho vazio. Atualizadores (Windows e Android) só aceitam URL `github.com/tonysantquees95-code/(15-browser\|velox-gaming-search)/releases/download/...` com asset conhecido (nomes antigo e novo), SHA-256 obrigatório e reconferido antes de instalar. Electron: abas internas com trava de navegação + sandbox ligado + ponte IPC só nos canais conhecidos. Links da página de apps e README com os nomes novos | `.github/workflows/gerar-apk.yml`, `windows/teste/seguranca.test.mjs`, `windows/atualizador.js`, `Atualizador.kt`, `windows/main.js`, `windows/preload.js`, `assets/apps.html`, `README.md` |
 | 2026-12-09 | Retrofit visual "15 Browser" (inspirado no Firefox): nova aba com widgets e botão Personalizar, base Claro e logo VX claro; ramo `retrofit-15-browser`, ainda sem lançar | inicio.html, vgx.js, vgx.css, Tema.kt, windows/tema.js, main.js |
 | 2026-12-07 | Nomes novos nos textos (Mayvis AI, Vlop Clean, RoyalHub) e teste `nomes.test.mjs` que barra nome antigo | textos do app, teste de nomes |
 | 2026-12-02 | Nome visível passou de Velox para Vixial; pastas, pacotes, repositórios e instaladores não mudaram | textos do app, novidades |

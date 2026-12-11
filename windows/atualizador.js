@@ -12,13 +12,14 @@ function numeroDaVersao(versao) {
   return m ? Number(m[1]) : 0;
 }
 
-/** Só aceita link https do GitHub (onde ficam as publicações), sem espaços nem aspas. */
+/**
+ * Só aceita a publicação deste app no GitHub (nunca outro repositório), sem espaços nem aspas.
+ * Aceita o nome antigo e o novo do repositório e do instalador durante a transição da renomeação
+ * (Velox → 15 Browser); quando a transição fechar, tirar os nomes antigos daqui.
+ */
 function urlPermitida(url) {
   if (typeof url !== "string" || /[\s"'`$<>^&|]/.test(url)) return false;
-  const m = /^https:\/\/([^/]+)\//.exec(url);
-  if (!m) return false;
-  const h = m[1].toLowerCase();
-  return h === "github.com" || h.endsWith(".github.com") || h.endsWith(".githubusercontent.com");
+  return /^https:\/\/github\.com\/tonysantquees95-code\/(?:15-browser|velox-gaming-search)\/releases\/download\/[^/]+\/(?:Velox|15-?Browser)(?:-Instalador-[^/]+|Setup)\.exe$/i.test(url);
 }
 
 const shaValido = (s) => typeof s === "string" && /^[0-9a-f]{64}$/i.test(s);
