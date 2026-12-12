@@ -39,10 +39,12 @@ jobs:
           set -o pipefail
           gradle testDebugUnitTest --no-daemon 2>&1 | tee build.log
 
+      # assembleRelease (nunca assembleDebug): o APK publicado não pode ser depurável, senão outro app
+      # com acesso ao aparelho lê os dados guardados (conta, cofre, cookies) com run-as. Auditoria 2026-12-11.
       - name: Compilar o APK
         run: |
           set -o pipefail
-          gradle assembleDebug --no-daemon 2>&1 | tee -a build.log
+          gradle assembleRelease --no-daemon 2>&1 | tee -a build.log
 
       - name: Mostrar erros
         if: failure()
@@ -53,10 +55,12 @@ jobs:
             grep -o '<failure message="[^"]*"' "$f" | sed 's/<failure message="//; s/"$//' | head -n 20 | while read -r linha; do echo "::error::$linha"; done
           done
 
-      # A chave de assinatura fica guardada (cifrada) no servidor da Vênus: cada versão instala por cima da anterior.
+      # A chave de assinatura fica guardada (cifrada) no servidor da Vênus: cada versão instala por cima da anterior
+      # (mesma chave permanente e mesmo identificador; só o tipo de compilação muda, de debug para release).
+      # O nome do arquivo continua Velox.apk nesta transição, para o atualizador das versões já instaladas achar.
       - name: Assinar o APK
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk Velox.apk
+          cp app/build/outputs/apk/release/app-release-unsigned.apk Velox.apk
           bash .github/assinar-apk.sh Velox.apk
 
       - uses: actions/upload-artifact@v4

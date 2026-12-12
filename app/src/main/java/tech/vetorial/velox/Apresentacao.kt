@@ -72,6 +72,7 @@ object Apresentacao {
         Novidade(27, "2026-11-29", "correcao", "Menu ajustado", "O logo do menu voltou ao tamanho certo, sem cobrir o nome do app nem o botão de fechar, e o fundo do menu ficou firme para facilitar a leitura."),
         Novidade(28, "2026-12-02", "melhoria", "O Velox agora é 15 Browser", "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais."),
         Novidade(29, "2026-12-09", "novo", "Visual mais limpo e fácil de personalizar", "A nova aba ficou mais limpa, com a busca e os atalhos no topo, e ganhou widgets (relógios, foco e lista de tarefas). O botão Personalizar muda edição, base, cor e fundo sem abrir os ajustes. Também chegou a base Claro e a marca VX em versão clara."),
+        Novidade(30, "2026-12-11", "correcao", "Atualização e dados mais protegidos", "O 15 Browser agora só aceita atualização vinda da publicação oficial do próprio app e confere o arquivo antes de instalar. A versão publicada também deixou de ser depurável, para outros apps não lerem seus dados guardados."),
     )
 
     fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }

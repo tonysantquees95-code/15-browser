@@ -64,6 +64,7 @@ const NOVIDADES = [
   { id: 30, data: "2026-11-29", tipo: "melhoria", titulo: "Visual novo na tela inicial", texto: "O menu aberto pelo canto agora segue o padrão da suíte, com grupos e atalhos. No celular e no computador, a tela inicial tem a marca no canto com o botão do menu logo abaixo, e a logo do 15 Browser virou o fundo padrão. Quem já escolheu outro fundo continua com ele; dá para trocar em Visual (Android) ou Ajustes › Tema (Windows)." },
   { id: 31, data: "2026-12-02", tipo: "melhoria", titulo: "O Velox agora é 15 Browser", texto: "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais." },
   { id: 32, data: "2026-12-09", tipo: "novo", titulo: "Visual mais limpo e fácil de personalizar", texto: "A nova aba ficou mais limpa, com a busca e os atalhos no topo, e ganhou widgets (relógios, foco e lista de tarefas). O botão Personalizar muda edição, base, cor e fundo sem abrir os ajustes. Também chegou a base Claro e a marca VX em versão clara." },
+  { id: 33, data: "2026-12-11", tipo: "correcao", titulo: "Atualização e telas internas mais protegidas", texto: "O 15 Browser agora só aceita atualização vinda da publicação oficial do próprio app e confere o arquivo antes de instalar. As telas internas (ajustes, downloads e histórico) também ficaram fechadas: nenhum site consegue usar os comandos delas." },
 ];
 
 const ROTULO = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

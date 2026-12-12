@@ -16,16 +16,22 @@ import java.util.Locale
 /** Atualização do próprio 15 Browser: pergunta ao servidor da Mayvis AI (ou direto ao GitHub) qual é a versão mais nova, baixa, confere e instala. */
 object Atualizador {
     const val SERVIDOR = "https://venus-servidor.tonysantquees95.workers.dev"
-    private const val REPOSITORIO = "tonysantquees95-code/velox-gaming-search"
+    private const val REPOSITORIO = "tonysantquees95-code/15-browser"
 
     class Versao(val numero: Int, val tag: String, val url: String, val sha256: String, val tamanho: Long)
 
-    /** O app só baixa de endereços do GitHub, por https. */
-    fun enderecoPermitido(url: String): Boolean {
-        if (!url.startsWith("https://")) return false
-        val host = try { URL(url).host.lowercase(Locale.ROOT) } catch (e: Exception) { return false }
-        return host == "github.com" || host.endsWith(".github.com") || host.endsWith(".githubusercontent.com")
-    }
+    /** SHA-256 do APK baixado nesta sessão, para reconferir o arquivo na hora de instalar. */
+    private var shaDoBaixado = ""
+
+    /**
+     * O app só baixa da publicação dele mesmo no GitHub (nunca de outro repositório), por https.
+     * Aceita o nome antigo e o novo do repositório e do arquivo durante a transição da renomeação
+     * (Velox → 15 Browser); quando a transição fechar, tirar os nomes antigos daqui.
+     */
+    fun enderecoPermitido(url: String): Boolean =
+        Regex("(?i)https://github\\.com/tonysantquees95-code/(15-browser|velox-gaming-search)/releases/download/[^/]+/(Velox|15-?Browser)\\.apk").matches(url)
+
+    fun shaValido(sha: String): Boolean = Regex("[0-9a-f]{64}").matches(sha.lowercase(Locale.ROOT))
 
     fun haNova(instalada: Int, nova: Int?): Boolean = instalada > 0 && nova != null && nova > instalada
 
@@ -50,7 +56,8 @@ object Atualizador {
         val url = o.optString("url", "")
         if (numero <= 0 || !enderecoPermitido(url)) return null
         val sha = o.optString("sha256", "").lowercase(Locale.ROOT)
-        return Versao(numero, o.optString("tag", ""), url, if (Regex("[0-9a-f]{64}").matches(sha)) sha else "", o.optLong("tamanho", 0L))
+        if (!shaValido(sha)) return null // sem SHA-256 não há atualização automática
+        return Versao(numero, o.optString("tag", ""), url, sha, o.optLong("tamanho", 0L))
     }
 
     /** Versão mais nova publicada. null se nada foi encontrado. Chamar fora da tela principal (usa a rede). */
@@ -66,7 +73,7 @@ object Atualizador {
             val ativos = o.optJSONArray("assets") ?: return null
             for (i in 0 until ativos.length()) {
                 val a = ativos.getJSONObject(i)
-                if (a.optString("name") != "Velox.apk") continue
+                if (!Regex("(?i)(Velox|15-?Browser)\\.apk").matches(a.optString("name"))) continue
                 val dig = a.optString("digest", "")
                 val dados = JSONObject().put("numero", m.groupValues[1].toInt()).put("tag", o.optString("tag_name"))
                     .put("url", a.optString("browser_download_url")).put("tamanho", a.optLong("size"))
@@ -105,18 +112,32 @@ object Atualizador {
                 }
             }
             val hex = md.digest().joinToString("") { String.format("%02x", it) }
-            if (v.sha256.isNotEmpty() && v.sha256 != hex) {
+            if (!shaValido(v.sha256) || v.sha256 != hex) {
                 apk.delete()
                 throw Exception("O arquivo baixado não confere com o publicado. Nada foi instalado.")
             }
         } finally { h.disconnect() }
+        shaDoBaixado = v.sha256
         return apk
     }
 
     fun podeInstalar(c: Context): Boolean = Build.VERSION.SDK_INT < 26 || c.packageManager.canRequestPackageInstalls()
 
-    /** Entrega o APK ao instalador do Android. No Android 12+, depois da primeira vez, a atualização pode sair sem pedir confirmação. */
+    /**
+     * Entrega o APK ao instalador do Android, reconferindo o SHA-256 na hora (o arquivo ficou no cache
+     * desde o download). No Android 12+, depois da primeira vez, a atualização pode sair sem pedir confirmação.
+     */
     fun instalar(c: Context, apk: File) {
+        val md = MessageDigest.getInstance("SHA-256")
+        apk.inputStream().use { entrada ->
+            val b = ByteArray(64 * 1024)
+            while (true) { val n = entrada.read(b); if (n <= 0) break; md.update(b, 0, n) }
+        }
+        val hex = md.digest().joinToString("") { String.format("%02x", it) }
+        if (!shaValido(shaDoBaixado) || shaDoBaixado.lowercase(Locale.ROOT) != hex) {
+            apk.delete()
+            throw Exception("O arquivo baixado não confere com o publicado. Nada foi instalado.")
+        }
         val instalador = c.packageManager.packageInstaller
         val p = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
         p.setAppPackageName(c.packageName)
