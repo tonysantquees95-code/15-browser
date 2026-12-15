@@ -4,6 +4,10 @@
   --bg: #070b14; --sup: #0d1530; --campo: #141e40; --tx: #ffffff; --su: #8fa0cf; --sobre: #06121a;
   --brilho: .7; --borda: rgba(var(--neon-rgb), .26);
   --painel: color-mix(in srgb, var(--sup) 86%, transparent);
+  /* nomes iguais aos do Windows (--c1/--c2) e cores de estado: um só conjunto para os dois apps */
+  --c1: var(--neon); --c2: var(--neon2);
+  --ok: #4ade80; --erro: #f87171; --aviso: #fbbf24; --perigo: #ff8095;
+  --alvo: 44px; --fs-mini: 12px; --fs-peq: 13px; --fs-corpo: 14px; --raio: 12px;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; min-height: 100%; }
@@ -38,15 +42,15 @@ html[data-anim="0"] *, html[data-anim="0"] *::before, html[data-anim="0"] *::aft
 
 /* ---------- peças ---------- */
 .vidro { background: var(--painel); border: 1px solid var(--borda); border-radius: 16px; backdrop-filter: blur(6px); }
-.botao { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 46px; padding: 0 1.2rem; border-radius: 12px; border: 1px solid var(--borda); background: var(--painel); font-weight: 700; cursor: pointer; }
+.botao { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: var(--alvo); padding: 0 1.2rem; border-radius: 12px; border: 1px solid var(--borda); background: var(--painel); font-weight: 700; cursor: pointer; }
 .botao.primario { background: linear-gradient(90deg, var(--neon2), var(--neon)); color: var(--sobre); border-color: transparent; box-shadow: 0 0 calc(8px + 22px * var(--brilho)) rgba(var(--neon-rgb), calc(.15 + .4 * var(--brilho))); }
-.chip { display: inline-flex; align-items: center; min-height: 40px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--borda); background: var(--painel); font-size: .9rem; white-space: nowrap; color: var(--su); cursor: pointer; }
+.chip { display: inline-flex; align-items: center; min-height: var(--alvo); padding: 0 1rem; border-radius: 999px; border: 1px solid var(--borda); background: var(--painel); font-size: .9rem; white-space: nowrap; color: var(--su); cursor: pointer; }
 .chip[data-ativa="true"] { color: #fff; background: linear-gradient(90deg, rgba(var(--neon2-rgb), .6), rgba(var(--neon-rgb), .45)); border-color: var(--neon); box-shadow: 0 0 calc(18px * var(--brilho)) rgba(var(--neon-rgb), .35); }
 .interruptor { width: 3rem; height: 1.7rem; border-radius: 999px; background: color-mix(in srgb, var(--su) 30%, var(--bg)); position: relative; flex: none; border: 0; padding: 0; transition: background .2s; }
 .interruptor::after { content: ""; position: absolute; top: .2rem; left: .2rem; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: #fff; transition: transform .2s; }
 .interruptor[data-lig="true"] { background: linear-gradient(90deg, var(--neon2), var(--neon)); box-shadow: 0 0 calc(14px * var(--brilho)) rgba(var(--neon-rgb), .5); }
 .interruptor[data-lig="true"]::after { transform: translateX(1.3rem); }
-.rotulo { font-size: 12px; letter-spacing: .22em; color: var(--su); text-transform: uppercase; margin: 0 0 10px; }
+.rotulo { font-size: var(--fs-mini); letter-spacing: .2em; color: var(--su); text-transform: uppercase; margin: 0 0 10px; }
 
 /* formato futurista: cantos cortados, como painéis de jogo */
 html[data-formato="futurista"] .vidro, html[data-formato="futurista"] .botao { border-radius: 4px;
@@ -119,3 +123,37 @@ html[data-claro="1"] .chip[data-ativa="true"], html[data-claro="1"] .mini[data-l
 html[data-claro="1"] .ti-mono .ic { color: var(--tx); background: rgba(15, 23, 42, .08); }
 html[data-claro="1"] .fundo-modal { background: rgba(15, 23, 42, .35); }
 html[data-claro="1"] .vgx .corre.a { stroke: #c2102b; }
+
+/* ---------- Revisão visual (2026-12): foco, seleção clara, cantos cortados, movimento ---------- */
+/* anel de foco para quem usa teclado ou controle: aparece só em foco por teclado, nunca ao tocar */
+:where(button, a[href], input, select, textarea, summary, [role="button"], [tabindex]:not([tabindex="-1"])):focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+html[data-formato="futurista"] :is(.vidro, .botao, .busca, .cartao, .fav):focus-visible { outline-offset: -4px; }
+
+/* opção escolhida sempre inconfundível: preenchida e com ✓ (não só um brilho) */
+.chip[data-ativa="true"]::before { content: "\2713"; margin-right: .45rem; font-weight: 900; }
+.pct, .cor { position: relative; }
+.pct[data-ativo="true"]::after { content: "\2713"; position: absolute; top: 8px; right: 10px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; font-size: 13px; font-weight: 900; background: var(--neon); color: var(--sobre); }
+.cor[data-ativa="true"]:not(.cor-livre)::after { content: "\2713"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; font-weight: 900; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.7); }
+html[data-edicao="pro"] .chip[data-ativa="true"] { background: color-mix(in srgb, var(--neon) 32%, transparent); border-color: var(--neon); }
+
+/* cantos cortados (formato futurista): o clip-path corta a borda nas diagonais; aqui as duas diagonais ganham a linha da borda */
+html[data-formato="futurista"]:not([data-edicao="pro"]) :is(.vidro, .botao:not(.primario)) {
+  background-image:
+    linear-gradient(to bottom left, transparent calc(50% - 1px), var(--borda) calc(50% - 1px), var(--borda) calc(50% + 1px), transparent calc(50% + 1px)),
+    linear-gradient(to bottom left, transparent calc(50% - 1px), var(--borda) calc(50% - 1px), var(--borda) calc(50% + 1px), transparent calc(50% + 1px));
+  background-position: top right, bottom left; background-size: 14px 14px, 14px 14px; background-repeat: no-repeat; background-origin: border-box;
+}
+
+/* modo leve: com as animações desligadas também sai o desfoque do vidro (pesa em aparelho fraco) */
+html[data-anim="0"] * { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* respeita "reduzir movimento" do sistema (as animações acabam já no estado final, sem travar nada) */
+@media (prefers-reduced-motion: reduce) {
+  html *, html *::before, html *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* classes que no lugar de style="" repetido nas páginas */
+.compacto { min-height: var(--alvo); padding: 0 .9rem; }
+.dupla .botao { padding: 0 .5rem; line-height: 1.2; text-align: center; }
+.mt0 { margin-top: 0; } .mt6 { margin-top: 6px; } .mt8 { margin-top: 8px; } .mt10 { margin-top: 10px; } .mt14 { margin-top: 14px; } .mt16 { margin-top: 16px; } .mt18 { margin-top: 18px; }
+.mb10 { margin-bottom: 10px; } .mb12 { margin-bottom: 12px; } .w100 { width: 100%; }
+.dica-s { margin: -4px 0 14px; }
+.erro { color: var(--erro); } .ok { color: var(--ok); }

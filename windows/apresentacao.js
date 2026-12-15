@@ -65,6 +65,7 @@ const NOVIDADES = [
   { id: 31, data: "2026-12-02", tipo: "melhoria", titulo: "O Velox agora é 15 Browser", texto: "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais." },
   { id: 32, data: "2026-12-09", tipo: "novo", titulo: "Visual mais limpo e fácil de personalizar", texto: "A nova aba ficou mais limpa, com a busca e os atalhos no topo, e ganhou widgets (relógios, foco e lista de tarefas). O botão Personalizar muda edição, base, cor e fundo sem abrir os ajustes. Também chegou a base Claro e a marca VX em versão clara." },
   { id: 33, data: "2026-12-11", tipo: "correcao", titulo: "Atualização e telas internas mais protegidas", texto: "O 15 Browser agora só aceita atualização vinda da publicação oficial do próprio app e confere o arquivo antes de instalar. As telas internas (ajustes, downloads e histórico) também ficaram fechadas: nenhum site consegue usar os comandos delas." },
+  { id: 34, data: "2026-12-15", tipo: "melhoria", titulo: "Visual revisado: seleção, foco e leitura", texto: "Revisão do visual, no celular e no computador: a opção escolhida agora aparece com fundo e ✓, os botões e os textos pequenos ficaram maiores, quem usa teclado vê onde está o foco, os cantos recortados mantêm a borda inteira e, com as animações desligadas, o app fica mais leve (sem o desfoque do vidro). Ele também respeita o \"reduzir movimento\" do sistema." }
 ];
 
 const ROTULO = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };

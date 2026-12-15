@@ -8,9 +8,9 @@ body.lado .m b { font-size: 13px; }
 body.lado #bot button { width: 30px; height: 28px; }
 body.lado #barra { padding: 6px; gap: 6px; }
 .m { display: flex; flex-direction: column; align-items: center; padding: 3px 2px; border-radius: 10px; background: rgba(255, 255, 255, .06); }
-.m span { font-size: 9px; letter-spacing: .12em; color: #8a97b3; }
+.m span { font-size: 11px; letter-spacing: .12em; color: #8a97b3; }
 .m b { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
-.m.ok b { color: #34d399; } .m.aviso b { color: #fbbf24; } .m.alto b { color: #f87171; }
+.m.ok b { color: var(--ok, #34d399); } .m.aviso b { color: var(--aviso, #fbbf24); } .m.alto b { color: var(--erro, #f87171); }
 #bot { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
 button { display: flex; align-items: center; justify-content: center; width: 38px; height: 34px; border: 0; border-radius: 10px; background: transparent; color: #e6ecf8; cursor: pointer; }
 button:hover { background: rgba(255, 255, 255, .12); }
@@ -21,3 +21,5 @@ body.rec #med { display: none; }
 body.rec #bot button:not(#b-recolher) { display: none; }
 body.rec #bot { height: 100%; }
 body.rec button#b-recolher { width: 100%; height: 100%; border-radius: 10px; }
+
+button:focus-visible { outline: 2px solid #22d3ee; outline-offset: -2px; }
