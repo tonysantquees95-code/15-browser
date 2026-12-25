@@ -1,5 +1,10 @@
 # 15 Browser
 
+[![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/15-browser?style=social)](https://github.com/tonysantquees95-code/15-browser/stargazers)
+
+⭐ **Curtiu? Deixe uma estrela neste repositório — ajuda muito a Vetorial Tech!**
+
+
 Navegador da Vetorial Tech para Android e Windows, com visual gamer: abas, bloqueio de anúncios e rastreadores, visual todo personalizável (cores, bases, foto de fundo, pacotes de ícones, ícones próprios na barra de baixo), atalhos com logos das marcas, aba anônima, site para computador e downloads.
 
 - Usa o WebView do Android (mesmo motor do Chrome); não é uma cópia nem usa marca ou arte de outro navegador.
