@@ -423,7 +423,8 @@ class MainActivity : Activity() {
         coluna.addView(faixaAbas, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         coluna.addView(barra, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3)))
         coluna.addView(barraDeCima, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        coluna.addView(barraDeBaixo, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, altura).apply { setMargins(dp(10), dp(4), dp(10), dp(8)) })
+        coluna.addView(barraDeBaixo, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, altura + dp(8)).apply { setMargins(0, 0, 0, 0) })
+        barraDeBaixo.setPadding(dp(10), 0, dp(10), dp(8))
 
         // no modo imersivo as barras somem; este botão pequeno traz o painel de volta
         flutuante = ImageView(this).apply {
@@ -459,9 +460,10 @@ class MainActivity : Activity() {
         val comFoto = fotoFundo != null
         coluna.setBackgroundColor(Color.TRANSPARENT)
         conteudo.setBackgroundColor(Color.TRANSPARENT)
-        // como no Windows: endereço e botões formam uma barra única, sem fundo próprio, e a foto do fundo aparece por trás
-        barraDeCima.background = null
-        barraDeBaixo.background = null
+        // visual Brasa: endereço e botões formam um painel único e firme embaixo (cor de superfície do tema, com a transparência escolhida)
+        val corPainel = (tema.superficie and 0x00FFFFFF) or ((255 - (tema.transparencia * 1.2f).toInt()).coerceIn(150, 255) shl 24)
+        barraDeCima.setBackgroundColor(corPainel)
+        barraDeBaixo.setBackgroundColor(corPainel)
         puxar.setColorSchemeColors(tema.destaque, tema.secundaria)
         puxar.setProgressBackgroundColorSchemeColor(tema.superficie)
         bEstrelaCima.setTextColor(tema.destaque)

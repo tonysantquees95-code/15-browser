@@ -1,4 +1,4 @@
-:root { --c1:#22d3ee; --c2:#a78bfa; --bg:#070b14; --sup:#0d1530; --campo:#141e40; --su:#8fa0cf; --tx:#fff; --alfa:.7; --neon:var(--c1); --neon2:var(--c2); --ok:#4ade80; --erro:#f87171; --aviso:#fbbf24; --gamer:#ff1f3d; --gamer-texto:#ff4d63; --gamer-fundo:#2a0a14; --gamer-fundo-hover:#3a0e1c; --neon-rgb:34,211,238; --neon2-rgb:167,139,250; }
+:root { --c1:#fa1f3d; --c2:#ff7a45; --bg:#0b0a0e; --sup:#16131b; --campo:#1f1a24; --su:#a39dab; --tx:#fff; --alfa:.7; --neon:var(--c1); --neon2:var(--c2); --ok:#4ade80; --erro:#f87171; --aviso:#fbbf24; --gamer:#ff1f3d; --gamer-texto:#ff4d63; --gamer-fundo:#2a0a14; --gamer-fundo-hover:#3a0e1c; --neon-rgb:250,31,61; --neon2-rgb:255,122,69; }
 * { box-sizing: border-box; }
 html, body { margin:0; height:100%; color:var(--tx); font:14px "Segoe UI", system-ui, sans-serif; overflow:hidden; user-select:none;
   background: radial-gradient(700px 300px at 12% 100%, color-mix(in srgb, var(--c2) 30%, transparent), transparent 70%), radial-gradient(600px 300px at 100% 100%, color-mix(in srgb, var(--c1) 20%, transparent), transparent 70%), var(--bg); }
@@ -99,6 +99,32 @@ body.vertical #abas { display:none; }
 
 .aba.dormindo, .aba-v.dormindo { opacity:.55; }
 .aba.dormindo span, .aba-v.dormindo span { font-style:italic; }
+
+/* Padrão (retrofit Brasa): uma linha de endereço e botões logo abaixo das abas, como nos navegadores de computador,
+   e os favoritos numa linha embaixo dela. "Barra de endereço embaixo" (Ajustes) volta ao formato do celular.
+   As duas linhas da barra viram uma grade só (display: contents), sem mudar os botões de lugar no HTML. */
+body.em-cima #dock { top:36px; bottom:auto; height:auto; padding:0 10px; gap:0; border-top:0; border-bottom:1px solid rgba(255,255,255,.07); background:color-mix(in srgb, var(--campo) 82%, var(--sup));
+  display:grid; grid-template-columns:repeat(4, 36px) minmax(0, 1fr) repeat(4, 36px) auto 36px; grid-template-rows:52px 34px; column-gap:4px; align-items:center; }
+body.em-cima.sem-favoritos #dock { grid-template-rows:52px; }
+body.em-cima #enderecos, body.em-cima #botoes { display:contents; }
+body.em-cima #botoes > svg.contorno, body.em-cima #logo { display:none; }
+body.em-cima #voltar { grid-column:1; grid-row:1; } body.em-cima #avancar { grid-column:2; grid-row:1; }
+body.em-cima #recarregar { grid-column:3; grid-row:1; } body.em-cima #inicio { grid-column:4; grid-row:1; }
+body.em-cima #campo, body.em-cima #busca { grid-column:5; grid-row:1; margin:0 8px; max-width:900px; width:100%; justify-self:center; }
+body.em-cima #campo { --fill:color-mix(in srgb, var(--bg) 70%, transparent); --borda:rgba(255,255,255,.1); }
+body.em-cima #campo:focus-within { --borda:var(--c1); }
+body.em-cima #estrela { grid-column:6; grid-row:1; } body.em-cima #chave { grid-column:7; grid-row:1; }
+body.em-cima #baixados { grid-column:8; grid-row:1; } body.em-cima #ajustes { grid-column:9; grid-row:1; }
+body.em-cima #gamer-caixa { grid-column:10; grid-row:1; height:34px; flex:none; width:104px; margin-left:4px; }
+body.em-cima #menu { grid-column:11; grid-row:1; }
+body.em-cima #favoritos { grid-column:1 / -1; grid-row:2; height:34px; padding:0 2px; border-top:1px solid rgba(255,255,255,.05); }
+body.em-cima.sem-favoritos #favoritos { display:none; }
+body.em-cima #lateral { top:122px; bottom:0; }
+body.em-cima.sem-favoritos #lateral { top:88px; }
+body.em-cima #aviso { bottom:18px; }
+/* abas mais limpas no visual Brasa: linha de destaque em cima da aba ativa */
+.aba.ativa::before { content:""; position:absolute; left:20px; right:14px; top:2px; height:2px; border-radius:2px; background:var(--c1); z-index:2; pointer-events:none; }
+html[data-edicao="pro"] .aba.ativa::before { left:12px; right:12px; }
 
 /* foco por teclado nos botões da barra (o anel fica por dentro: a barra corta o que passa da borda) */
 :where(button):focus-visible { outline:2px solid var(--c1); outline-offset:-2px; }

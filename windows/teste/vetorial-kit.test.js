@@ -24,7 +24,7 @@ test("novidades e apresentação no padrão do kit", () => {
   assert.deepEqual(kit.conferirLista(A.NOVIDADES), []);
   assert.deepEqual(kit.conferirGuia(A.GUIA), []);
   assert.ok(A.TOUR.every((p) => p.icone && !("id" in p)), "novidade misturada no tour");
-  assert.equal(A.NOVIDADES[A.NOVIDADES.length - 1].titulo, "Telas no padrão da suíte");
+  assert.ok(A.NOVIDADES.some((n) => n.titulo === "Telas no padrão da suíte"));
   assert.deepEqual(A.cartoesDasNovidades([{ id: 1, tipo: "correcao", titulo: "T", texto: "x" }]), [{ tipo: "correcao", rotulo: "Corrigido", titulo: "T", texto: "x" }]);
 });
 

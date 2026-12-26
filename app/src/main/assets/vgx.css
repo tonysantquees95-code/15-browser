@@ -1,7 +1,7 @@
 /* Visual gamer do 15 Browser: usado pela página inicial e pelo painel. As cores vêm do tema (vgx.js troca as variáveis). */
 :root {
-  --neon: #22d3ee; --neon2: #a78bfa; --neon-rgb: 34, 211, 238; --neon2-rgb: 167, 139, 250;
-  --bg: #070b14; --sup: #0d1530; --campo: #141e40; --tx: #ffffff; --su: #8fa0cf; --sobre: #06121a;
+  --neon: #fa1f3d; --neon2: #ff7a45; --neon-rgb: 250, 31, 61; --neon2-rgb: 255, 122, 69;
+  --bg: #0b0a0e; --sup: #16131b; --campo: #1f1a24; --tx: #ffffff; --su: #a39dab; --sobre: #ffffff;
   --brilho: .7; --borda: rgba(var(--neon-rgb), .26);
   --painel: color-mix(in srgb, var(--sup) 86%, transparent);
   /* nomes iguais aos do Windows (--c1/--c2) e cores de estado: um só conjunto para os dois apps */
@@ -64,7 +64,7 @@ html[data-formato="futurista"] .interruptor, html[data-formato="futurista"] .int
 .marca-luz::before { content: ""; position: absolute; left: 50%; top: 50%; width: 140%; height: 190%; transform: translate(-50%, -50%); z-index: -1; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(var(--neon-rgb), calc(.28 + .5 * var(--brilho))), rgba(var(--neon-rgb), .1) 55%, transparent 75%); animation: respiro 4.8s ease-in-out infinite; }
 @keyframes respiro { 0%, 100% { opacity: .55; transform: translate(-50%, -50%) scale(.92); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
-.nome-marca { margin: 6px 0 0; text-align: center; font-weight: 800; letter-spacing: .34em; padding-left: .34em; font-size: clamp(15px, 4.4vw, 21px); color: #fff;
+.nome-marca { margin: 6px 0 0; text-align: center; font-weight: 800; letter-spacing: .34em; padding-left: .34em; font-size: clamp(13px, 3.6vw, 17px); color: var(--tx);
   text-shadow: 0 0 calc(4px + 14px * var(--brilho)) rgba(var(--neon-rgb), .9); }
 .nome-marca small { display: block; margin-top: 4px; font-weight: 600; letter-spacing: .6em; padding-left: .6em; font-size: .56em; color: var(--su); text-shadow: none; }
 
@@ -157,3 +157,7 @@ html[data-anim="0"] * { backdrop-filter: none !important; -webkit-backdrop-filte
 .mb10 { margin-bottom: 10px; } .mb12 { margin-bottom: 12px; } .w100 { width: 100%; }
 .dica-s { margin: -4px 0 14px; }
 .erro { color: var(--erro); } .ok { color: var(--ok); }
+
+/* Visual Brasa: a pergunta grande da nova aba, logo abaixo da marca */
+.pergunta { margin: 16px 0 0; text-align: center; font-size: clamp(26px, 7.4vw, 42px); line-height: 1.08; font-weight: 800; letter-spacing: -.01em; color: var(--tx); }
+html[data-claro="1"] .pergunta { color: var(--tx); }

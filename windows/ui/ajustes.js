@@ -15,7 +15,7 @@
 
   function desenhar(e) {
     $("versao").textContent = "Versão " + e.versao;
-    $("bloqueio").checked = e.bloqueio; $("continuar").checked = e.continuar; $("barrafav").checked = e.mostrarFavoritos;
+    $("bloqueio").checked = e.bloqueio; $("continuar").checked = e.continuar; $("barrafav").checked = e.mostrarFavoritos; $("barrabaixo").checked = !!e.barraEmbaixo;
     $("dormir").checked = e.dormirAbas; $("dormir-min").value = String(e.dormirMinutos); $("dormir-min").disabled = !e.dormirAbas;
     $("dormir-n").textContent = e.dormirFrase ? "· " + e.dormirFrase : "";
     $("bloq-n").textContent = e.bloqueados ? "· " + e.bloqueados + " bloqueados nesta sessão" : "";
@@ -117,6 +117,7 @@
   function salvarRolagem() { V.chamar("ajustes:rolagem", { modo: $("rol-modo").value, largura: +$("rol-larg").value, cor: $("rol-cor").value }).then(desenhar); }
   $("rol-modo").onchange = salvarRolagem; $("rol-cor").onchange = salvarRolagem; $("rol-larg").onchange = salvarRolagem;
   $("continuar").onchange = function () { V.chamar("ajustes:continuar", this.checked).then(desenhar); };
+  $("barrabaixo").onchange = function () { V.chamar("ajustes:barra-embaixo", this.checked).then(desenhar); };
   $("barrafav").onchange = function () { V.chamar("ajustes:favoritos-barra", this.checked).then(desenhar); };
   $("cofre-abrir").onclick = function () { $("cofre-erro").textContent = ""; V.chamar("ajustes:estado").then(function (e) { return V.chamar(e.cofre.existe ? "cofre:abrir" : "cofre:criar"); }).then(function (r) { if (r && !r.ok) $("cofre-erro").textContent = r.erro; recarregar(); }); };
   $("cofre-travar").onclick = function () { V.chamar("cofre:travar").then(desenhar); };

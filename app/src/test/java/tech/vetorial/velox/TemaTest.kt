@@ -6,12 +6,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class TemaTest {
-    @Test fun textoVazioDaOPadraoNeon() {
+    @Test fun textoVazioDaOPadraoBrasa() {
         val t = Tema.daString("")
-        assertEquals(0xFF22D3EE.toInt(), t.destaque)
-        assertEquals(0xFFA78BFA.toInt(), t.secundaria)
-        assertEquals(0xFF070B14.toInt(), t.fundo)
-        assertEquals(70, t.brilho)
+        assertEquals(0xFFFA1F3D.toInt(), t.destaque)
+        assertEquals(0xFFFF7A45.toInt(), t.secundaria)
+        assertEquals(0xFF0B0A0E.toInt(), t.fundo)
+        assertEquals(45, t.brilho)
         assertFalse(t.redondo)
         assertTrue(t.animacoes)
     }
@@ -29,8 +29,8 @@ class TemaTest {
 
     @Test fun valorEstranhoVoltaAoPadrao() {
         val t = Tema.daString("c1=<script>&c2=12&br=999&fo=xyz&fu=qualquer&an=2&x=1")
-        assertEquals(0xFF22D3EE.toInt(), t.destaque)
-        assertEquals(0xFFA78BFA.toInt(), t.secundaria)
+        assertEquals(0xFFFA1F3D.toInt(), t.destaque)
+        assertEquals(0xFFFF7A45.toInt(), t.secundaria)
         assertEquals(100, t.brilho)
         assertFalse(t.redondo)
         assertTrue(t.params().contains("fu=marca"))
@@ -117,7 +117,7 @@ class ImagensTest {
         assertEquals(0xFFFF00AA.toInt(), t.luzCor)
         val ruim = Tema.daString("lz=laser&lc=zzz")
         assertEquals("padrao", ruim.luz)
-        assertEquals(0xFF22D3EE.toInt(), ruim.luzCor)
+        assertEquals(0xFFFA1F3D.toInt(), ruim.luzCor)
         assertTrue(Tema.daString("lz=rgb").params().contains("lz=rgb"))
     }
 
@@ -140,7 +140,18 @@ class ImagensTest {
     }
 
     @Test fun osDoisTemasCompletosTemOMesmoNumeroDeCampos() {
-        assertEquals(19, Tema.PADRAO_TEMA.params().split('&').size)
-        assertEquals(19, Tema.aplicarEdicao("", "pro").split('&').size)
+        assertEquals(20, Tema.PADRAO_TEMA.params().split('&').size)
+        assertEquals(20, Tema.aplicarEdicao("", "pro").split('&').size)
+    }
+
+    @Test fun temaDeFabricaAntigoPassaParaABrasaUmaVez() {
+        val novo = Tema.daString("c1=22d3ee&c2=a78bfa&bg=070b14&sup=0d1530&base=noite&fu=grade&dim=50")
+        assertEquals(0xFFFA1F3D.toInt(), novo.destaque)
+        assertTrue(novo.params().contains("base=brasa"))
+        assertTrue(novo.params().contains("fu=grade"))
+        assertTrue(novo.params().contains("tv=2"))
+        val escolhido = Tema.daString("c1=22d3ee&c2=a78bfa&bg=070b14&base=noite&tv=2")
+        assertEquals(0xFF22D3EE.toInt(), escolhido.destaque)
+        assertTrue(escolhido.params().contains("base=noite"))
     }
 }

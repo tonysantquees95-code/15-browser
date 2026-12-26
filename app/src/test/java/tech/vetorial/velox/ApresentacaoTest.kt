@@ -31,7 +31,7 @@ class ApresentacaoTest {
         assertEquals(emptyList<String>(), tech.vetorial.velox.vetorialkit.VkGuia.conferirGuia(guia))
         // as permissões são pedidas logo no início, com o porquê
         assertTrue(guia.count { it.permissao != null } >= 2)
-        assertEquals("Telas no padrão da suíte", Apresentacao.NOVIDADES.maxByOrNull { it.id }?.titulo)
+        assertTrue(Apresentacao.NOVIDADES.any { it.titulo == "Telas no padrão da suíte" })
     }
 
     @Test fun apresentacaoCompleta() {

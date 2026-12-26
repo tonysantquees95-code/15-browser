@@ -21,7 +21,9 @@ const tema = require("./tema");
 const apresentacao = require("./apresentacao");
 const atalho = require("./atalho");
 
-const ALTURA_BARRA = 104; // endereço e botões ficam embaixo, como no celular
+const ALTURA_BARRA = 104; // opção "barra embaixo": endereço e botões embaixo, como no celular
+const ALTURA_BARRA_CIMA = 52; // padrão: uma linha de endereço e botões logo abaixo das abas, como nos navegadores de computador
+const ALTURA_FAVORITOS = 34; // linha de favoritos embaixo dela (quando ligada)
 const ALTURA_TOPO = 36; // abas na barra de título, como no Chrome
 const BUSCADORES = {
   google: (q) => "https://www.google.com/search?q=" + encodeURIComponent(q),
@@ -29,7 +31,7 @@ const BUSCADORES = {
   bing: (q) => "https://www.bing.com/search?q=" + encodeURIComponent(q),
 };
 const NOMES_BUSCADOR = { google: "Google", duckduckgo: "DuckDuckGo", bing: "Bing" };
-const TEMA = "c1=22d3ee&c2=a78bfa&bg=070b14&sup=0d1530&campo=141e40&su=8fa0cf&tx=ffffff&br=70&fu=marca&fo=futurista&an=1&base=noite&ti=marca&pk=linha&dim=35&tr=30";
+const TEMA = "c1=fa1f3d&c2=ff7a45&bg=0b0a0e&sup=16131b&campo=1f1a24&su=a39dab&tx=f5f3f7&br=45&fu=marca&fo=futurista&an=1&base=brasa&ti=marca&pk=linha&dim=35&tr=30&tv=2";
 const INTERNAS = { downloads: "downloads.html", ajustes: "ajustes.html", historico: "historico.html" };
 const PERMISSOES_COM_PERGUNTA = { media: "usar a câmera ou o microfone", geolocation: "saber a sua localização", notifications: "enviar notificações", midi: "usar dispositivos MIDI", "clipboard-read": "ler a área de transferência", "display-capture": "gravar a sua tela" };
 const PERMISSOES_LIBERADAS = new Set(["fullscreen", "pointerLock", "clipboard-sanitized-write", "keyboardLock"]);
@@ -92,7 +94,10 @@ const origemDe = (url) => { try { const u = new URL(url); return /^https?:$/.tes
 
 // ------------------------------------------------------------------ abas
 const temaAtual = () => tema.normalizar(ajustes.temaTexto || TEMA);
-const alturaBarra = () => ALTURA_BARRA;
+const barraEmbaixo = () => !!ajustes.barraEmbaixo;
+const alturaBarra = () => (barraEmbaixo() ? ALTURA_BARRA : ALTURA_BARRA_CIMA + (ajustes.mostrarFavoritos ? ALTURA_FAVORITOS : 0));
+/** Onde as páginas começam: logo abaixo das abas (barra embaixo) ou abaixo das abas e da barra (padrão). */
+const topoPaginas = () => ALTURA_TOPO + (barraEmbaixo() ? 0 : alturaBarra());
 const LARGURA_LATERAL = 240; // lista de abas quando estão na vertical
 let divisao = null; // tela dividida: { aba } = a página do lado direito (a ativa fica à esquerda)
 function limites(lado) {
@@ -101,9 +106,10 @@ function limites(lado) {
   const x0 = ajustes.abasVerticais ? LARGURA_LATERAL : 0;
   const largura = Math.max(0, l - x0);
   const alto = Math.max(0, a - h - ALTURA_TOPO);
-  if (!divisao) return { x: x0, y: ALTURA_TOPO, width: largura, height: alto };
+  const y = topoPaginas();
+  if (!divisao) return { x: x0, y, width: largura, height: alto };
   const metade = Math.floor((largura - 4) / 2);
-  return lado === "dir" ? { x: x0 + metade + 4, y: ALTURA_TOPO, width: largura - metade - 4, height: alto } : { x: x0, y: ALTURA_TOPO, width: metade, height: alto };
+  return lado === "dir" ? { x: x0 + metade + 4, y, width: largura - metade - 4, height: alto } : { x: x0, y, width: metade, height: alto };
 }
 function posicionarPaginas() {
   if (!janela || janela.isDestroyed()) return;
@@ -180,6 +186,8 @@ function estadoDasAbas() {
     favorita: !!(at && at.url && ajustes.favoritos.some((f) => f.u === at.url)),
     interna: at ? at.interna : null,
     verticais: !!ajustes.abasVerticais,
+    barraEmbaixo: barraEmbaixo(),
+    mostrarFavoritos: !!ajustes.mostrarFavoritos,
     dividida: !!divisao,
     ladoDireito: divisao ? divisao.aba.id : null,
     tema: temaAtual(),
@@ -544,7 +552,7 @@ function dadosPop() {
   const nivel = wc && !wc.isDestroyed() ? wc.getZoomLevel() : 0;
   return {
     tipo: pop.tipo, sub: pop.sub, x: pop.tipo === "menu" ? ancoras.menu || l - 20 : ancoras.baixados || l - 120, larg: l, tema: temaAtual(),
-    verticais: !!ajustes.abasVerticais, dividida: !!divisao,
+    verticais: !!ajustes.abasVerticais, barraEmbaixo: barraEmbaixo(), dividida: !!divisao,
     ativa: ativa ? ativa.id : null,
     abas: abas.map((a) => ({ id: a.id, titulo: a.titulo || (a.interna ? "15 Browser" : "Nova aba"), url: a.interna ? "" : a.url || "", anonima: !!a.anonima })),
     fechadas: fechadas.slice(-8).reverse().map((u) => ({ u, n: (() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } })() })),
@@ -563,7 +571,7 @@ function dadosPop() {
 function enviarPop() { if (pop && pop.aberta && !pop.view.webContents.isDestroyed()) pop.view.webContents.send("pop:estado", dadosPop()); }
 function posicionarPop() {
   const [l, a] = janela.getContentSize();
-  pop.view.setBounds({ x: 0, y: ALTURA_TOPO, width: l, height: Math.max(0, a - ALTURA_BARRA - ALTURA_TOPO) });
+  pop.view.setBounds({ x: 0, y: topoPaginas(), width: l, height: Math.max(0, a - alturaBarra() - ALTURA_TOPO) });
 }
 function abrirPop(tipo) {
   if (!janela || janela.isDestroyed() || janela.isFullScreen()) return;
@@ -1022,7 +1030,7 @@ const pastaDasExtensoes = () => path.join(app.getPath("userData"), "extensoes");
 // ------------------------------------------------------------------ comandos vindos das telas
 const resumoAjustes = () => ({
   bloqueio: ajustes.bloqueio, bloqueados: bloqueio ? bloqueio.bloqueados : 0, modoBloqueio: bloqueio ? (bloqueio.modo === "ghostery" && bloqueio.cobertura === "completa" ? "completo" : bloqueio.modo) : "desligado",
-  rolagem: rolagem.normalizar(ajustes.rolagem), tema: temaAtual(), sincItens: { favoritos: true, tema: true, senhas: false, ...(ajustes.sincItens || {}) }, continuar: ajustes.continuar, mostrarFavoritos: ajustes.mostrarFavoritos, buscador: ajustes.buscador,
+  rolagem: rolagem.normalizar(ajustes.rolagem), tema: temaAtual(), sincItens: { favoritos: true, tema: true, senhas: false, ...(ajustes.sincItens || {}) }, continuar: ajustes.continuar, mostrarFavoritos: ajustes.mostrarFavoritos, barraEmbaixo: barraEmbaixo(), buscador: ajustes.buscador,
   temFundo: !!ajustes.fundo,
   dormirAbas: ajustes.dormirAbas !== false, dormirMinutos: dormir.minutosValidos(ajustes.dormirMinutos), dormirFrase: dormir.frase(dormir.resumo(abas)),
   cofre: { existe: cofre.existe(), aberto: cofre.aberto(), itens: cofre.aberto() ? cofre.lista() : [] },
@@ -1123,7 +1131,7 @@ function ligarComandos() {
       else if (nome === "abrir-recebida") abrirRecebida(String(arg));
       else if (nome === "traduzir") traduzirAtual();
       else if (nome === "download-vindex") { const d = downloads.find((x) => x.id === arg); if (d) abrirNoVindex(d.caminho); }
-      else if (nome === "fav-barra") { ajustes.mostrarFavoritos = !ajustes.mostrarFavoritos; gravarAjustes(); avisarBarra(); }
+      else if (nome === "fav-barra") { ajustes.mostrarFavoritos = !ajustes.mostrarFavoritos; gravarAjustes(); reposicionar(); avisarBarra(); }
       else if (nome === "personalizar") menuPersonalizar();
       else if (nome === "download-pasta") { const d = downloads.find((x) => x.id === arg); if (d) shell.showItemInFolder(d.caminho); }
       else if (nome === "download-abrir") { const d = downloads.find((x) => x.id === arg); if (d) shell.openPath(d.caminho); }
@@ -1189,6 +1197,7 @@ function ligarComandos() {
   }));
   ipcMain.handle("ajustes:dormir", so((_e, v) => { const o = v || {}; ajustes.dormirAbas = !!o.ligado; ajustes.dormirMinutos = dormir.minutosValidos(o.minutos); gravarAjustes(); return resumoAjustes(); }));
   ipcMain.handle("ajustes:continuar", so((_e, v) => { ajustes.continuar = !!v; gravarAjustes(); return resumoAjustes(); }));
+  ipcMain.handle("ajustes:barra-embaixo", so((_e, v) => { ajustes.barraEmbaixo = !!v; gravarAjustes(); reposicionar(); avisarBarra(); return resumoAjustes(); }));
   ipcMain.handle("ajustes:favoritos-barra", so((_e, v) => { ajustes.mostrarFavoritos = !!v; gravarAjustes(); reposicionar(); avisarBarra(); return resumoAjustes(); }));
 
   ipcMain.handle("cofre:criar", so(() => tente(async () => { const ok = await criarCofre(); if (!ok) throw new Error("O cofre não foi criado."); return {}; })));
@@ -1281,7 +1290,7 @@ async function iniciar() {
   janela = new BrowserWindow({
     icon: path.join(__dirname, "build", "icon.png"),
     width: 1280, height: 800, minWidth: 720, minHeight: 480,
-    backgroundColor: "#070b14", title: "15 Browser", autoHideMenuBar: true,
+    backgroundColor: "#0b0a0e", title: "15 Browser", autoHideMenuBar: true,
     titleBarStyle: "hidden", titleBarOverlay: { color: "#" + tema.doTexto(temaAtual()).sup, symbolColor: "#ffffff", height: ALTURA_TOPO },
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false, sandbox: true },
   });
