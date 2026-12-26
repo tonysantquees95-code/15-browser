@@ -1,5 +1,10 @@
 package tech.vetorial.velox
 
+import tech.vetorial.velox.vetorialkit.ItemDeNovidade
+import tech.vetorial.velox.vetorialkit.PassoDoGuia
+import tech.vetorial.velox.vetorialkit.PermissaoDoPasso
+import tech.vetorial.velox.vetorialkit.VkNovidades
+
 /**
  * Primeira abertura (tour → permissões explicadas → termos) e "O que há de novo".
  * REGRA: toda mudança que altere o que o app faz ou como se usa ganha uma linha em NOVIDADES, com id = o maior id + 1.
@@ -10,7 +15,25 @@ object Apresentacao {
     const val VERSAO_DOS_TERMOS = 3
 
     data class Passo(val icone: String, val titulo: String, val texto: String)
-    data class Novidade(val id: Int, val data: String, val tipo: String, val titulo: String, val texto: String)
+    data class Novidade(override val id: Int, override val data: String, override val tipo: String, override val titulo: String, override val texto: String) : ItemDeNovidade
+
+    /**
+     * Guia da primeira abertura no padrão da suíte (vetorial-kit): 5 passos, com as permissões pedidas logo no início
+     * e o porquê de cada uma. O tour completo ([TOUR]) continua em Ajustes › Sobre.
+     */
+    fun guia(pedirInstalar: () -> Unit, pedirNotificacoes: () -> Unit): List<PassoDoGuia> = listOf(
+        PassoDoGuia("Bem-vindo ao 15 Browser", "O navegador da Vetorial Tech: rápido e com bloqueio de anúncios. Você pode rever todas as funções em Ajustes › Sobre."),
+        PassoDoGuia("Anúncios, abas e senhas", "Ele barra anúncios e rastreadores sozinho, tem aba anônima e favoritos, e guarda seus logins num cofre protegido no aparelho."),
+        PassoDoGuia("Vetorial ID e sincronização", "O 15 Browser é grátis e pede o seu Vetorial ID. Com ele, favoritos, tema e (se quiser) senhas vão para os seus outros aparelhos."),
+        PassoDoGuia(
+            "Sempre atualizado", "Ele procura versão nova sozinho, mostra a barra do download e você toca em Instalar agora.",
+            PermissaoDoPasso("Instalar atualizações", "O Android pede para liberar \"Permitir desta fonte\" uma vez, para o 15 Browser poder se atualizar.", pedirInstalar),
+        ),
+        PassoDoGuia(
+            "Avisos", "Para avisar quando chega uma aba enviada do outro aparelho e quando o modo segundo plano está ligado.",
+            PermissaoDoPasso("Notificações", "Só avisos do próprio 15 Browser. Câmera, microfone e localização ficam para quando um site pedir, sempre com a sua autorização.", pedirNotificacoes),
+        ),
+    )
 
     val TOUR = listOf(
         Passo("foguete", "Bem-vindo ao 15 Browser", "O navegador da Vetorial Tech: rápido, com bloqueio de anúncios, em duas edições (Gaming e Pro).\n\nDeslize pelas telas para conhecer as funções. Você pode rever tudo em Ajustes › Sobre."),
@@ -74,12 +97,13 @@ object Apresentacao {
         Novidade(29, "2026-12-09", "novo", "Visual mais limpo e fácil de personalizar", "A nova aba ficou mais limpa, com a busca e os atalhos no topo, e ganhou widgets (relógios, foco e lista de tarefas). O botão Personalizar muda edição, base, cor e fundo sem abrir os ajustes. Também chegou a base Claro e a marca VX em versão clara."),
         Novidade(30, "2026-12-11", "correcao", "Atualização e dados mais protegidos", "O 15 Browser agora só aceita atualização vinda da publicação oficial do próprio app e confere o arquivo antes de instalar. A versão publicada também deixou de ser depurável, para outros apps não lerem seus dados guardados."),
         Novidade(31, "2026-12-15", "melhoria", "Visual revisado: seleção, foco e leitura", "Revisão do visual, no celular e no computador: a opção escolhida agora aparece com fundo e ✓, os botões e os textos pequenos ficaram maiores, quem usa teclado vê onde está o foco, os cantos recortados mantêm a borda inteira e, com as animações desligadas, o app fica mais leve (sem o desfoque do vidro). Ele também respeita o \"reduzir movimento\" do sistema."),
+        Novidade(32, "2026-12-26", "melhoria", "Telas no padrão da suíte", "O que há de novo, o guia da primeira abertura e a atualização agora seguem o mesmo padrão de todos os apps da Vetorial, nas cores do seu tema: cada novidade com o selo Novo, Melhorou ou Corrigido, o guia em 5 passos com o porquê de cada permissão, e a barra do download com o botão Instalar agora."),
     )
 
-    fun rotulo(tipo: String): String = when (tipo) { "novo" -> "Novo"; "melhoria" -> "Melhorou"; "correcao" -> "Corrigido"; else -> tipo }
-    fun ultimoId(lista: List<Novidade> = NOVIDADES): Int = lista.maxOfOrNull { it.id } ?: 0
+    fun rotulo(tipo: String): String = VkNovidades.rotulo(tipo)
+    fun ultimoId(lista: List<Novidade> = NOVIDADES): Int = VkNovidades.ultimoId(lista)
     /** O que a pessoa ainda não viu, da mais nova para a mais antiga. */
-    fun novasDesde(visto: Int, lista: List<Novidade> = NOVIDADES): List<Novidade> = lista.filter { it.id > visto }.sortedByDescending { it.id }
+    fun novasDesde(visto: Int, lista: List<Novidade> = NOVIDADES): List<Novidade> = VkNovidades.novasDesde(visto, lista)
     /** Precisa mostrar a apresentação (tour + permissões + termos)? */
     fun precisaApresentar(termosAceitos: Int, tourVisto: Boolean): Boolean = termosAceitos != VERSAO_DOS_TERMOS || !tourVisto
 }

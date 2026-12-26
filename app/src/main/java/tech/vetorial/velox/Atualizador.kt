@@ -12,6 +12,8 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.Locale
+import tech.vetorial.velox.vetorialkit.RegrasVersao
+import tech.vetorial.velox.vetorialkit.VkVersao
 
 /** Atualização do próprio 15 Browser: pergunta ao servidor da Mayvis AI (ou direto ao GitHub) qual é a versão mais nova, baixa, confere e instala. */
 object Atualizador {
@@ -28,15 +30,20 @@ object Atualizador {
      * Aceita o nome antigo e o novo do repositório e do arquivo durante a transição da renomeação
      * (Velox → 15 Browser); quando a transição fechar, tirar os nomes antigos daqui.
      */
-    fun enderecoPermitido(url: String): Boolean =
-        Regex("(?i)https://github\\.com/tonysantquees95-code/(15-browser|velox-gaming-search)/releases/download/[^/]+/(Velox|15-?Browser)\\.apk").matches(url)
+    private val REGRAS = RegrasVersao(
+        repos = listOf("15-browser", "velox-gaming-search"),
+        arquivos = listOf("Velox.apk", "15Browser.apk", "15-Browser.apk"),
+    )
 
-    fun shaValido(sha: String): Boolean = Regex("[0-9a-f]{64}").matches(sha.lowercase(Locale.ROOT))
+    /** Regras do vetorial-kit (iguais em todos os apps da suíte). */
+    fun enderecoPermitido(url: String): Boolean = VkVersao.enderecoAceito(url, REGRAS)
 
-    fun haNova(instalada: Int, nova: Int?): Boolean = instalada > 0 && nova != null && nova > instalada
+    fun shaValido(sha: String): Boolean = VkVersao.shaValido(sha)
+
+    fun haNova(instalada: Int, nova: Int?): Boolean = VkVersao.haNovaVersao(instalada, nova)
 
     /** Passou tempo suficiente desde a última conferência? */
-    fun precisaConferir(ultimo: Long, agora: Long, horas: Int = 6): Boolean = ultimo <= 0L || agora < ultimo || agora - ultimo >= horas * 3_600_000L
+    fun precisaConferir(ultimo: Long, agora: Long, horas: Int = 6): Boolean = VkVersao.precisaConferir(ultimo, agora, horas)
 
     fun instalada(c: Context): Int = try {
         val i = c.packageManager.getPackageInfo(c.packageName, 0)
@@ -112,7 +119,7 @@ object Atualizador {
                 }
             }
             val hex = md.digest().joinToString("") { String.format("%02x", it) }
-            if (!shaValido(v.sha256) || v.sha256 != hex) {
+            if (!VkVersao.conferirSha(v.sha256, hex)) {
                 apk.delete()
                 throw Exception("O arquivo baixado não confere com o publicado. Nada foi instalado.")
             }
@@ -134,7 +141,7 @@ object Atualizador {
             while (true) { val n = entrada.read(b); if (n <= 0) break; md.update(b, 0, n) }
         }
         val hex = md.digest().joinToString("") { String.format("%02x", it) }
-        if (!shaValido(shaDoBaixado) || shaDoBaixado.lowercase(Locale.ROOT) != hex) {
+        if (!VkVersao.conferirSha(shaDoBaixado, hex)) {
             apk.delete()
             throw Exception("O arquivo baixado não confere com o publicado. Nada foi instalado.")
         }

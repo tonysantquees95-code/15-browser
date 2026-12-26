@@ -37,6 +37,7 @@
       "traduzir.js",
       "vindex.js",
       "build/icon.png",
+      "vetorial-kit/**",
       "ui/**",
       "inicio/**",
       "package.json"

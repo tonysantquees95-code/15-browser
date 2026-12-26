@@ -1326,7 +1326,7 @@ async function iniciar() {
 // ---------------------------------------------------------------- apresentação e "o que há de novo"
 /** Caixa no visual do 15 Browser (a mesma janelinha temática das senhas). Devolve o índice do botão, ou -1 se a pessoa fechou. */
 async function caixa(o) {
-  const r = await perguntar({ titulo: o.message, icone: o.icone || "", texto: o.detail || "", altura: o.altura || 520, largura: 520, botoes: o.buttons.map((rotulo, i) => ({ id: String(i), rotulo, primario: i === 0 })) });
+  const r = await perguntar({ titulo: o.message, icone: o.icone || "", texto: o.detail || "", novidades: o.novidades, altura: o.altura || 520, largura: 520, botoes: o.buttons.map((rotulo, i) => ({ id: String(i), rotulo, primario: i === 0 })) });
   const n = r && r.botao !== "" && r.botao !== null ? Number(r.botao) : NaN;
   return Number.isInteger(n) ? n : -1;
 }
@@ -1351,8 +1351,19 @@ async function mostrarTour(primeira) {
   }
   return true;
 }
-async function mostrarPermissoes() {
-  await caixa({ title: "15 Browser", message: "Permissões", icone: "cofre", detail: apresentacao.PERMISSOES, buttons: ["Entendi"], defaultId: 0 });
+/** Primeira abertura no padrão da suíte (vetorial-kit): 5 passos, com Voltar e Começar no fim. */
+async function mostrarGuia() {
+  const G = apresentacao.GUIA;
+  let i = 0;
+  while (i < G.length) {
+    const p = G[i];
+    const ultimo = i === G.length - 1;
+    const botoes = [ultimo ? "Começar" : "Continuar"];
+    if (i > 0) botoes.push("Voltar");
+    const r = await caixa({ title: "15 Browser", message: p.titulo, icone: p.icone, detail: `${p.texto}\n\n(${i + 1} de ${G.length})`, buttons: botoes, defaultId: 0, altura: 340 });
+    if (r === 1 && i > 0) { i--; continue; }
+    i++; // "Continuar", "Começar" ou fechou a janelinha: segue (os termos vêm depois e são obrigatórios)
+  }
 }
 /** Na primeira vez é preciso aceitar; depois dá para reler pelos Ajustes. */
 async function mostrarTermos(obrigatorio) {
@@ -1361,7 +1372,8 @@ async function mostrarTermos(obrigatorio) {
 }
 async function mostrarNovidades(itens) {
   if (!itens.length) { await caixa({ title: "15 Browser", message: "O que há de novo", detail: "Nada de novo por aqui ainda.", buttons: ["Fechar"] }); return; }
-  await caixa({ title: "15 Browser", message: `O que há de novo · versão 1.${atualizador.numeroDaVersao(app.getVersion())}`, detail: apresentacao.textoDasNovidades(itens), buttons: ["Entendi"], defaultId: 0 });
+  // cartões com os selos Novo / Melhorou / Corrigido (padrão do vetorial-kit), na janelinha do tema
+  await caixa({ title: "15 Browser", message: `O que há de novo · versão 1.${atualizador.numeroDaVersao(app.getVersion())}`, detail: "O que mudou desde a última vez que você abriu.", novidades: apresentacao.cartoesDasNovidades(itens), buttons: ["Entendi"], defaultId: 0 });
 }
 /** Primeira instalação: Gaming (neon, LED) ou Pro (limpo). Dá para trocar depois em Ajustes › Tema. */
 async function escolherEdicao() {
@@ -1377,8 +1389,7 @@ async function apresentar() {
   if (apresentacao.precisaApresentar(ajustes)) {
     // quem instala agora escolhe a edição; quem já usava continua como estava (e conhece a Pro pelas novidades)
     if (!ajustes.tourVisto) await escolherEdicao();
-    await mostrarTour(true);
-    await mostrarPermissoes();
+    await mostrarGuia();
     if (!(await mostrarTermos(true))) { app.quit(); return; }
     ajustes.tourVisto = true; ajustes.termosAceitos = apresentacao.VERSAO_DOS_TERMOS; ajustes.novidadesVistas = apresentacao.ultimoId();
     gravarAgora();
