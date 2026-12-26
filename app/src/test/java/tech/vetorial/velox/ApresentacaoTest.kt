@@ -25,6 +25,15 @@ class ApresentacaoTest {
         assertEquals(0, Apresentacao.ultimoId(emptyList()))
     }
 
+    @Test fun noPadraoDoVetorialKit() {
+        assertEquals(emptyList<String>(), tech.vetorial.velox.vetorialkit.VkNovidades.conferirLista(Apresentacao.NOVIDADES))
+        val guia = Apresentacao.guia({}, {})
+        assertEquals(emptyList<String>(), tech.vetorial.velox.vetorialkit.VkGuia.conferirGuia(guia))
+        // as permissões são pedidas logo no início, com o porquê
+        assertTrue(guia.count { it.permissao != null } >= 2)
+        assertTrue(Apresentacao.NOVIDADES.any { it.titulo == "Telas no padrão da suíte" })
+    }
+
     @Test fun apresentacaoCompleta() {
         assertTrue(Apresentacao.TOUR.size >= 4 && Apresentacao.TERMOS.size >= 5)
         assertTrue(Apresentacao.precisaApresentar(0, true))

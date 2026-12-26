@@ -5,14 +5,14 @@ package tech.vetorial.velox
  * e aplica nas barras; a página inicial e o painel leem o mesmo texto.
  */
 class Tema private constructor(private val campos: Map<String, String>) {
-    val fundo: Int = cor("bg", 0x070B14)
-    val superficie: Int = cor("sup", 0x0D1530)
-    val campo: Int = cor("campo", 0x141E40)
-    val destaque: Int = cor("c1", 0x22D3EE)
-    val secundaria: Int = cor("c2", 0xA78BFA)
-    val texto: Int = cor("tx", 0xFFFFFF)
-    val suave: Int = cor("su", 0x8FA0CF)
-    val brilho: Int = (campos["br"]?.toIntOrNull() ?: 70).coerceIn(0, 100)
+    val fundo: Int = cor("bg", 0x0B0A0E)
+    val superficie: Int = cor("sup", 0x16131B)
+    val campo: Int = cor("campo", 0x1F1A24)
+    val destaque: Int = cor("c1", 0xFA1F3D)
+    val secundaria: Int = cor("c2", 0xFF7A45)
+    val texto: Int = cor("tx", 0xF5F3F7)
+    val suave: Int = cor("su", 0xA39DAB)
+    val brilho: Int = (campos["br"]?.toIntOrNull() ?: 45).coerceIn(0, 100)
     val formato: String = if (campos["fo"] == "redondo") "redondo" else "futurista"
     val animacoes: Boolean = campos["an"] != "0"
     /** Estilo dos atalhos da página inicial: marca, neon ou mono. */
@@ -25,7 +25,7 @@ class Tema private constructor(private val campos: Map<String, String>) {
     val transparencia: Int = (campos["tr"]?.toIntOrNull() ?: 30).coerceIn(0, 100)
     /** Luz (LED) que corre em volta das letras do logo: padrao, rgb, branca ou cor (a de [luzCor]). */
     val luz: String = campos["lz"]?.takeIf { it in LUZES } ?: "padrao"
-    val luzCor: Int = cor("lc", 0x22D3EE)
+    val luzCor: Int = cor("lc", 0xFA1F3D)
     /** Edição do 15 Browser: "gaming" (neon, LED, cantos cortados) ou "pro" (visual limpo, sem brilho nem animações). */
     val edicao: String = if (campos["ed"] == "pro") "pro" else "gaming"
     val pro: Boolean get() = edicao == "pro"
@@ -51,9 +51,12 @@ class Tema private constructor(private val campos: Map<String, String>) {
 
     companion object {
         private val HEX = Regex("[0-9a-fA-F]{6}")
-        private val CHAVES = listOf("c1", "c2", "bg", "sup", "campo", "su", "tx", "br", "fu", "fo", "an", "base", "ti", "pk", "dim", "tr", "lz", "lc", "ed")
-        private val PADRAO = mapOf("c1" to "22d3ee", "c2" to "a78bfa", "bg" to "070b14", "sup" to "0d1530", "campo" to "141e40", "su" to "8fa0cf", "tx" to "ffffff",
-            "br" to "70", "fu" to "marca", "fo" to "futurista", "an" to "1", "base" to "noite", "ti" to "marca", "pk" to "linha", "dim" to "35", "tr" to "30", "lz" to "padrao", "lc" to "22d3ee", "ed" to "gaming")
+        private val CHAVES = listOf("c1", "c2", "bg", "sup", "campo", "su", "tx", "br", "fu", "fo", "an", "base", "ti", "pk", "dim", "tr", "lz", "lc", "ed", "tv")
+        private val PADRAO = mapOf("c1" to "fa1f3d", "c2" to "ff7a45", "bg" to "0b0a0e", "sup" to "16131b", "campo" to "1f1a24", "su" to "a39dab", "tx" to "f5f3f7",
+            "br" to "45", "fu" to "marca", "fo" to "futurista", "an" to "1", "base" to "brasa", "ti" to "marca", "pk" to "linha", "dim" to "35", "tr" to "30", "lz" to "padrao", "lc" to "fa1f3d", "ed" to "gaming", "tv" to "2")
+        /** Cores do visual de fábrica antigo (Noite com neon ciano e lilás): tema salvo assim e sem "tv" passa para a Brasa uma vez. Igual em windows/tema.js. */
+        private val CORES_ANTIGAS = mapOf("c1" to "22d3ee", "c2" to "a78bfa", "bg" to "070b14")
+        private val CORES_DA_BASE = listOf("c1", "c2", "bg", "sup", "campo", "su", "tx", "base", "lc", "br")
 
         /** Cores e estilo de cada edição (escolher uma edição aplica tudo isto; depois a pessoa ajusta o que quiser). */
         val EDICOES: Map<String, Map<String, String>> = mapOf(
@@ -69,7 +72,7 @@ class Tema private constructor(private val campos: Map<String, String>) {
             return CHAVES.joinToString("&") { it + "=" + (novo[it] ?: PADRAO[it]) }
         }
         private val FUNDOS = setOf("marca", "aurora", "grade", "circuito", "pontos", "liso")
-        private val BASES = setOf("noite", "carvao", "vinho", "floresta", "grafite", "claro")
+        private val BASES = setOf("brasa", "noite", "carvao", "vinho", "floresta", "grafite", "claro")
         private val LUZES = setOf("padrao", "rgb", "branca", "cor")
         private val ESTILOS = setOf("marca", "neon", "mono")
         private val PACOTES = setOf("linha", "fino", "grossa", "duo", "aurora", "cor", "neon", "reto", "sombra")
@@ -97,10 +100,13 @@ class Tema private constructor(private val campos: Map<String, String>) {
                     "lz" -> v in LUZES
                     "lc" -> HEX.matches(v)
                     "ed" -> v == "gaming" || v == "pro"
+                    "tv" -> v == "2"
                     else -> false
                 }
                 if (bom) m[k] = v
             }
+            if (m["tv"] == null && CORES_ANTIGAS.all { (k, v) -> m[k] == v }) CORES_DA_BASE.forEach { m.remove(it) }
+            m["tv"] = "2"
             return Tema(m)
         }
 

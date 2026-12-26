@@ -195,6 +195,7 @@
 
   function desenhar(d) {
     D = d; aplicarTema(d.tema);
+    document.body.classList.toggle("em-cima", !d.barraEmbaixo);
     var ativo = document.activeElement, digitando = !!(ativo && ativo.classList && ativo.classList.contains("s-busca"));
     var antiga = document.querySelector(".s-lista"), rolagem = antiga ? antiga.scrollTop : 0;
     var p = $("principal"), s = $("sub"); p.textContent = ""; s.textContent = ""; s.hidden = true;

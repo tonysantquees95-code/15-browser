@@ -22,4 +22,4 @@ body.rec #bot button:not(#b-recolher) { display: none; }
 body.rec #bot { height: 100%; }
 body.rec button#b-recolher { width: 100%; height: 100%; border-radius: 10px; }
 
-button:focus-visible { outline: 2px solid #22d3ee; outline-offset: -2px; }
+button:focus-visible { outline: 2px solid #fa1f3d; outline-offset: -2px; }

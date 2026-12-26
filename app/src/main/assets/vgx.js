@@ -1,4 +1,4 @@
-/* Tema e marca VX do 15 Browser (compartilhado pelas páginas). Lê o tema do endereço (?c1=..&c2=..) e aplica nas variáveis de CSS. */
+/* Tema e marca 15 do 15 Browser (compartilhado pelas páginas). Lê o tema do endereço (?c1=..&c2=..) e aplica nas variáveis de CSS. */
 (function () {
   var P = new URLSearchParams(location.search), R = document.documentElement, S = R.style;
   var hex = function (v) { return /^[0-9a-fA-F]{6}$/.test(v || ""); };
@@ -20,18 +20,19 @@
   R.dataset.claro = P.get("base") === "claro" ? "1" : "0";
   /* luz (LED) que corre em volta das letras: padrao, rgb, branca ou uma cor (lc) */
   R.dataset.luz = /^(rgb|branca|cor)$/.test(P.get("lz") || "") ? P.get("lz") : "padrao";
-  S.setProperty("--luz-cor", hex(P.get("lc")) ? "#" + P.get("lc") : "#22d3ee");
+  S.setProperty("--luz-cor", hex(P.get("lc")) ? "#" + P.get("lc") : "#fa1f3d");
 
-  /* Marca VX: V e X em letras chanfradas (corpo escuro, borda interna acesa e uma luz na segunda cor do tema). */
+  /* Marca 15: o 1 e o 5 em letras chanfradas (corpo escuro, borda interna acesa e uma luz na segunda cor do tema). Mesmo desenho do ícone e de LogoVgx (Visual.kt). */
   var LETRAS = {
-    v: "M0 0 L64 0 L110 124 L156 0 L220 0 L142 190 L78 190 Z",
-    x1: "M190 0 L254 0 L400 190 L336 190 Z", x2: "M336 0 L400 0 L254 190 L190 190 Z"
+    um: "M40 50 L104 0 L164 0 L164 190 L108 190 L108 78 L40 100 Z",
+    cinco: "M210 0 L400 0 L400 44 L266 44 L266 66 L358 66 L400 104 L400 156 L366 190 L210 190 L210 146 L344 146 L344 110 L210 110 Z"
   };
+  var LISTA = [LETRAS.um, LETRAS.cinco];
   var contaVGX = 0;
   window.desenharVGX = function (alvo, opcoes) {
     var k = ++contaVGX, o = opcoes || {}, id = "vx" + k;
     var emblema = o.emblema === true, texto = o.texto === true;
-    var poly = function (att) { return [LETRAS.x1, LETRAS.x2, LETRAS.v].map(function (d) { return '<path d="' + d + '" ' + att + '/>'; }).join(""); };
+    var poly = function (att) { return LISTA.map(function (d) { return '<path d="' + d + '" ' + att + '/>'; }).join(""); };
     var fundo = "";
     if (emblema) {
       var ticks = ""; for (var i = 0; i < 36; i++) { var ang = i * 10 * Math.PI / 180, r1 = 214, r2 = i % 3 ? 220 : 228; ticks += '<line x1="' + (200 + r1 * Math.cos(ang)).toFixed(1) + '" y1="' + (95 + r1 * Math.sin(ang)).toFixed(1) + '" x2="' + (200 + r2 * Math.cos(ang)).toFixed(1) + '" y2="' + (95 + r2 * Math.sin(ang)).toFixed(1) + '"/>'; }
@@ -46,7 +47,7 @@
     }
     var pro = R.dataset.edicao === "pro";
     if (pro) {
-      /* Edição Pro: as mesmas letras V e X, lisas e na cor de destaque, sem brilho, trilhas nem luz. */
+      /* Edição Pro: o mesmo 15, lisas e na cor de destaque, sem brilho, trilhas nem luz. */
       var vbp = texto ? "-14 -14 428 330" : "-14 -14 428 218";
       alvo.innerHTML = '<svg class="vgx vgx-pro" viewBox="' + vbp + '" role="img" aria-label="15 Browser Pro">' +
         '<g style="fill:var(--neon)">' + poly("") + '</g>' +
@@ -55,9 +56,9 @@
       return;
     }
     var claro = R.dataset.claro === "1";
-    var cor3 = claro ? ["#fff7f8", "#ffe3e8", "#ffcad3"] : ["#2a3f63", "#101a30", "#070c18"], contorno = claro ? "#ffffff" : "#03050c";
+    var cor3 = claro ? ["#fff7f8", "#ffe3e8", "#ffcad3"] : ["#3a1620", "#1c0a10", "#0e0508"], contorno = claro ? "#ffffff" : "#050204";
     var vb = emblema ? "-140 -100 680 " + (texto ? 400 : 380) : "-14 -14 428 218";
-    alvo.innerHTML = '<svg class="vgx" viewBox="' + vb + '" role="img" aria-label="VX">' +
+    alvo.innerHTML = '<svg class="vgx" viewBox="' + vb + '" role="img" aria-label="15 Browser">' +
       '<defs><linearGradient id="' + id + 'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + cor3[0] + '"/><stop offset=".55" stop-color="' + cor3[1] + '"/><stop offset="1" stop-color="' + cor3[2] + '"/></linearGradient>' +
       '<clipPath id="' + id + 'k">' + poly("") + '</clipPath>' +
       '<filter id="' + id + 'g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2" result="m"/><feMerge><feMergeNode in="m"/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
@@ -69,9 +70,9 @@
       '<g fill="url(#' + id + 'c)">' + poly("") + '</g>' +
       '<g clip-path="url(#' + id + 'k)" fill="none" stroke-linejoin="miter"><g style="stroke:var(--neon)" stroke-width="9">' + poly("") + '</g><g stroke="#fff" stroke-opacity=".4" stroke-width="3">' + poly("") + '</g></g>' +
       '<g class="corredores" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#' + id + 'g)">' +
-        [LETRAS.x1, LETRAS.x2, LETRAS.v].map(function (d, j) { return '<path class="corre a" pathLength="100" d="' + d + '" style="animation-delay:-' + (j * 0.9).toFixed(1) + 's"/><path class="corre b" pathLength="100" d="' + d + '" style="animation-delay:-' + (1.6 + j * 0.9).toFixed(1) + 's"/>'; }).join("") + '</g>' +
-      '<path d="M16 14 L56 14 L100 130 M236 14 L260 14 L392 178" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="6"/>' +
-      (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="800" font-size="50" letter-spacing="6" fill="#9fb0cc">15 BROWSER GAMING</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="14" fill="#8fa0cf">SEARCH</text>' : '') +
+        LISTA.map(function (d, j) { return '<path class="corre a" pathLength="100" d="' + d + '" style="animation-delay:-' + (j * 0.9).toFixed(1) + 's"/><path class="corre b" pathLength="100" d="' + d + '" style="animation-delay:-' + (1.6 + j * 0.9).toFixed(1) + 's"/>'; }).join("") + '</g>' +
+      '<path d="M110 14 L150 14 M226 14 L386 14" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="6"/>' +
+      (texto ? '<text x="200" y="262" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="800" font-size="50" letter-spacing="6" style="fill:var(--tx)">15 BROWSER</text><text x="200" y="300" text-anchor="middle" font-family="Segoe UI,system-ui,sans-serif" font-weight="700" font-size="26" letter-spacing="14" style="fill:var(--su)">GAMING</text>' : '') +
       '</svg>';
   };
   document.querySelectorAll("[data-vgx]").forEach(function (el) { window.desenharVGX(el, { brilho: el.dataset.brilho !== "0", emblema: el.dataset.emblema === "1", texto: el.dataset.texto === "1" }); });
@@ -84,11 +85,11 @@
 /* Cores prontas e bases escuras (a página "painel" monta o tema completo e o app só guarda e aplica). */
 window.VGX = {
   CORES: [
-    ["neon", "Neon", "22d3ee", "a78bfa"], ["vermelho", "Vermelho", "ff2a3d", "b0001a"], ["laranja", "Laranja", "ff8a1f", "d9300f"], ["dourado", "Dourado", "ffc21a", "ff7a00"],
+    ["brasa", "Brasa", "fa1f3d", "ff7a45"], ["neon", "Neon", "22d3ee", "a78bfa"], ["vermelho", "Vermelho", "ff2a3d", "b0001a"], ["laranja", "Laranja", "ff8a1f", "d9300f"], ["dourado", "Dourado", "ffc21a", "ff7a00"],
     ["verde", "Verde", "2dff8a", "06a85a"], ["azul", "Azul", "3d8bff", "1b3dbd"], ["roxo", "Roxo", "a855ff", "5b21b6"], ["rosa", "Rosa", "ff3da6", "9b5cff"]
   ],
   BASES: [
-    ["noite", "Noite", "070b14", "0d1530", "141e40", "8fa0cf"], ["carvao", "Carvão", "0a0a0d", "15151a", "1f1f27", "9a9aa8"],
+    ["brasa", "Brasa", "0b0a0e", "16131b", "1f1a24", "a39dab", "f5f3f7"], ["noite", "Noite", "070b14", "0d1530", "141e40", "8fa0cf"], ["carvao", "Carvão", "0a0a0d", "15151a", "1f1f27", "9a9aa8"],
     ["vinho", "Vinho", "12060b", "230c15", "33111f", "c79aa8"], ["floresta", "Floresta", "05110d", "0b2119", "113026", "8fc7b0"], ["grafite", "Grafite", "0f1115", "171a21", "20242d", "9aa3b2"],
     ["claro", "Claro", "eef3fb", "ffffff", "e3e9f4", "526079", "0f172a"]
   ],
@@ -119,17 +120,17 @@ window.VGX = {
   EDICOES: [["gaming", "15 Browser Gaming"], ["pro", "15 Browser Pro"]],
   /** Visual de cada edição (escolher uma edição aplica tudo isto). Igual a EDICOES em windows/tema.js e Tema.kt. */
   PRESETS: {
-    gaming: { c1: "22d3ee", c2: "a78bfa", base: "noite", br: 70, tr: 30, fu: "marca", fo: "futurista", an: true, ti: "marca", pk: "linha", lz: "padrao", lc: "22d3ee", ed: "gaming" },
+    gaming: { c1: "fa1f3d", c2: "ff7a45", base: "brasa", br: 45, tr: 30, fu: "marca", fo: "futurista", an: true, ti: "marca", pk: "linha", lz: "padrao", lc: "fa1f3d", ed: "gaming" },
     pro: { c1: "5b9dff", c2: "4a7fd6", base: "grafite", br: 0, tr: 20, fu: "marca", fo: "redondo", an: false, ti: "mono", pk: "fino", lz: "branca", lc: "5b9dff", ed: "pro" }
   },
   FUNDOS: [["marca", "Logo do app"], ["aurora", "Aurora"], ["grade", "Grade"], ["circuito", "Circuito"], ["pontos", "Pontos"], ["liso", "Liso"]],
   mistura: function (hex) { var n = parseInt(hex, 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, h = function (v) { v = Math.max(0, Math.min(255, Math.round(v))); return (v < 16 ? "0" : "") + v.toString(16); }; return h(r * 0.55 + 10) + h(g * 0.5) + h(b * 0.7 + 20); },
   params: function (t) {
     var b = (this.BASES.filter(function (x) { return x[0] === t.base; })[0]) || this.BASES[0];
-    return new URLSearchParams({ c1: t.c1, c2: t.c2, bg: b[2], sup: b[3], campo: b[4], su: b[5], tx: b[6] || "ffffff", br: String(t.br), tr: String(t.tr), fu: t.fu, fo: t.fo, an: t.an ? "1" : "0", base: t.base, ti: t.ti, pk: t.pk, dim: String(t.dim), lz: t.lz || "padrao", lc: t.lc || "22d3ee", ed: t.ed === "pro" ? "pro" : "gaming" }).toString();
+    return new URLSearchParams({ c1: t.c1, c2: t.c2, bg: b[2], sup: b[3], campo: b[4], su: b[5], tx: b[6] || "ffffff", br: String(t.br), tr: String(t.tr), fu: t.fu, fo: t.fo, an: t.an ? "1" : "0", base: t.base, ti: t.ti, pk: t.pk, dim: String(t.dim), lz: t.lz || "padrao", lc: t.lc || "fa1f3d", ed: t.ed === "pro" ? "pro" : "gaming", tv: "2" }).toString();
   },
   doEndereco: function (P) {
     var g = function (k, d) { var v = P.get(k); return v == null ? d : v; };
-    return { c1: g("c1", "22d3ee"), c2: g("c2", "a78bfa"), base: g("base", "noite"), br: +g("br", "70"), tr: +g("tr", "30"), fu: g("fu", "marca"), fo: g("fo", "futurista"), an: g("an", "1") !== "0", ti: g("ti", "marca"), pk: g("pk", "linha"), dim: +g("dim", "35"), lz: g("lz", "padrao"), lc: g("lc", "22d3ee"), ed: g("ed", "gaming") === "pro" ? "pro" : "gaming" };
+    return { c1: g("c1", "fa1f3d"), c2: g("c2", "ff7a45"), base: g("base", "brasa"), br: +g("br", "45"), tr: +g("tr", "30"), fu: g("fu", "marca"), fo: g("fo", "futurista"), an: g("an", "1") !== "0", ti: g("ti", "marca"), pk: g("pk", "linha"), dim: +g("dim", "35"), lz: g("lz", "padrao"), lc: g("lc", "fa1f3d"), ed: g("ed", "gaming") === "pro" ? "pro" : "gaming" };
   }
 };

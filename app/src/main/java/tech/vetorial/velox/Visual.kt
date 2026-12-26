@@ -23,15 +23,14 @@ import android.graphics.DashPathEffect
 import android.graphics.PathMeasure
 import android.view.animation.LinearInterpolator
 
-/** Marca VX: V e X em letras chanfradas (corpo escuro, borda interna acesa e uma luz na segunda cor do tema), igual à página inicial. */
+/** Marca 15: o 1 e o 5 em letras chanfradas (corpo escuro, borda interna acesa e uma luz na segunda cor do tema), igual à página inicial. */
 class LogoVgx(contexto: Context) : View(contexto) {
-    private var c1 = 0xFF22D3EE.toInt()
-    private var c2 = 0xFFA78BFA.toInt()
-    private val v = Path().apply { moveTo(0f, 0f); lineTo(64f, 0f); lineTo(110f, 124f); lineTo(156f, 0f); lineTo(220f, 0f); lineTo(142f, 190f); lineTo(78f, 190f); close() }
-    private val x1 = Path().apply { moveTo(190f, 0f); lineTo(254f, 0f); lineTo(400f, 190f); lineTo(336f, 190f); close() }
-    private val x2 = Path().apply { moveTo(336f, 0f); lineTo(400f, 0f); lineTo(254f, 190f); lineTo(190f, 190f); close() }
+    private var c1 = 0xFFFA1F3D.toInt()
+    private var c2 = 0xFFFF7A45.toInt()
+    private val um = Path().apply { moveTo(40f, 50f); lineTo(104f, 0f); lineTo(164f, 0f); lineTo(164f, 190f); lineTo(108f, 190f); lineTo(108f, 78f); lineTo(40f, 100f); close() }
+    private val cinco = Path().apply { moveTo(210f, 0f); lineTo(400f, 0f); lineTo(400f, 44f); lineTo(266f, 44f); lineTo(266f, 66f); lineTo(358f, 66f); lineTo(400f, 104f); lineTo(400f, 156f); lineTo(366f, 190f); lineTo(210f, 190f); lineTo(210f, 146f); lineTo(344f, 146f); lineTo(344f, 110f); lineTo(210f, 110f); close() }
     private val pincel = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val letras = Path().apply { addPath(x1); addPath(x2); addPath(v) }
+    private val letras = Path().apply { addPath(um); addPath(cinco) }
 
     /** Edição Pro: as mesmas letras, lisas e na cor de destaque, sem moldura, luz nem neons correndo. */
     var pro: Boolean = false
@@ -46,7 +45,7 @@ class LogoVgx(contexto: Context) : View(contexto) {
     /** Neons andando em volta das letras (como na página inicial). */
     private var fase = 0f
     private var anim: ValueAnimator? = null
-    private val comprimentos = listOf(x1, x2, v).map { PathMeasure(it, true).length }.toFloatArray()
+    private val comprimentos = listOf(um, cinco).map { PathMeasure(it, true).length }.toFloatArray()
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
@@ -63,7 +62,7 @@ class LogoVgx(contexto: Context) : View(contexto) {
     }
 
     private fun corredores(canvas: Canvas) {
-        val ps = arrayOf(x1, x2, v)
+        val ps = arrayOf(um, cinco)
         pincel.style = Paint.Style.STROKE; pincel.shader = null; pincel.strokeJoin = Paint.Join.ROUND; pincel.strokeCap = Paint.Cap.ROUND
         for (volta in 0..1) {
             for (i in ps.indices) {
@@ -78,7 +77,7 @@ class LogoVgx(contexto: Context) : View(contexto) {
         pincel.pathEffect = null; pincel.strokeCap = Paint.Cap.BUTT; pincel.strokeJoin = Paint.Join.MITER
     }
 
-    private fun todas(canvas: Canvas, f: (Path) -> Unit) { f(x1); f(x2); f(v) }
+    private fun todas(canvas: Canvas, f: (Path) -> Unit) { f(um); f(cinco) }
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
@@ -99,10 +98,10 @@ class LogoVgx(contexto: Context) : View(contexto) {
         todas(canvas) { canvas.drawPath(it, pincel) }
         canvas.restore()
         // moldura escura
-        pincel.color = 0xFF03050C.toInt(); pincel.strokeWidth = 16f
+        pincel.color = 0xFF050204.toInt(); pincel.strokeWidth = 16f
         todas(canvas) { canvas.drawPath(it, pincel) }
         // corpo
-        pincel.style = Paint.Style.FILL; pincel.shader = LinearGradient(0f, 0f, 0f, 190f, intArrayOf(0xFF2A3F63.toInt(), 0xFF101A30.toInt(), 0xFF070C18.toInt()), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
+        pincel.style = Paint.Style.FILL; pincel.shader = LinearGradient(0f, 0f, 0f, 190f, intArrayOf(0xFF3A1620.toInt(), 0xFF1C0A10.toInt(), 0xFF0E0508.toInt()), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP)
         todas(canvas) { canvas.drawPath(it, pincel) }
         pincel.shader = null
         // borda interna acesa
@@ -126,8 +125,8 @@ class LogoVgx(contexto: Context) : View(contexto) {
 
 /** Linha neon no pé da barra de cima: fica acesa de leve e enche com o progresso da página. */
 class BarraNeon(contexto: Context) : View(contexto) {
-    private var c1 = 0xFF22D3EE.toInt()
-    private var c2 = 0xFFA78BFA.toInt()
+    private var c1 = 0xFFFA1F3D.toInt()
+    private var c2 = 0xFFFF7A45.toInt()
     private val pincel = Paint(Paint.ANTI_ALIAS_FLAG)
     var progresso: Int = 0
         set(v) { field = v.coerceIn(0, 100); invalidate() }
@@ -226,8 +225,8 @@ class IconeTraco(private val tracos: List<Path>, private val pontos: List<FloatA
         set(v) { field = v; invalidateSelf() }
     var cor: Int = 0xFFFFFFFF.toInt()
         set(v) { field = v; invalidateSelf() }
-    var c1: Int = 0xFF22D3EE.toInt()
-    var c2: Int = 0xFFA78BFA.toInt()
+    var c1: Int = 0xFFFA1F3D.toInt()
+    var c2: Int = 0xFFFF7A45.toInt()
     private val tinta = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND }
 
     override fun draw(canvas: Canvas) {
@@ -357,7 +356,7 @@ class IconeTraco(private val tracos: List<Path>, private val pontos: List<FloatA
 /** Botão de downloads: seta que balança e anel que gira (ou enche) enquanto algo está baixando; parado, fica discreto. */
 class BotaoDownload(contexto: Context) : View(contexto) {
     private val pincel = Paint(Paint.ANTI_ALIAS_FLAG)
-    private var cor = 0xFF22D3EE.toInt()
+    private var cor = 0xFFFA1F3D.toInt()
     private var fase = 0f
     private var anim: ValueAnimator? = null
     var ativo = false

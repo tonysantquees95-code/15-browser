@@ -20,6 +20,19 @@
     s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONES[def.icone] + "</svg>";
     $("t").insertBefore(s.firstChild, $("t").firstChild);
   }
+  // "O que há de novo" no padrão da suíte (vetorial-kit): um cartão por novidade com o selo Novo / Melhorou / Corrigido
+  if (Array.isArray(def.novidades) && def.novidades.length) {
+    var lista = document.createElement("ul"); lista.className = "novidades";
+    def.novidades.forEach(function (n) {
+      var li = document.createElement("li");
+      var selo = document.createElement("span"); selo.className = "selo selo-" + (["novo", "melhoria", "correcao"].indexOf(n.tipo) >= 0 ? n.tipo : "novo"); selo.textContent = n.rotulo || "";
+      var b = document.createElement("b"); b.textContent = n.titulo || "";
+      var p = document.createElement("p"); p.textContent = n.texto || "";
+      li.appendChild(selo); li.appendChild(b); li.appendChild(p); lista.appendChild(li);
+    });
+    $("x").parentNode.insertBefore(lista, $("x").nextSibling);
+    document.body.classList.add("com-novidades");
+  }
   var campos = def.campos || [], botoes = def.botoes || [{ id: "ok", rotulo: "OK", primario: true }];
   campos.forEach(function (c) {
     var l = document.createElement("label"); l.textContent = c.rotulo; l.htmlFor = "c-" + c.id;

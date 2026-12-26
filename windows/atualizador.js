@@ -1,6 +1,7 @@
 // Atualização do 15 Browser no Windows: consulta a versão mais nova, baixa o instalador, confere o SHA-256 e instala em silêncio.
 // A parte de decisão fica aqui (sem Electron) para poder testar.
 const crypto = require("crypto");
+const kit = require("./vetorial-kit/nucleo.js");
 
 const SERVIDOR = "https://venus-servidor.tonysantquees95.workers.dev";
 const ENDERECO = SERVIDOR + "/atualizacao?app=velox-windows";
@@ -17,12 +18,15 @@ function numeroDaVersao(versao) {
  * Aceita o nome antigo e o novo do repositório e do instalador durante a transição da renomeação
  * (Velox → 15 Browser); quando a transição fechar, tirar os nomes antigos daqui.
  */
+const REGRAS = { repos: ["15-browser", "velox-gaming-search"] };
+const INSTALADOR = /^(?:Velox|15-?Browser)(?:-Instalador-[^/]+|Setup)\.exe$/i;
 function urlPermitida(url) {
   if (typeof url !== "string" || /[\s"'`$<>^&|]/.test(url)) return false;
-  return /^https:\/\/github\.com\/tonysantquees95-code\/(?:15-browser|velox-gaming-search)\/releases\/download\/[^/]+\/(?:Velox|15-?Browser)(?:-Instalador-[^/]+|Setup)\.exe$/i.test(url);
+  // regras do vetorial-kit (só a publicação do próprio app, por https) + o nome do instalador do Windows
+  return kit.enderecoAceito(url, REGRAS) && INSTALADOR.test(decodeURIComponent(url.split("/").pop() || ""));
 }
 
-const shaValido = (s) => typeof s === "string" && /^[0-9a-f]{64}$/i.test(s);
+const shaValido = (s) => kit.shaValido(s);
 
 /**
  * Decide o que fazer com a resposta do servidor.

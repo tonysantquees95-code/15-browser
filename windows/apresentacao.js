@@ -12,10 +12,16 @@ const TOUR = [
   { icone: "documento", titulo: "PDF direto no Vlop Clean", texto: "Baixou um PDF? Na lista de downloads, clique em “Abrir no Vlop Clean” (se o Vlop Clean estiver instalado) para ler, anotar e preencher." },
   { icone: "gamer", titulo: "Modo gamer", texto: "O modo gamer deixa uma barra de atalhos discreta enquanto você joga no navegador, com medidor de desempenho." },
   { icone: "nuvem", titulo: "Sincronização", texto: "O 15 Browser é grátis e pede o seu Vetorial ID (você cria na hora, se não tiver). Com ele, favoritos, tema e (se quiser) senhas vão com você para os seus outros aparelhos." },
-  { icone: "atualizar", titulo: "Sempre atualizado", texto: "O 15 Browser procura versão nova sozinho, pergunta antes de instalar e, depois de atualizar, mostra o que mudou." },
-  { id: 18, data: "2026-11-17", tipo: "novo", titulo: "Vetorial ID obrigatório", texto: "O 15 Browser continua 100% grátis, mas agora pede o seu Vetorial ID ao abrir. Se ainda não tem, crie na hora, na própria janelinha. A conta é uma só para todos os apps da Vetorial Tech." },
-  { id: 19, data: "2026-11-17", tipo: "novo", titulo: "Recuperar a senha sem e-mail", texto: "Ao criar o Vetorial ID você define uma senha de recuperação de 6 números e uma pergunta secreta. Se esquecer a senha, toque em Esqueci a senha na tela de entrada, escolha um dos dois jeitos e crie a senha nova." },
-  { id: 20, data: "2026-11-20", tipo: "novo", titulo: "Página como aplicativo na área de trabalho", texto: "No menu dos três pontinhos, toque em “Colocar a página na área de trabalho”. Você escolhe o nome e se o atalho fica na área de trabalho ou no Menu Iniciar. Ele abre a página direto no 15 Browser, com o ícone do próprio site." },
+  { icone: "atualizar", titulo: "Sempre atualizado", texto: "O 15 Browser procura versão nova sozinho, pergunta antes de instalar e, depois de atualizar, mostra o que mudou." }
+];
+
+// Apresentação da primeira abertura no padrão da suíte (vetorial-kit): 5 passos. O TOUR completo fica em Ajustes › Sobre.
+const GUIA = [
+  { icone: "foguete", titulo: "Bem-vindo ao 15 Browser", texto: "O navegador da Vetorial Tech: rápido e com bloqueio de anúncios. Você pode rever todas as funções em Ajustes › Sobre o 15 Browser." },
+  { icone: "escudo", titulo: "Anúncios, abas e senhas", texto: "Ele barra anúncios e rastreadores sozinho, tem abas verticais, aba anônima e favoritos, e guarda seus logins num cofre protegido por senha mestra." },
+  { icone: "nuvem", titulo: "Vetorial ID e sincronização", texto: "O 15 Browser é grátis e pede o seu Vetorial ID. Com ele, favoritos, tema e (se quiser) senhas vão para os seus outros aparelhos." },
+  { icone: "atualizar", titulo: "Sempre atualizado", texto: "Ele procura versão nova sozinho, mostra a barra do download e você escolhe a hora de instalar." },
+  { icone: "cofre", titulo: "Permissões", texto: "O Windows não pede permissões extras. Câmera, microfone e localização só valem para um site quando você permite, e dá para mudar nos Ajustes." },
 ];
 
 const PERMISSOES = "O 15 Browser pede o mínimo, e só na hora em que você usa a função:\n\n" +
@@ -52,6 +58,9 @@ const NOVIDADES = [
   { id: 15, data: "2026-11-15", tipo: "melhoria", titulo: "Atualização com barra de download", texto: "Ao achar uma versão nova, o 15 Browser avisa, você escolhe baixar e acompanha a barra de download em Ajustes › Atualizações. Quando terminar, é você quem escolhe a hora de instalar. É o mesmo jeito da Valeny AI." },
   { id: 16, data: "2026-11-15", tipo: "correcao", titulo: "Barra de carregamento embaixo do nome da aba", texto: "A barrinha de carregamento das abas agora corre por baixo do nome, sem ficar na mesma linha e sem mexer no visual do nome." },
   { id: 17, data: "2026-11-16", tipo: "correcao", titulo: "Janela de salvar senha sem botão cortado", texto: "No aviso “Salvar senha?”, o botão Salvar aparecia cortado. Agora os botões ficam bem encaixados e dá para ler e tocar em todos." },
+  { id: 18, data: "2026-11-17", tipo: "novo", titulo: "Vetorial ID obrigatório", texto: "O 15 Browser continua 100% grátis, mas agora pede o seu Vetorial ID ao abrir. Se ainda não tem, crie na hora, na própria janelinha. A conta é uma só para todos os apps da Vetorial Tech." },
+  { id: 19, data: "2026-11-17", tipo: "novo", titulo: "Recuperar a senha sem e-mail", texto: "Ao criar o Vetorial ID você define uma senha de recuperação de 6 números e uma pergunta secreta. Se esquecer a senha, toque em Esqueci a senha na tela de entrada, escolha um dos dois jeitos e crie a senha nova." },
+  { id: 20, data: "2026-11-20", tipo: "novo", titulo: "Página como aplicativo na área de trabalho", texto: "No menu dos três pontinhos, toque em “Colocar a página na área de trabalho”. Você escolhe o nome e se o atalho fica na área de trabalho ou no Menu Iniciar. Ele abre a página direto no 15 Browser, com o ícone do próprio site." },
   { id: 21, data: "2026-11-21", tipo: "novo", titulo: "Feedback e relato de erros", texto: "Em Ajustes › Sobre o 15 Browser há agora Enviar feedback e Reportar um erro: conte o que achou, avise quando algo não funcionou e responda uma pesquisa rápida de 1 minuto. O 15 Browser está em fase de testes (beta) e cada relato ajuda a melhorar." },
   { id: 22, data: "2026-11-24", tipo: "novo", titulo: "15 Browser Gaming e 15 Browser Pro", texto: "O 15 Browser agora tem duas edições no mesmo app. Gaming é o visual de jogo, com neon, luz no logo e fundo animado. Pro é limpo e direto, sem brilho nem animações, ideal para o trabalho. Quem instala escolhe na primeira abertura, e todos podem trocar quando quiser em Ajustes › Tema › Edição do 15 Browser. A troca aplica as cores e o estilo da edição, e você ainda pode ajustar o que quiser depois." },
   { id: 23, data: "2026-11-25", tipo: "melhoria", titulo: "Bloqueio de anúncios mais forte", texto: "O 15 Browser agora usa a lista completa do motor de bloqueio, que também esconde avisos de cookies e pedidos de notificação, além dos anúncios e rastreadores. Dá para ver o motor em uso em Ajustes › Privacidade e bloqueio." },
@@ -65,16 +74,22 @@ const NOVIDADES = [
   { id: 31, data: "2026-12-02", tipo: "melhoria", titulo: "O Velox agora é 15 Browser", texto: "Nome novo, mesmo app: sua conta e o que você já guardou continuam iguais." },
   { id: 32, data: "2026-12-09", tipo: "novo", titulo: "Visual mais limpo e fácil de personalizar", texto: "A nova aba ficou mais limpa, com a busca e os atalhos no topo, e ganhou widgets (relógios, foco e lista de tarefas). O botão Personalizar muda edição, base, cor e fundo sem abrir os ajustes. Também chegou a base Claro e a marca VX em versão clara." },
   { id: 33, data: "2026-12-11", tipo: "correcao", titulo: "Atualização e telas internas mais protegidas", texto: "O 15 Browser agora só aceita atualização vinda da publicação oficial do próprio app e confere o arquivo antes de instalar. As telas internas (ajustes, downloads e histórico) também ficaram fechadas: nenhum site consegue usar os comandos delas." },
-  { id: 34, data: "2026-12-15", tipo: "melhoria", titulo: "Visual revisado: seleção, foco e leitura", texto: "Revisão do visual, no celular e no computador: a opção escolhida agora aparece com fundo e ✓, os botões e os textos pequenos ficaram maiores, quem usa teclado vê onde está o foco, os cantos recortados mantêm a borda inteira e, com as animações desligadas, o app fica mais leve (sem o desfoque do vidro). Ele também respeita o \"reduzir movimento\" do sistema." }
+  { id: 34, data: "2026-12-15", tipo: "melhoria", titulo: "Visual revisado: seleção, foco e leitura", texto: "Revisão do visual, no celular e no computador: a opção escolhida agora aparece com fundo e ✓, os botões e os textos pequenos ficaram maiores, quem usa teclado vê onde está o foco, os cantos recortados mantêm a borda inteira e, com as animações desligadas, o app fica mais leve (sem o desfoque do vidro). Ele também respeita o \"reduzir movimento\" do sistema." },
+  { id: 35, data: "2026-12-26", tipo: "melhoria", titulo: "Telas no padrão da suíte", texto: "O que há de novo, a apresentação da primeira abertura e a atualização seguem o mesmo padrão de todos os apps da Vetorial, nas cores do seu tema: cada novidade com o selo Novo, Melhorou ou Corrigido, a apresentação em 5 passos e a barra do download antes de você escolher instalar. A apresentação também deixou de mostrar novidades antigas como se fossem passos." },
+  { id: 36, data: "2026-12-26", tipo: "melhoria", titulo: "Visual novo: Brasa e ícone 15", texto: "O 15 Browser ganhou um visual novo: uma cor só, o vermelho do ícone com coral, sobre um fundo grafite. No computador, o endereço e os botões passaram para cima, logo abaixo das abas, como nos outros navegadores; quem preferir a barra embaixo liga em Ajustes. O ícone e a marca agora mostram 15 no lugar das letras antigas. Quem usava as cores de fábrica passa para a Brasa; as outras bases e cores continuam em Ajustes." }
 ];
 
-const ROTULO = { novo: "Novo", melhoria: "Melhorou", correcao: "Corrigido" };
-const ultimoId = (lista = NOVIDADES) => lista.reduce((m, n) => Math.max(m, n.id), 0);
+// Regras e rótulos do vetorial-kit (cópia em vetorial-kit/, a mesma lógica de todos os apps da suíte).
+const kit = require("./vetorial-kit/nucleo.js");
+const ROTULO = kit.ROTULO_NOVIDADE;
+const ultimoId = (lista = NOVIDADES) => kit.ultimoId(lista);
 /** O que a pessoa ainda não viu, da mais nova para a mais antiga. */
-const novasDesde = (visto, lista = NOVIDADES) => lista.filter((n) => n.id > visto).sort((a, b) => b.id - a.id);
+const novasDesde = (visto, lista = NOVIDADES) => kit.novasDesde(visto, lista);
+/** Para a janelinha desenhar os cartões com os selos Novo / Melhorou / Corrigido. */
+const cartoesDasNovidades = (itens) => itens.map((n) => ({ tipo: n.tipo, rotulo: ROTULO[n.tipo] || n.tipo, titulo: n.titulo, texto: n.texto }));
 /** Precisa mostrar a apresentação (tour + permissões + termos)? */
 const precisaApresentar = (a) => (a && a.termosAceitos) !== VERSAO_DOS_TERMOS || !(a && a.tourVisto);
 const textoDasNovidades = (itens) => itens.map((n) => `[${ROTULO[n.tipo] || n.tipo}] ${n.titulo}\n${n.texto}`).join("\n\n");
 const textoDosTermos = () => TERMOS.map(([t, c]) => `${t}\n${c}`).join("\n\n");
 
-module.exports = { VERSAO_DOS_TERMOS, TOUR, PERMISSOES, TERMOS, NOVIDADES, ROTULO, ultimoId, novasDesde, precisaApresentar, textoDasNovidades, textoDosTermos };
+module.exports = { VERSAO_DOS_TERMOS, TOUR, GUIA, PERMISSOES, cartoesDasNovidades, TERMOS, NOVIDADES, ROTULO, ultimoId, novasDesde, precisaApresentar, textoDasNovidades, textoDosTermos };

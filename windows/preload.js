@@ -13,7 +13,7 @@ const ENVIAR = new Set([
 ]);
 const CHAMAR = new Set([
   "ajustes:bloqueio", "ajustes:buscar-fotos", "ajustes:continuar", "ajustes:dormir", "ajustes:escolher-fundo",
-  "ajustes:estado", "ajustes:favoritos-barra", "ajustes:remover-fundo", "ajustes:rolagem", "ajustes:sobre",
+  "ajustes:estado", "ajustes:barra-embaixo", "ajustes:favoritos-barra", "ajustes:remover-fundo", "ajustes:rolagem", "ajustes:sobre",
   "ajustes:sync-itens", "ajustes:tema", "atu:baixar", "atu:estado", "atu:instalar", "atu:procurar",
   "cofre:abrir", "cofre:apagar", "cofre:copiar", "cofre:criar", "cofre:revelar", "cofre:travar", "cofre:trocar",
   "downloads-lista", "ext:alternar", "ext:instalar", "ext:pasta", "ext:remover", "historico:lista",

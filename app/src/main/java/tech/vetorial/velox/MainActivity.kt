@@ -43,6 +43,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import tech.vetorial.velox.vetorialkit.VkTelas
 import java.io.ByteArrayInputStream
 
 /** 15 Browser Search: navegador com abas, bloqueio de anúncios, temas e downloads. */
@@ -422,7 +423,8 @@ class MainActivity : Activity() {
         coluna.addView(faixaAbas, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         coluna.addView(barra, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(3)))
         coluna.addView(barraDeCima, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        coluna.addView(barraDeBaixo, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, altura).apply { setMargins(dp(10), dp(4), dp(10), dp(8)) })
+        coluna.addView(barraDeBaixo, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, altura + dp(8)).apply { setMargins(0, 0, 0, 0) })
+        barraDeBaixo.setPadding(dp(10), 0, dp(10), dp(8))
 
         // no modo imersivo as barras somem; este botão pequeno traz o painel de volta
         flutuante = ImageView(this).apply {
@@ -458,9 +460,10 @@ class MainActivity : Activity() {
         val comFoto = fotoFundo != null
         coluna.setBackgroundColor(Color.TRANSPARENT)
         conteudo.setBackgroundColor(Color.TRANSPARENT)
-        // como no Windows: endereço e botões formam uma barra única, sem fundo próprio, e a foto do fundo aparece por trás
-        barraDeCima.background = null
-        barraDeBaixo.background = null
+        // visual Brasa: endereço e botões formam um painel único e firme embaixo (cor de superfície do tema, com a transparência escolhida)
+        val corPainel = (tema.superficie and 0x00FFFFFF) or ((255 - (tema.transparencia * 1.2f).toInt()).coerceIn(150, 255) shl 24)
+        barraDeCima.setBackgroundColor(corPainel)
+        barraDeBaixo.setBackgroundColor(corPainel)
         puxar.setColorSchemeColors(tema.destaque, tema.secundaria)
         puxar.setProgressBackgroundColorSchemeColor(tema.superficie)
         bEstrelaCima.setTextColor(tema.destaque)
@@ -1528,7 +1531,7 @@ class MainActivity : Activity() {
     private fun iniciarApresentacao() {
         if (isFinishing) return
         if (Apresentacao.precisaApresentar(ajustes.termosAceitos, ajustes.tourVisto)) {
-            val seguir = { mostrarTour(0, true) { mostrarPermissoes { mostrarTermos(true) { concluirApresentacao() } } } }
+            val seguir = { mostrarGuia { mostrarTermos(true) { concluirApresentacao() } } }
             // quem instala agora escolhe a edição; quem já usava continua como estava (e conhece a Pro pelas novidades)
             if (!ajustes.tourVisto) mostrarEscolhaDeEdicao(seguir) else seguir()
             return
@@ -1699,14 +1702,22 @@ class MainActivity : Activity() {
         b.show()
     }
 
-    private fun mostrarPermissoes(depois: () -> Unit) {
+    /** Guia da primeira abertura (vetorial-kit): 5 passos, pedindo as permissões logo no início e dizendo para que serve cada uma. */
+    private fun mostrarGuia(depois: () -> Unit) {
         if (isFinishing) return
-        CaixaVelox(this, tema).setCancelable(false)
-            .setTitle("Permissões")
-            .setIcone(IconeTraco.criar("cofre"))
-            .setView(caixaDeTexto(Apresentacao.PERMISSOES))
-            .setPositiveButton("Entendi") { _, _ -> depois() }
-            .show()
+        val passos = Apresentacao.guia(
+            pedirInstalar = {
+                if (!Atualizador.podeInstalar(this)) try {
+                    startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName")))
+                } catch (e: Exception) { /* aparelho sem essa tela: pede de novo na primeira atualização */ }
+            },
+            pedirNotificacoes = {
+                if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(arrayOf(android.Manifest.permission.POST_NOTIFICATIONS), 4711)
+                }
+            },
+        )
+        VkTelas.guia(this, TemaDoKit.de(tema), passos) { depois() }
     }
 
     /** Na primeira vez a pessoa precisa aceitar para usar; depois dá para reler pelos Ajustes. */
@@ -1725,13 +1736,9 @@ class MainActivity : Activity() {
 
     private fun mostrarNovidades(itens: List<Apresentacao.Novidade>, depois: () -> Unit = {}) {
         if (isFinishing) return
-        val versao = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { "" }
-        val texto = itens.joinToString("\n\n") { "[${Apresentacao.rotulo(it.tipo)}] ${it.titulo}\n${it.texto}" }
-        CaixaVelox(this, tema).setCancelable(false)
-            .setTitle("O que há de novo" + if (!versao.isNullOrBlank()) " · $versao" else "")
-            .setView(caixaDeTexto(texto))
-            .setPositiveButton("Entendi") { _, _ -> ajustes.novidadesVistas = Apresentacao.ultimoId(); depois() }
-            .show()
+        val versao = try { packageManager.getPackageInfo(packageName, 0).versionName.orEmpty() } catch (e: Exception) { "" }
+        // tela comum do vetorial-kit (selos Novo / Melhorou / Corrigido), nas cores do tema; marca como visto no "Entendi", como antes
+        VkTelas.novidades(this, TemaDoKit.de(tema), itens, versao) { ajustes.novidadesVistas = Apresentacao.ultimoId(); depois() }
     }
 
     private fun perguntarNavegadorPrincipal() {
@@ -1779,45 +1786,23 @@ class MainActivity : Activity() {
         }.start()
     }
 
-    /** Mesmo jeito da Mayvis AI: avisa da versão nova, mostra a barra do download e deixa a pessoa confirmar a instalação na tela do Android. */
+    /** Padrão da suíte (vetorial-kit): avisa da versão nova, mostra a barra do download e a pessoa toca em "Instalar agora". */
     private fun oferecerAtualizacao(v: Atualizador.Versao) {
         if (isFinishing) return
-        CaixaVelox(this, tema)
-            .setTitle("Nova versão do 15 Browser: 1.${v.numero}")
-            .setMessage("A atualização mantém suas abas, favoritos, senhas e ajustes.")
-            .setPositiveButton("Atualizar agora") { _, _ -> baixarAtualizacao(v) }
-            .setNegativeButton("Depois", null)
-            .show()
-    }
-
-    private fun baixarAtualizacao(v: Atualizador.Versao) {
-        val texto = TextView(this).apply { text = "Baixando… 0%"; textSize = 15f }
-        val barra = android.widget.ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
-            max = 100; progress = 0
-            progressTintList = android.content.res.ColorStateList.valueOf(tema.destaque)
-            progressBackgroundTintList = android.content.res.ColorStateList.valueOf((tema.destaque and 0x00FFFFFF) or (0x33 shl 24))
-        }
-        val col = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            addView(texto)
-            addView(barra, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(10)).apply { topMargin = dp(10) })
-        }
-        val dialogo = CaixaVelox(this, tema).setTitle("Atualizando o 15 Browser").setView(col).setCancelable(false).show()
-        Thread {
-            try {
-                val apk = Atualizador.baixar(this, v) { pct -> runOnUiThread { texto.text = "Baixando… $pct%"; barra.progress = pct } }
-                runOnUiThread {
-                    texto.text = "Pronto. Confirme a instalação na próxima tela."; barra.progress = 100
-                    try { Atualizador.instalar(this, apk) } catch (e: Exception) { Toast.makeText(this, "Não consegui instalar: ${e.message ?: "erro"}", Toast.LENGTH_LONG).show() }
-                    barra.postDelayed({ if (dialogo.isShowing) dialogo.dismiss() }, 2500)
+        VkTelas.atualizacao(this, TemaDoKit.de(tema), "15 Browser 1.${v.numero}", "A atualização mantém suas abas, favoritos, senhas e ajustes.", v.tamanho) { aviso ->
+            Thread {
+                try {
+                    val apk = Atualizador.baixar(this, v) { pct -> runOnUiThread { aviso.progresso(pct) } }
+                    runOnUiThread {
+                        aviso.pronto {
+                            try { Atualizador.instalar(this, apk) } catch (e: Exception) { Toast.makeText(this, "Não consegui instalar: ${e.message ?: "erro"}", Toast.LENGTH_LONG).show() }
+                        }
+                    }
+                } catch (e: Exception) {
+                    runOnUiThread { aviso.erro(e.message ?: "Não consegui baixar a atualização.") }
                 }
-            } catch (e: Exception) {
-                runOnUiThread {
-                    if (dialogo.isShowing) dialogo.dismiss()
-                    Toast.makeText(this, e.message ?: "Não consegui baixar a atualização.", Toast.LENGTH_LONG).show()
-                }
-            }
-        }.start()
+            }.start()
+        }
     }
 
     /** O Android só deixa um app se atualizar depois que a pessoa libera "instalar apps desconhecidos" para ele. */
