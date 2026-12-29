@@ -2,7 +2,13 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/tonysantquees95-code/15-browser?style=social)](https://github.com/tonysantquees95-code/15-browser/stargazers)
 
-⭐ **Curtiu? Deixe uma estrela neste repositório — ajuda muito a Vetorial Tech!**
+⭐ **Curtiu? Deixe uma estrela!** Sou o Toni, desenvolvedor vibecode solo da Vetorial Tech — cada estrela ajuda a divulgar meu trabalho e meus projetos. Obrigado!
+
+⭐ **Liked it? Leave a star!** I'm Toni, a solo vibecode developer behind Vetorial Tech — every star helps spread the word about my work and projects. Thank you!
+
+## English
+
+Vetorial Tech browser for Android and Windows with a gaming look: tabs, ad/tracker blocking, fully customizable visuals, private tab and downloads.
 
 
 Navegador da Vetorial Tech para Android e Windows, com visual gamer: abas, bloqueio de anúncios e rastreadores, visual todo personalizável (cores, bases, foto de fundo, pacotes de ícones, ícones próprios na barra de baixo), atalhos com logos das marcas, aba anônima, site para computador e downloads.
