@@ -142,9 +142,10 @@
     $("atu-baixar").hidden = !(e.fase === "nova" || (e.fase === "erro" && e.nova));
     $("atu-baixar").textContent = e.portatil ? "Abrir a página de download" : "Baixar " + (e.nova || "");
     $("atu-instalar").hidden = e.fase !== "pronta";
+    $("atu-instalar").disabled = false;
     $("atu-procurar").disabled = baixando;
     $("atu-msg").textContent = baixando ? "Baixando… " + pct + "%" + (e.total ? " (" + tamanhoMB(e.baixado) + " de " + tamanhoMB(e.total) + ")" : "")
-      : e.fase === "pronta" ? "Pronta para instalar. O 15 Browser fecha, atualiza e abre de novo."
+      : e.fase === "pronta" ? e.aviso || "Pronta para instalar. O 15 Browser fecha, atualiza e abre de novo."
       : e.fase === "nova" ? "Tem uma versão nova: " + e.nova + "."
       : e.fase === "em-dia" ? "O 15 Browser já está na versão mais nova (" + e.atual + ")."
       : e.fase === "teste" ? "Atualização desligada neste modo de teste."

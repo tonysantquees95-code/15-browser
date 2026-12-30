@@ -30,9 +30,9 @@ test("novidades e apresentação no padrão do kit", () => {
 
 test("atualização: regras do kit + nome do instalador", () => {
   const sha = "a".repeat(64);
-  assert.equal(U.urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe"), true);
-  assert.equal(U.urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Velox.apk"), false);
-  assert.equal(U.urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe?x=1"), false);
+  assert.equal(U.urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe", "windows"), true);
+  assert.equal(U.urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Velox.apk", "windows"), false);
+  assert.equal(U.urlPermitida("https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe?x=1", "windows"), false);
   assert.equal(U.shaValido(sha), true);
-  assert.equal(U.decidir("1.8.0", { numero: 9, url: "https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/VeloxSetup.exe", sha256: sha }).acao, "instalar");
+  assert.equal(U.decidir("1.8.0", { numero: 9, url: "https://github.com/tonysantquees95-code/15-browser/releases/download/windows-1.9/VeloxSetup.exe", sha256: sha }, "windows").acao, "instalar");
 });

@@ -1,13 +1,29 @@
 name: Gerar 15 Browser para Linux
-# Só roda quando você pede (Actions › Run workflow): nada é publicado sozinho.
+
+# Igual ao Windows: mudou o app do computador e entrou na main, a versão linux-1.N sai sozinha (.deb e AppImage).
+# Só publica se os testes passarem e se o .deb instalado abrir de verdade.
 on:
+  push:
+    branches: [main]
+    paths:
+      - "windows/**"
+      - "app/src/main/assets/**"
+      - ".github/workflows/gerar-linux.yml"
+  pull_request:
+    paths: ["windows/**", "app/src/main/assets/**", ".github/workflows/gerar-linux.yml"]
   workflow_dispatch:
+
 permissions:
   contents: write
+
+concurrency:
+  group: gerar-linux-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   linux:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: windows
@@ -18,16 +34,34 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm test
-      - run: npx electron-builder --linux AppImage deb --publish never -c.extraMetadata.version=1.${{ github.run_number }}.0
+      - name: Gerar o .deb e o AppImage
+        run: |
+          node preparar.js
+          npx electron-builder --linux AppImage deb --publish never -c.extraMetadata.version=1.${{ github.run_number }}.0
+      - name: Instalar o .deb e abrir o 15 Browser de verdade (só publica se abrir)
+        env:
+          VELOX_TESTE: "1"
+        run: |
+          sudo apt-get update && sudo apt-get install -y xvfb
+          sudo apt-get install -y ./dist/*.deb
+          pacote="$(dpkg-deb -f dist/*.deb Package)"
+          programa="$(dpkg -L "$pacote" | grep -E '^/opt/[^/]+/velox[^/.]*$' | head -n 1)"
+          echo "Programa: $programa"
+          dpkg -L "$pacote" | grep -q 'app.asar$'
+          npx asar list "$(dpkg -L "$pacote" | grep 'app.asar$')" | grep -q '^/inicio/inicio.html$' || { echo "::error::A página inicial não foi para o pacote"; exit 1; }
+          timeout 120 xvfb-run -a "$programa" --no-sandbox 2>&1 | tee /tmp/abrir.log | tail -n 30
+          grep -q "TESTE OK" /tmp/abrir.log
       - uses: actions/upload-artifact@v4
         with:
           name: velox-linux
+          retention-days: 3
           path: |
             windows/dist/*.AppImage
             windows/dist/*.deb
       - name: Publicar a versão
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          gh release create "linux-1.${{ github.run_number }}" *.AppImage *.deb --title "15 Browser para Linux 1.${{ github.run_number }}" --notes "15 Browser para Linux, versão 1.${{ github.run_number }}. AppImage (roda direto) ou pacote .deb (Ubuntu, Debian, Mint)." --latest=false
+          gh release create "linux-1.${{ github.run_number }}" *.AppImage *.deb --title "15 Browser para Linux 1.${{ github.run_number }}" --notes "15 Browser para Linux, versão 1.${{ github.run_number }}. AppImage (roda direto) ou pacote .deb (Ubuntu, Debian, Mint). Quem já tem o app usa Ajustes, Atualizações." --latest=false

@@ -1544,7 +1544,8 @@ async function atuBaixar() {
   if (atu.portatil || !atu.url) { shell.openExternal(atualizador.DOWNLOAD); atu.aviso = "Abri a página de download: baixe a versão nova e substitua o arquivo."; atuAvisar(); return atuParaTela(); }
   atu.fase = "baixando"; atu.baixado = 0; atu.total = atu.tamanho; atu.aviso = "";
   atuAvisar();
-  const destino = path.join(app.getPath("temp"), "VeloxSetup-atualizacao.exe");
+  // no Linux a pasta temporária é de todos os usuários: guarda na pasta do próprio app
+  const destino = path.join(app.getPath(process.platform === "linux" ? "userData" : "temp"), atualizador.PACOTES[atualizador.PACOTE].salvar);
   try {
     const r = await net.fetch(atu.url);
     if (!r.ok || !r.body) throw new Error("download " + r.status);
@@ -1572,6 +1573,34 @@ async function atuBaixar() {
   return atuParaTela();
 }
 
+/** Linux: o .deb pede a senha pela janela do próprio sistema; o AppImage troca o próprio arquivo, sem senha. Depois abre de novo. */
+async function atuInstalarNoLinux() {
+  try {
+    if (atualizador.PACOTE === "appimage") {
+      const alvo = process.env.APPIMAGE, novo = alvo + ".novo";
+      fs.copyFileSync(atu.arquivo, novo);
+      fs.chmodSync(novo, 0o755);
+      fs.renameSync(novo, alvo);
+      app.relaunch({ execPath: alvo, args: [] });
+    } else {
+      const { spawn } = require("child_process");
+      const filho = spawn("pkexec", ["apt-get", "install", "-y", "--reinstall", atu.arquivo], { stdio: "ignore" });
+      const codigo = await new Promise((ok, falha) => { filho.once("error", falha); filho.once("exit", ok); });
+      if (codigo !== 0) throw new Error("apt-get saiu com " + codigo);
+      app.relaunch();
+    }
+  } catch (e) {
+    console.error("Atualização:", e && e.message);
+    atu.fase = "pronta"; atu.aviso = "A atualização não foi instalada (senha não confirmada ou outra instalação aberta). Tente de novo.";
+    atuAvisar();
+    return atuParaTela();
+  }
+  fs.rmSync(atu.arquivo, { force: true });
+  gravarAgora();
+  app.quit();
+  return atuParaTela();
+}
+
 /** Instala o que já foi baixado: o instalador fecha o 15 Browser, instala em silêncio e abre de novo (--force-run). */
 async function atuInstalar() {
   if (atu.fase !== "pronta" || !atu.arquivo || !fs.existsSync(atu.arquivo)) return atuParaTela();
@@ -1583,6 +1612,7 @@ async function atuInstalar() {
     atuAvisar();
     return atuParaTela();
   }
+  if (process.platform === "linux") return atuInstalarNoLinux();
   const { spawn } = require("child_process");
   const filho = spawn(atu.arquivo, ["--updated", "/S", "--force-run"], { detached: true, stdio: "ignore", windowsHide: true });
   const erroAoAbrir = await new Promise((resolver) => { filho.once("error", (e) => resolver(e)); filho.once("spawn", () => resolver(null)); });
