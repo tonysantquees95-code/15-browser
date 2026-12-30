@@ -1,6 +1,10 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { numeroDaVersao, urlPermitida, decidir, sha256DoArquivo } = require("../atualizador");
+const A = require("../atualizador");
+const { numeroDaVersao, sha256DoArquivo } = A;
+// os testes daqui para baixo são do instalador do Windows, em qualquer sistema que os rode
+const urlPermitida = (u) => A.urlPermitida(u, "windows");
+const decidir = (v, r) => A.decidir(v, r, "windows");
 
 const SHA = "a".repeat(64);
 const U = "https://github.com/tonysantquees95-code/velox-gaming-search/releases/download/windows-1.9/Velox-Instalador-1.9.0.exe";
@@ -44,4 +48,22 @@ test("decide entre nada, instalar sozinho e só avisar", () => {
 
 test("calcula o SHA-256 de um arquivo", () => {
   assert.equal(sha256DoArquivo(Buffer.from("abc")), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
+});
+
+test("cada sistema consulta a sua publicação e só aceita o seu arquivo", () => {
+  assert.equal(A.pacoteDe("win32", {}), "windows");
+  assert.equal(A.pacoteDe("linux", {}), "deb");
+  assert.equal(A.pacoteDe("linux", { APPIMAGE: "/home/x/15.AppImage" }), "appimage");
+  assert.match(A.enderecoDe("windows"), /app=velox-windows$/);
+  assert.match(A.enderecoDe("deb"), /app=velox-linux$/);
+  assert.match(A.enderecoDe("appimage"), /app=velox-appimage$/);
+  const base = "https://github.com/tonysantquees95-code/15-browser/releases/download/linux-1.12/Velox-Linux-1.12.0";
+  assert.ok(A.urlPermitida(base + ".deb", "deb"));
+  assert.ok(A.urlPermitida(base + ".AppImage", "appimage"));
+  assert.ok(!A.urlPermitida(base + ".AppImage", "deb"));
+  assert.ok(!A.urlPermitida(U, "deb"), "o Linux nunca baixa o .exe");
+  assert.ok(!A.urlPermitida(base + ".deb", "windows"));
+  assert.ok(!A.urlPermitida(base.replace("tonysantquees95-code", "outro") + ".deb", "deb"));
+  assert.equal(A.decidir("1.11.0", { numero: 12, url: base + ".deb", sha256: SHA }, "deb").acao, "instalar");
+  assert.equal(A.decidir("1.12.0", { numero: 12, url: base + ".deb", sha256: SHA }, "deb").acao, "nada");
 });
